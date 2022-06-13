@@ -1,0 +1,32 @@
+.btn{
+    position: relative;
+    border-radius: .25rem;
+    cursor: pointer;
+    transition: all .3s ease;
+    outline: unset;
+    border: unset;
+    box-shadow: unset;
+    border-style: solid;
+    border-width: 2px;
+    &.sm{
+        height: 1.75rem;
+        padding: 0 .5rem;
+    }
+    &.md{
+        height: 2.5rem;
+        padding: 0 1rem;
+        
+    }
+    &.lg{
+        height: 3rem;
+        padding: 0 1.25rem;
+        font-size: 1.1rem;
+    }
+    &.disabled{
+        opacity: .6;
+        cursor: not-allowed;
+    }
+    &:focus{
+        box-shadow: var(--focus-shadow);
+    }
+}

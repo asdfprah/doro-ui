@@ -1,0 +1,95 @@
+input:not([type="checkbox"]),
+input:not([type="color"]), 
+input:not([type="file"]),
+input:not([type="color"]),
+input:not([type="image"]),
+input:not([type="radio"]),
+input:not([type="range"]),
+input:not([type="reset"]),
+input:not([type="submit"]){
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: 2px;
+    outline: none;
+    width: 100%;
+    border-radius: .25rem;
+    transition: all .3s ease;
+    &:focus{
+        box-shadow: 0px 0px 0px 3px var(--focus-shadow);
+    } 
+    &.sm{
+        padding: .25rem 1rem;
+        font-size: .9rem;
+    }
+    &.md{
+        padding: .565rem 1rem;
+        font-size: 1rem;
+    }
+    &.lg{
+        padding: .66rem 1rem;
+        font-size: 1.25rem;
+    }
+}
+
+
+/* switch */
+.switch{
+    padding: .25rem;
+    width: 2.75rem;
+    border-radius: 1rem;
+    transition: all .3s ease;
+    background-color: var(--color-gray-200);
+    .lever{
+        height: 1.5rem;
+        width: 1.5rem;
+        border-radius: 0.75rem;
+        background-color: var(--color-gray-300);
+        transition: all .75s ease;
+    }
+    input[type="checkbox"]{
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    &.switch-on{
+        background-color: var(--color-primary-300);
+        .lever{
+            background-color: var(--color-primary-500);
+            transform: translateX(18px);
+        }
+    }
+}
+
+/* checkbox */
+.checkbox{
+    height: 1.25rem;
+    align-items: center;
+    .checkmark{
+        height: 1rem;
+        width: 1rem;
+        border-style: solid;
+        border-width: 3px;
+        border-radius: 2px;
+        border-color: var(--color-gray-300);
+        transition: all .3s ease;
+    }
+    input[type="checkbox"]{
+        visibility: hidden;
+        opacity: 0;
+    }
+    span{
+        margin-left: 2.25rem;
+        color: var(--color-gray-500);
+    }
+    &.checked{
+        .checkmark{
+            transform: rotate(45deg) translate(3px, -9px);
+            height: 1.25rem;
+            width: 0.5rem;
+            border-top-color: transparent;
+            border-left-color: transparent;
+            border-bottom-color: var(--color-primary-500);
+            border-right-color: var(--color-primary-500);
+        }
+    }
+}

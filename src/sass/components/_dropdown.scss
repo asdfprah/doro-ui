@@ -1,0 +1,18 @@
+.dropdown{
+    position: relative; 
+}
+.dropdown-menu{
+    position: absolute;
+    top: var(--dropdown-top);
+    left: var(--dropdown-left);
+    width: var(--dropdown-width);
+    min-width: 20rem;
+    margin-top: .25rem;
+    box-shadow: 0 0.5em 1em -0.125em hsl(0deg 0% 4% / 10%), 0 0 0 1px hsl(0deg 0% 4% / 2%);
+    z-index: 50;
+    background-color: var(--color-white);
+    .dropdown-option{
+        padding: .33rem 1rem;
+        cursor: pointer;
+    }
+}  
