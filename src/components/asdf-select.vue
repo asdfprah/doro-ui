@@ -6,7 +6,7 @@
                 <div v-else ref="wrapper">
                     <asdf-input ref="trigger" :value="inputValue" readonly="true" @click="handleMultipleSelectClick" />
                     <div class="pos-absolute w-90 d-inline-block">
-                        <asdf-chip class="mr-1" v-for="val in modelValue" :key="val[valueKey]">{{val[labelKey]}}</asdf-chip>
+                        <asdf-chip class="mr-100" v-for="val in modelValue" :key="val[valueKey]">{{val[labelKey]}}</asdf-chip>
                     </div>
                 </div>
             </template>
