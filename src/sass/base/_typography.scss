@@ -1,0 +1,18 @@
+@each $property, $values in $typography-api {
+    @each $class-name , $value in $values {
+        .text-#{$class-name}{
+            #{$property}: $value !important;
+        }
+    }
+}
+@each $breakpoint, $width in $breakpoints {
+    @include media($breakpoint) {
+        @each $property, $values in $typography-api {
+            @each $class-name , $value in $values {
+                .text-#{$breakpoint}-#{$class-name}{
+                    #{$property}: $value !important;
+                }
+            }
+        }
+    }
+}

@@ -83,50 +83,6 @@ button:hover {
   flex-direction: column-reverse !important;
 }
 
-.font-size-1 {
-  font-size: 2.5rem !important;
-}
-
-.font-size-2 {
-  font-size: 2rem !important;
-}
-
-.font-size-3 {
-  font-size: 1.75rem !important;
-}
-
-.font-size-4 {
-  font-size: 1.5rem !important;
-}
-
-.font-size-5 {
-  font-size: 1.25rem !important;
-}
-
-.font-size-6 {
-  font-size: 1rem !important;
-}
-
-.font-size-7 {
-  font-size: 0.75rem !important;
-}
-
-.text-align-left {
-  text-align: "left" !important;
-}
-
-.text-align-right {
-  text-align: "right" !important;
-}
-
-.text-align-center {
-  text-align: "center" !important;
-}
-
-.text-align-justify {
-  text-align: "justify" !important;
-}
-
 .w-0 {
   width: 0% !important;
 }
@@ -1722,50 +1678,6 @@ button:hover {
 
   .flex-sm-column-reverse, .flex-direction-sm-column-reverse {
     flex-direction: column-reverse !important;
-  }
-
-  .font-size-sm-1 {
-    font-size: 2.5rem !important;
-  }
-
-  .font-size-sm-2 {
-    font-size: 2rem !important;
-  }
-
-  .font-size-sm-3 {
-    font-size: 1.75rem !important;
-  }
-
-  .font-size-sm-4 {
-    font-size: 1.5rem !important;
-  }
-
-  .font-size-sm-5 {
-    font-size: 1.25rem !important;
-  }
-
-  .font-size-sm-6 {
-    font-size: 1rem !important;
-  }
-
-  .font-size-sm-7 {
-    font-size: 0.75rem !important;
-  }
-
-  .font-size-sm-left {
-    text-align: "left" !important;
-  }
-
-  .font-size-sm-right {
-    text-align: "right" !important;
-  }
-
-  .font-size-sm-center {
-    text-align: "center" !important;
-  }
-
-  .font-size-sm-justify {
-    text-align: "justify" !important;
   }
 
   .w-sm-0 {
@@ -3387,50 +3299,6 @@ button:hover {
     flex-direction: column-reverse !important;
   }
 
-  .font-size-md-1 {
-    font-size: 2.5rem !important;
-  }
-
-  .font-size-md-2 {
-    font-size: 2rem !important;
-  }
-
-  .font-size-md-3 {
-    font-size: 1.75rem !important;
-  }
-
-  .font-size-md-4 {
-    font-size: 1.5rem !important;
-  }
-
-  .font-size-md-5 {
-    font-size: 1.25rem !important;
-  }
-
-  .font-size-md-6 {
-    font-size: 1rem !important;
-  }
-
-  .font-size-md-7 {
-    font-size: 0.75rem !important;
-  }
-
-  .font-size-md-left {
-    text-align: "left" !important;
-  }
-
-  .font-size-md-right {
-    text-align: "right" !important;
-  }
-
-  .font-size-md-center {
-    text-align: "center" !important;
-  }
-
-  .font-size-md-justify {
-    text-align: "justify" !important;
-  }
-
   .w-md-0 {
     width: 0% !important;
   }
@@ -5048,50 +4916,6 @@ button:hover {
 
   .flex-lg-column-reverse, .flex-direction-lg-column-reverse {
     flex-direction: column-reverse !important;
-  }
-
-  .font-size-lg-1 {
-    font-size: 2.5rem !important;
-  }
-
-  .font-size-lg-2 {
-    font-size: 2rem !important;
-  }
-
-  .font-size-lg-3 {
-    font-size: 1.75rem !important;
-  }
-
-  .font-size-lg-4 {
-    font-size: 1.5rem !important;
-  }
-
-  .font-size-lg-5 {
-    font-size: 1.25rem !important;
-  }
-
-  .font-size-lg-6 {
-    font-size: 1rem !important;
-  }
-
-  .font-size-lg-7 {
-    font-size: 0.75rem !important;
-  }
-
-  .font-size-lg-left {
-    text-align: "left" !important;
-  }
-
-  .font-size-lg-right {
-    text-align: "right" !important;
-  }
-
-  .font-size-lg-center {
-    text-align: "center" !important;
-  }
-
-  .font-size-lg-justify {
-    text-align: "justify" !important;
   }
 
   .w-lg-0 {
@@ -6713,50 +6537,6 @@ button:hover {
     flex-direction: column-reverse !important;
   }
 
-  .font-size-xl-1 {
-    font-size: 2.5rem !important;
-  }
-
-  .font-size-xl-2 {
-    font-size: 2rem !important;
-  }
-
-  .font-size-xl-3 {
-    font-size: 1.75rem !important;
-  }
-
-  .font-size-xl-4 {
-    font-size: 1.5rem !important;
-  }
-
-  .font-size-xl-5 {
-    font-size: 1.25rem !important;
-  }
-
-  .font-size-xl-6 {
-    font-size: 1rem !important;
-  }
-
-  .font-size-xl-7 {
-    font-size: 0.75rem !important;
-  }
-
-  .font-size-xl-left {
-    text-align: "left" !important;
-  }
-
-  .font-size-xl-right {
-    text-align: "right" !important;
-  }
-
-  .font-size-xl-center {
-    text-align: "center" !important;
-  }
-
-  .font-size-xl-justify {
-    text-align: "justify" !important;
-  }
-
   .w-xl-0 {
     width: 0% !important;
   }
@@ -8376,50 +8156,6 @@ button:hover {
     flex-direction: column-reverse !important;
   }
 
-  .font-size-xxl-1 {
-    font-size: 2.5rem !important;
-  }
-
-  .font-size-xxl-2 {
-    font-size: 2rem !important;
-  }
-
-  .font-size-xxl-3 {
-    font-size: 1.75rem !important;
-  }
-
-  .font-size-xxl-4 {
-    font-size: 1.5rem !important;
-  }
-
-  .font-size-xxl-5 {
-    font-size: 1.25rem !important;
-  }
-
-  .font-size-xxl-6 {
-    font-size: 1rem !important;
-  }
-
-  .font-size-xxl-7 {
-    font-size: 0.75rem !important;
-  }
-
-  .font-size-xxl-left {
-    text-align: "left" !important;
-  }
-
-  .font-size-xxl-right {
-    text-align: "right" !important;
-  }
-
-  .font-size-xxl-center {
-    text-align: "center" !important;
-  }
-
-  .font-size-xxl-justify {
-    text-align: "justify" !important;
-  }
-
   .w-xxl-0 {
     width: 0% !important;
   }
@@ -10006,6 +9742,587 @@ button:hover {
   pointer-events: none;
 }
 
+.text-1 {
+  font-size: 2.5rem !important;
+}
+
+.text-2 {
+  font-size: 2rem !important;
+}
+
+.text-3 {
+  font-size: 1.75rem !important;
+}
+
+.text-4 {
+  font-size: 1.5rem !important;
+}
+
+.text-5 {
+  font-size: 1.25rem !important;
+}
+
+.text-6 {
+  font-size: 1rem !important;
+}
+
+.text-7 {
+  font-size: 0.75rem !important;
+}
+
+.text-normal {
+  font-style: normal !important;
+}
+
+.text-italic {
+  font-style: italic !important;
+}
+
+.text-oblique {
+  font-style: oblique !important;
+}
+
+.text-left {
+  text-align: left !important;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-justify {
+  text-align: justify !important;
+}
+
+.text-capitalize {
+  text-transform: capitalize !important;
+}
+
+.text-uppercase {
+  text-transform: uppercase !important;
+}
+
+.text-lowercase {
+  text-transform: lowercase !important;
+}
+
+.text-full-width {
+  text-transform: full-width !important;
+}
+
+.text-small-caps {
+  font-variant-caps: small-caps !important;
+}
+
+.text-all-caps {
+  font-variant-caps: all-small-caps !important;
+}
+
+.text-petite-caps {
+  font-variant-caps: petite-caps !important;
+}
+
+.text-all-petite-caps {
+  font-variant-caps: all-petite-caps !important;
+}
+
+.text-unicase {
+  font-variant-caps: unicase !important;
+}
+
+.text-titling-caps {
+  font-variant-caps: titling-caps !important;
+}
+
+@media (min-width: 576px) {
+  .text-sm-1 {
+    font-size: 2.5rem !important;
+  }
+
+  .text-sm-2 {
+    font-size: 2rem !important;
+  }
+
+  .text-sm-3 {
+    font-size: 1.75rem !important;
+  }
+
+  .text-sm-4 {
+    font-size: 1.5rem !important;
+  }
+
+  .text-sm-5 {
+    font-size: 1.25rem !important;
+  }
+
+  .text-sm-6 {
+    font-size: 1rem !important;
+  }
+
+  .text-sm-7 {
+    font-size: 0.75rem !important;
+  }
+
+  .text-sm-normal {
+    font-style: normal !important;
+  }
+
+  .text-sm-italic {
+    font-style: italic !important;
+  }
+
+  .text-sm-oblique {
+    font-style: oblique !important;
+  }
+
+  .text-sm-left {
+    text-align: left !important;
+  }
+
+  .text-sm-right {
+    text-align: right !important;
+  }
+
+  .text-sm-center {
+    text-align: center !important;
+  }
+
+  .text-sm-justify {
+    text-align: justify !important;
+  }
+
+  .text-sm-capitalize {
+    text-transform: capitalize !important;
+  }
+
+  .text-sm-uppercase {
+    text-transform: uppercase !important;
+  }
+
+  .text-sm-lowercase {
+    text-transform: lowercase !important;
+  }
+
+  .text-sm-full-width {
+    text-transform: full-width !important;
+  }
+
+  .text-sm-small-caps {
+    font-variant-caps: small-caps !important;
+  }
+
+  .text-sm-all-caps {
+    font-variant-caps: all-small-caps !important;
+  }
+
+  .text-sm-petite-caps {
+    font-variant-caps: petite-caps !important;
+  }
+
+  .text-sm-all-petite-caps {
+    font-variant-caps: all-petite-caps !important;
+  }
+
+  .text-sm-unicase {
+    font-variant-caps: unicase !important;
+  }
+
+  .text-sm-titling-caps {
+    font-variant-caps: titling-caps !important;
+  }
+}
+@media (min-width: 768px) {
+  .text-md-1 {
+    font-size: 2.5rem !important;
+  }
+
+  .text-md-2 {
+    font-size: 2rem !important;
+  }
+
+  .text-md-3 {
+    font-size: 1.75rem !important;
+  }
+
+  .text-md-4 {
+    font-size: 1.5rem !important;
+  }
+
+  .text-md-5 {
+    font-size: 1.25rem !important;
+  }
+
+  .text-md-6 {
+    font-size: 1rem !important;
+  }
+
+  .text-md-7 {
+    font-size: 0.75rem !important;
+  }
+
+  .text-md-normal {
+    font-style: normal !important;
+  }
+
+  .text-md-italic {
+    font-style: italic !important;
+  }
+
+  .text-md-oblique {
+    font-style: oblique !important;
+  }
+
+  .text-md-left {
+    text-align: left !important;
+  }
+
+  .text-md-right {
+    text-align: right !important;
+  }
+
+  .text-md-center {
+    text-align: center !important;
+  }
+
+  .text-md-justify {
+    text-align: justify !important;
+  }
+
+  .text-md-capitalize {
+    text-transform: capitalize !important;
+  }
+
+  .text-md-uppercase {
+    text-transform: uppercase !important;
+  }
+
+  .text-md-lowercase {
+    text-transform: lowercase !important;
+  }
+
+  .text-md-full-width {
+    text-transform: full-width !important;
+  }
+
+  .text-md-small-caps {
+    font-variant-caps: small-caps !important;
+  }
+
+  .text-md-all-caps {
+    font-variant-caps: all-small-caps !important;
+  }
+
+  .text-md-petite-caps {
+    font-variant-caps: petite-caps !important;
+  }
+
+  .text-md-all-petite-caps {
+    font-variant-caps: all-petite-caps !important;
+  }
+
+  .text-md-unicase {
+    font-variant-caps: unicase !important;
+  }
+
+  .text-md-titling-caps {
+    font-variant-caps: titling-caps !important;
+  }
+}
+@media (min-width: 992px) {
+  .text-lg-1 {
+    font-size: 2.5rem !important;
+  }
+
+  .text-lg-2 {
+    font-size: 2rem !important;
+  }
+
+  .text-lg-3 {
+    font-size: 1.75rem !important;
+  }
+
+  .text-lg-4 {
+    font-size: 1.5rem !important;
+  }
+
+  .text-lg-5 {
+    font-size: 1.25rem !important;
+  }
+
+  .text-lg-6 {
+    font-size: 1rem !important;
+  }
+
+  .text-lg-7 {
+    font-size: 0.75rem !important;
+  }
+
+  .text-lg-normal {
+    font-style: normal !important;
+  }
+
+  .text-lg-italic {
+    font-style: italic !important;
+  }
+
+  .text-lg-oblique {
+    font-style: oblique !important;
+  }
+
+  .text-lg-left {
+    text-align: left !important;
+  }
+
+  .text-lg-right {
+    text-align: right !important;
+  }
+
+  .text-lg-center {
+    text-align: center !important;
+  }
+
+  .text-lg-justify {
+    text-align: justify !important;
+  }
+
+  .text-lg-capitalize {
+    text-transform: capitalize !important;
+  }
+
+  .text-lg-uppercase {
+    text-transform: uppercase !important;
+  }
+
+  .text-lg-lowercase {
+    text-transform: lowercase !important;
+  }
+
+  .text-lg-full-width {
+    text-transform: full-width !important;
+  }
+
+  .text-lg-small-caps {
+    font-variant-caps: small-caps !important;
+  }
+
+  .text-lg-all-caps {
+    font-variant-caps: all-small-caps !important;
+  }
+
+  .text-lg-petite-caps {
+    font-variant-caps: petite-caps !important;
+  }
+
+  .text-lg-all-petite-caps {
+    font-variant-caps: all-petite-caps !important;
+  }
+
+  .text-lg-unicase {
+    font-variant-caps: unicase !important;
+  }
+
+  .text-lg-titling-caps {
+    font-variant-caps: titling-caps !important;
+  }
+}
+@media (min-width: 1200px) {
+  .text-xl-1 {
+    font-size: 2.5rem !important;
+  }
+
+  .text-xl-2 {
+    font-size: 2rem !important;
+  }
+
+  .text-xl-3 {
+    font-size: 1.75rem !important;
+  }
+
+  .text-xl-4 {
+    font-size: 1.5rem !important;
+  }
+
+  .text-xl-5 {
+    font-size: 1.25rem !important;
+  }
+
+  .text-xl-6 {
+    font-size: 1rem !important;
+  }
+
+  .text-xl-7 {
+    font-size: 0.75rem !important;
+  }
+
+  .text-xl-normal {
+    font-style: normal !important;
+  }
+
+  .text-xl-italic {
+    font-style: italic !important;
+  }
+
+  .text-xl-oblique {
+    font-style: oblique !important;
+  }
+
+  .text-xl-left {
+    text-align: left !important;
+  }
+
+  .text-xl-right {
+    text-align: right !important;
+  }
+
+  .text-xl-center {
+    text-align: center !important;
+  }
+
+  .text-xl-justify {
+    text-align: justify !important;
+  }
+
+  .text-xl-capitalize {
+    text-transform: capitalize !important;
+  }
+
+  .text-xl-uppercase {
+    text-transform: uppercase !important;
+  }
+
+  .text-xl-lowercase {
+    text-transform: lowercase !important;
+  }
+
+  .text-xl-full-width {
+    text-transform: full-width !important;
+  }
+
+  .text-xl-small-caps {
+    font-variant-caps: small-caps !important;
+  }
+
+  .text-xl-all-caps {
+    font-variant-caps: all-small-caps !important;
+  }
+
+  .text-xl-petite-caps {
+    font-variant-caps: petite-caps !important;
+  }
+
+  .text-xl-all-petite-caps {
+    font-variant-caps: all-petite-caps !important;
+  }
+
+  .text-xl-unicase {
+    font-variant-caps: unicase !important;
+  }
+
+  .text-xl-titling-caps {
+    font-variant-caps: titling-caps !important;
+  }
+}
+@media (min-width: 1400px) {
+  .text-xxl-1 {
+    font-size: 2.5rem !important;
+  }
+
+  .text-xxl-2 {
+    font-size: 2rem !important;
+  }
+
+  .text-xxl-3 {
+    font-size: 1.75rem !important;
+  }
+
+  .text-xxl-4 {
+    font-size: 1.5rem !important;
+  }
+
+  .text-xxl-5 {
+    font-size: 1.25rem !important;
+  }
+
+  .text-xxl-6 {
+    font-size: 1rem !important;
+  }
+
+  .text-xxl-7 {
+    font-size: 0.75rem !important;
+  }
+
+  .text-xxl-normal {
+    font-style: normal !important;
+  }
+
+  .text-xxl-italic {
+    font-style: italic !important;
+  }
+
+  .text-xxl-oblique {
+    font-style: oblique !important;
+  }
+
+  .text-xxl-left {
+    text-align: left !important;
+  }
+
+  .text-xxl-right {
+    text-align: right !important;
+  }
+
+  .text-xxl-center {
+    text-align: center !important;
+  }
+
+  .text-xxl-justify {
+    text-align: justify !important;
+  }
+
+  .text-xxl-capitalize {
+    text-transform: capitalize !important;
+  }
+
+  .text-xxl-uppercase {
+    text-transform: uppercase !important;
+  }
+
+  .text-xxl-lowercase {
+    text-transform: lowercase !important;
+  }
+
+  .text-xxl-full-width {
+    text-transform: full-width !important;
+  }
+
+  .text-xxl-small-caps {
+    font-variant-caps: small-caps !important;
+  }
+
+  .text-xxl-all-caps {
+    font-variant-caps: all-small-caps !important;
+  }
+
+  .text-xxl-petite-caps {
+    font-variant-caps: petite-caps !important;
+  }
+
+  .text-xxl-all-petite-caps {
+    font-variant-caps: all-petite-caps !important;
+  }
+
+  .text-xxl-unicase {
+    font-variant-caps: unicase !important;
+  }
+
+  .text-xxl-titling-caps {
+    font-variant-caps: titling-caps !important;
+  }
+}
 :root {
   --color-primary-900: #001b33;
   --color-primary-800: #003566;

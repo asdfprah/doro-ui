@@ -1,5 +1,5 @@
 <template>
-    <asdf-modal :open="open" @close="reject">
+    <asdf-modal :open="showDialog" @close="reject">
         <div class="d-flex flex-column">
             <div class="d-flex px-100 pt-250 pb-100">
                 <p>{{dialog}}</p>
@@ -29,7 +29,8 @@ export default {
     data(){
         return   {
             showDialog: false,
-            showCancel : false
+            showCancel : false,
+            dialog: ''
         }
     },
     methods:{
@@ -41,10 +42,12 @@ export default {
         resolve(){
             const event = new CustomEvent('asdf-close-dialog', {detail: true})
             document.body.dispatchEvent(event)
+            this.showDialog = false
         },
         reject(){
             const event = new CustomEvent('asdf-close-dialog', {detail: false})
             document.body.dispatchEvent(event)
+            this.showDialog = false
         }
     }
 }

@@ -1,5 +1,5 @@
 <template>
-    <div class="d-inline chip" :class="`${classList} ${size}`">
+    <div :class="`d-inline chip ${classList} ${size}`">
         <slot />
     </div>
 </template>

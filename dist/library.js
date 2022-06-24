@@ -2,7 +2,7 @@
 
 var vue = require('vue');
 
-var script$9 = {
+var script$a = {
     name: 'asdf-button',
     props:{
         type:{
@@ -115,12 +115,12 @@ var script$9 = {
     }
 };
 
-const _hoisted_1$6 = ["type"];
+const _hoisted_1$7 = ["type"];
 
-function render$9(_ctx, _cache, $props, $setup, $data, $options) {
+function render$a(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("button", {
     type: $props.type,
-    class: vue.normalizeClass(["btn", $options.classList +` ${$props.size} ${$options.isDisabled()? 'no-pointer-events op-60': ''}`]),
+    class: vue.normalizeClass(`btn ${$options.classList} ${$props.size} ${$options.isDisabled()? 'no-pointer-events op-60': ''}`),
     style: vue.normalizeStyle($options.style),
     onClick: _cache[0] || (_cache[0] = e=>_ctx.$emit('click', e)),
     onFocus: _cache[1] || (_cache[1] = e=>_ctx.$emit('focus', e)),
@@ -131,13 +131,13 @@ function render$9(_ctx, _cache, $props, $setup, $data, $options) {
     onMouseleave: _cache[6] || (_cache[6] = e=>_ctx.$emit('mouseleave', e))
   }, [
     vue.renderSlot(_ctx.$slots, "default")
-  ], 46 /* CLASS, STYLE, PROPS, HYDRATE_EVENTS */, _hoisted_1$6))
+  ], 46 /* CLASS, STYLE, PROPS, HYDRATE_EVENTS */, _hoisted_1$7))
 }
 
-script$9.render = render$9;
-script$9.__file = "src/components/asdf-button.vue";
+script$a.render = render$a;
+script$a.__file = "src/components/asdf-button.vue";
 
-var script$8 = {
+var script$9 = {
     name: 'asdf-checkbox',
     props:{
         modelValue:{
@@ -163,14 +163,14 @@ var script$8 = {
     }
 };
 
-const _hoisted_1$5 = /*#__PURE__*/vue.createElementVNode("div", { class: "checkmark pos-absolute" }, null, -1 /* HOISTED */);
+const _hoisted_1$6 = /*#__PURE__*/vue.createElementVNode("div", { class: "checkmark pos-absolute" }, null, -1 /* HOISTED */);
 
-function render$8(_ctx, _cache, $props, $setup, $data, $options) {
+function render$9(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("label", {
     onMousedown: _cache[1] || (_cache[1] = (...args) => ($options.handleMouseDown && $options.handleMouseDown(...args))),
     class: vue.normalizeClass(["checkbox pos-relative d-flex flex-row", {'checked' : $props.modelValue , 'no-pointer-events op-60': $props.disabled}])
   }, [
-    _hoisted_1$5,
+    _hoisted_1$6,
     vue.createElementVNode("span", null, vue.toDisplayString($props.label), 1 /* TEXT */),
     vue.withDirectives(vue.createElementVNode("input", {
       type: "checkbox",
@@ -182,10 +182,10 @@ function render$8(_ctx, _cache, $props, $setup, $data, $options) {
   ], 34 /* CLASS, HYDRATE_EVENTS */))
 }
 
-script$8.render = render$8;
-script$8.__file = "src/components/asdf-checkbox.vue";
+script$9.render = render$9;
+script$9.__file = "src/components/asdf-checkbox.vue";
 
-var script$7 = {
+var script$8 = {
     name:'asdf-chip',
     props:{
         size:{
@@ -227,16 +227,16 @@ var script$7 = {
     }
 };
 
-function render$7(_ctx, _cache, $props, $setup, $data, $options) {
+function render$8(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("div", {
-    class: vue.normalizeClass(["d-inline chip", `${$options.classList} ${$props.size}`])
+    class: vue.normalizeClass(`d-inline chip ${$options.classList} ${$props.size}`)
   }, [
     vue.renderSlot(_ctx.$slots, "default")
   ], 2 /* CLASS */))
 }
 
-script$7.render = render$7;
-script$7.__file = "src/components/asdf-chip.vue";
+script$8.render = render$8;
+script$8.__file = "src/components/asdf-chip.vue";
 
 /**
  * Returns a function, that, as long as it continues to be invoked, will not
@@ -266,10 +266,10 @@ script$7.__file = "src/components/asdf-chip.vue";
 	}
 }
 
-var script$6 = {
+var script$7 = {
     name: 'asdf-dropdown',
     components:{
-        AsdfButton: script$9
+        AsdfButton: script$a
     },
     props:{
         width:{
@@ -349,13 +349,13 @@ var script$6 = {
     }
 };
 
-const _hoisted_1$4 = { class: "dropdown" };
-const _hoisted_2$2 = /*#__PURE__*/vue.createTextVNode("Options");
+const _hoisted_1$5 = { class: "dropdown" };
+const _hoisted_2$3 = /*#__PURE__*/vue.createTextVNode("Options");
 
-function render$6(_ctx, _cache, $props, $setup, $data, $options) {
+function render$7(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_asdf_button = vue.resolveComponent("asdf-button");
 
-  return (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$4, [
+  return (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$5, [
     vue.createElementVNode("div", {
       class: vue.normalizeClass(["dropdown-trigger", {'open':$data.open}]),
       tabindex: "0",
@@ -365,7 +365,7 @@ function render$6(_ctx, _cache, $props, $setup, $data, $options) {
       vue.renderSlot(_ctx.$slots, "trigger", {}, () => [
         vue.createVNode(_component_asdf_button, null, {
           default: vue.withCtx(() => [
-            _hoisted_2$2
+            _hoisted_2$3
           ]),
           _: 1 /* STABLE */
         })
@@ -386,8 +386,8 @@ function render$6(_ctx, _cache, $props, $setup, $data, $options) {
   ]))
 }
 
-script$6.render = render$6;
-script$6.__file = "src/components/asdf-dropdown.vue";
+script$7.render = render$7;
+script$7.__file = "src/components/asdf-dropdown.vue";
 
 const toUnixTimestamp = (date) =>{
     return parseInt(date.getTime() / 1000).toFixed(0)
@@ -543,7 +543,7 @@ class Validator{
     }
 }
 
-var script$5 = {
+var script$6 = {
     name: 'asdf-input',
     emits:['blur', 'input', 'update:modelValue', 'focus', 'valid' , 'invalid', 'click'],
     props:{
@@ -688,9 +688,9 @@ var script$5 = {
     }
 };
 
-const _hoisted_1$3 = ["type", "value", "placeholder"];
+const _hoisted_1$4 = ["type", "value", "placeholder"];
 
-function render$5(_ctx, _cache, $props, $setup, $data, $options) {
+function render$6(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("input", {
     style: vue.normalizeStyle($options.style),
     class: vue.normalizeClass(`${$options.classList} ${$props.size} ${$options.isReadonly ? 'no-pointer-events' : ''} ${$options.isDisabled ? 'no-pointer-events op-60' : ''}`),
@@ -702,13 +702,13 @@ function render$5(_ctx, _cache, $props, $setup, $data, $options) {
     onBlur: _cache[1] || (_cache[1] = (...args) => ($options.handleBlur && $options.handleBlur(...args))),
     onFocus: _cache[2] || (_cache[2] = (...args) => ($options.handleFocus && $options.handleFocus(...args))),
     onClick: _cache[3] || (_cache[3] = e=>_ctx.$emit('click', e))
-  }, null, 46 /* CLASS, STYLE, PROPS, HYDRATE_EVENTS */, _hoisted_1$3))
+  }, null, 46 /* CLASS, STYLE, PROPS, HYDRATE_EVENTS */, _hoisted_1$4))
 }
 
-script$5.render = render$5;
-script$5.__file = "src/components/asdf-input.vue";
+script$6.render = render$6;
+script$6.__file = "src/components/asdf-input.vue";
 
-var script$4 = {
+var script$5 = {
     name: 'asdf-modal',
     props:{
         open:{
@@ -758,7 +758,7 @@ var script$4 = {
     }
 };
 
-function render$4(_ctx, _cache, $props, $setup, $data, $options) {
+function render$5(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createBlock(vue.Teleport, { to: "body" }, [
     vue.createElementVNode("div", {
       class: vue.normalizeClass(["modal-overlay", {'open':$props.open}]),
@@ -777,10 +777,10 @@ function render$4(_ctx, _cache, $props, $setup, $data, $options) {
   ]))
 }
 
-script$4.render = render$4;
-script$4.__file = "src/components/asdf-modal.vue";
+script$5.render = render$5;
+script$5.__file = "src/components/asdf-modal.vue";
 
-var script$3 = {
+var script$4 = {
     name: 'asdf-off-canvas',
     props:{
         open:{
@@ -813,7 +813,7 @@ var script$3 = {
     }
 };
 
-function render$3(_ctx, _cache, $props, $setup, $data, $options) {
+function render$4(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createBlock(vue.Teleport, { to: "body" }, [
     vue.createElementVNode("div", {
       class: vue.normalizeClass(["off-canvas-overlay", {'open':$props.open }]),
@@ -829,10 +829,10 @@ function render$3(_ctx, _cache, $props, $setup, $data, $options) {
   ]))
 }
 
-script$3.render = render$3;
-script$3.__file = "src/components/asdf-off-canvas.vue";
+script$4.render = render$4;
+script$4.__file = "src/components/asdf-off-canvas.vue";
 
-var script$2 = {
+var script$3 = {
     name: 'asdf-pagination',
     props:{
         showArrows : {
@@ -923,22 +923,22 @@ var script$2 = {
     },
 };
 
-const _hoisted_1$2 = { class: "d-flex flex-row pagination" };
-const _hoisted_2$1 = { key: 0 };
-const _hoisted_3$1 = /*#__PURE__*/vue.createTextVNode(" < ");
-const _hoisted_4 = { key: 1 };
-const _hoisted_5 = /*#__PURE__*/vue.createTextVNode(" ... ");
+const _hoisted_1$3 = { class: "d-flex flex-row pagination" };
+const _hoisted_2$2 = { key: 0 };
+const _hoisted_3$2 = /*#__PURE__*/vue.createTextVNode(" < ");
+const _hoisted_4$1 = { key: 1 };
+const _hoisted_5$1 = /*#__PURE__*/vue.createTextVNode(" ... ");
 const _hoisted_6 = { key: 2 };
 const _hoisted_7 = /*#__PURE__*/vue.createTextVNode(" ... ");
 const _hoisted_8 = { key: 3 };
 const _hoisted_9 = /*#__PURE__*/vue.createTextVNode(" > ");
 
-function render$2(_ctx, _cache, $props, $setup, $data, $options) {
+function render$3(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_asdf_button = vue.resolveComponent("asdf-button");
 
-  return (vue.openBlock(), vue.createElementBlock("ul", _hoisted_1$2, [
+  return (vue.openBlock(), vue.createElementBlock("ul", _hoisted_1$3, [
     ($props.showArrows)
-      ? (vue.openBlock(), vue.createElementBlock("li", _hoisted_2$1, [
+      ? (vue.openBlock(), vue.createElementBlock("li", _hoisted_2$2, [
           vue.createVNode(_component_asdf_button, {
             size: "sm",
             variation: $props.unSelectedVariation,
@@ -946,7 +946,7 @@ function render$2(_ctx, _cache, $props, $setup, $data, $options) {
           }, {
             default: vue.withCtx(() => [
               vue.renderSlot(_ctx.$slots, "arrow-left", {}, () => [
-                _hoisted_3$1
+                _hoisted_3$2
               ])
             ]),
             _: 3 /* FORWARDED */
@@ -954,13 +954,13 @@ function render$2(_ctx, _cache, $props, $setup, $data, $options) {
         ]))
       : vue.createCommentVNode("v-if", true),
     ($options.hasHiddenPagesOnLeft)
-      ? (vue.openBlock(), vue.createElementBlock("li", _hoisted_4, [
+      ? (vue.openBlock(), vue.createElementBlock("li", _hoisted_4$1, [
           vue.createVNode(_component_asdf_button, {
             size: "sm",
             variation: $props.unSelectedVariation
           }, {
             default: vue.withCtx(() => [
-              _hoisted_5
+              _hoisted_5$1
             ]),
             _: 1 /* STABLE */
           }, 8 /* PROPS */, ["variation"])
@@ -1012,15 +1012,15 @@ function render$2(_ctx, _cache, $props, $setup, $data, $options) {
   ]))
 }
 
-script$2.render = render$2;
-script$2.__file = "src/components/asdf-pagination.vue";
+script$3.render = render$3;
+script$3.__file = "src/components/asdf-pagination.vue";
 
-var script$1 = {
+var script$2 = {
     name: 'asdf-select',
     components:{
-        AsdfDropdown: script$6,
-        AsdfInput: script$5,
-        AsdfChip: script$7
+        AsdfDropdown: script$7,
+        AsdfInput: script$6,
+        AsdfChip: script$8
     },
     props:{
         labelKey: {
@@ -1119,14 +1119,14 @@ var script$1 = {
     }
 };
 
-const _hoisted_1$1 = {
+const _hoisted_1$2 = {
   key: 1,
   ref: "wrapper"
 };
-const _hoisted_2 = { class: "pos-absolute w-90 d-inline-block" };
-const _hoisted_3 = ["onClick"];
+const _hoisted_2$1 = { class: "pos-absolute w-90 d-inline-block" };
+const _hoisted_3$1 = ["onClick"];
 
-function render$1(_ctx, _cache, $props, $setup, $data, $options) {
+function render$2(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_asdf_input = vue.resolveComponent("asdf-input");
   const _component_asdf_chip = vue.resolveComponent("asdf-chip");
   const _component_asdf_dropdown = vue.resolveComponent("asdf-dropdown");
@@ -1148,17 +1148,17 @@ function render$1(_ctx, _cache, $props, $setup, $data, $options) {
               value: $options.inputValue,
               readonly: "true"
             }, null, 8 /* PROPS */, ["value"]))
-          : (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$1, [
+          : (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$2, [
               vue.createVNode(_component_asdf_input, {
                 ref: "trigger",
                 value: $options.inputValue,
                 readonly: "true",
                 onClick: $options.handleMultipleSelectClick
               }, null, 8 /* PROPS */, ["value", "onClick"]),
-              vue.createElementVNode("div", _hoisted_2, [
+              vue.createElementVNode("div", _hoisted_2$1, [
                 (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList($props.modelValue, (val) => {
                   return (vue.openBlock(), vue.createBlock(_component_asdf_chip, {
-                    class: "mr-1",
+                    class: "mr-100",
                     key: val[$props.valueKey]
                   }, {
                     default: vue.withCtx(() => [
@@ -1176,7 +1176,7 @@ function render$1(_ctx, _cache, $props, $setup, $data, $options) {
             key: index,
             class: "bg-transparent bg-hover-primary-500 text-gray-800 text-hover-white px-1 dropdown-option",
             onClick: ()=>$options.handleInput(option)
-          }, vue.toDisplayString(option[$props.labelKey]), 9 /* TEXT, PROPS */, _hoisted_3))
+          }, vue.toDisplayString(option[$props.labelKey]), 9 /* TEXT, PROPS */, _hoisted_3$1))
         }), 128 /* KEYED_FRAGMENT */))
       ]),
       _: 1 /* STABLE */
@@ -1184,10 +1184,10 @@ function render$1(_ctx, _cache, $props, $setup, $data, $options) {
   ], 4 /* STYLE */))
 }
 
-script$1.render = render$1;
-script$1.__file = "src/components/asdf-select.vue";
+script$2.render = render$2;
+script$2.__file = "src/components/asdf-select.vue";
 
-var script = {
+var script$1 = {
     name: 'asdf-switch',
     props:{
         modelValue:{
@@ -1210,14 +1210,14 @@ var script = {
     }
 };
 
-const _hoisted_1 = /*#__PURE__*/vue.createElementVNode("div", { class: "lever" }, null, -1 /* HOISTED */);
+const _hoisted_1$1 = /*#__PURE__*/vue.createElementVNode("div", { class: "lever" }, null, -1 /* HOISTED */);
 
-function render(_ctx, _cache, $props, $setup, $data, $options) {
+function render$1(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("label", {
     onMousedown: _cache[1] || (_cache[1] = (...args) => ($options.handleMouseDown && $options.handleMouseDown(...args))),
     class: vue.normalizeClass(["switch pos-relative d-flex flex-row", { 'switch-on':$props.modelValue , 'no-pointer-events op-60': $props.disabled}])
   }, [
-    _hoisted_1,
+    _hoisted_1$1,
     vue.withDirectives(vue.createElementVNode("input", {
       type: "checkbox",
       "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((_ctx.modalValue) = $event)),
@@ -1228,10 +1228,10 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
   ], 34 /* CLASS, HYDRATE_EVENTS */))
 }
 
-script.render = render;
-script.__file = "src/components/asdf-switch.vue";
+script$1.render = render$1;
+script$1.__file = "src/components/asdf-switch.vue";
 
-var components = { Button: script$9, Checkbox: script$8, Chip: script$7, Dropdown: script$6, Input: script$5, Modal: script$4, OffCanvas: script$3, Select: script$1, Switch: script , Pagination: script$2 };
+var components = { Button: script$a, Checkbox: script$9, Chip: script$8, Dropdown: script$7, Input: script$6, Modal: script$5, OffCanvas: script$4, Select: script$2, Switch: script$1 , Pagination: script$3 };
 
 /**
  * Returns a function, that, when invoked, will only be triggered at most once during a given window of time. 
@@ -1285,14 +1285,150 @@ var components = { Button: script$9, Checkbox: script$8, Chip: script$7, Dropdow
     return throttled;
   }
 
+var script = {
+    components:{
+        asdfModal: script$5,
+        asdfButton: script$a
+    },
+    mounted(){
+        document.body.addEventListener('asdf-show-dialog', this.handleOpenDialogEvent);
+    },
+    beforeUnmount(){
+        document.body.removeEventListener('asdf-show-dialog', this.handleOpenDialogEvent);
+    },
+    data(){
+        return   {
+            showDialog: false,
+            showCancel : false,
+            dialog: ''
+        }
+    },
+    methods:{
+        handleOpenDialogEvent( event ){
+            this.shouldReturn = event.detail.showCancel;
+            this.dialog = event.detail.dialog;
+            this.showDialog = true;
+        },
+        resolve(){
+            const event = new CustomEvent('asdf-close-dialog', {detail: true});
+            document.body.dispatchEvent(event);
+            this.showDialog = false;
+        },
+        reject(){
+            const event = new CustomEvent('asdf-close-dialog', {detail: false});
+            document.body.dispatchEvent(event);
+            this.showDialog = false;
+        }
+    }
+};
+
+const _hoisted_1 = { class: "d-flex flex-column" };
+const _hoisted_2 = { class: "d-flex px-100 pt-250 pb-100" };
+const _hoisted_3 = { class: "d-flex flex-row pb-100 px-100" };
+const _hoisted_4 = /*#__PURE__*/vue.createTextVNode("Aceptar");
+const _hoisted_5 = /*#__PURE__*/vue.createTextVNode("Cancelar");
+
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_asdf_button = vue.resolveComponent("asdf-button");
+  const _component_asdf_modal = vue.resolveComponent("asdf-modal");
+
+  return (vue.openBlock(), vue.createBlock(_component_asdf_modal, {
+    open: $data.showDialog,
+    onClose: $options.reject
+  }, {
+    default: vue.withCtx(() => [
+      vue.createElementVNode("div", _hoisted_1, [
+        vue.createElementVNode("div", _hoisted_2, [
+          vue.createElementVNode("p", null, vue.toDisplayString($data.dialog), 1 /* TEXT */)
+        ]),
+        vue.createElementVNode("div", _hoisted_3, [
+          vue.createVNode(_component_asdf_button, {
+            variation: "primary",
+            onClick: $options.resolve
+          }, {
+            default: vue.withCtx(() => [
+              _hoisted_4
+            ]),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["onClick"]),
+          ($data.showCancel)
+            ? (vue.openBlock(), vue.createBlock(_component_asdf_button, {
+                key: 0,
+                variation: "light",
+                class: "ml-auto mr-0",
+                onClick: $options.reject
+              }, {
+                default: vue.withCtx(() => [
+                  _hoisted_5
+                ]),
+                _: 1 /* STABLE */
+              }, 8 /* PROPS */, ["onClick"]))
+            : vue.createCommentVNode("v-if", true)
+        ])
+      ])
+    ]),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["open", "onClose"]))
+}
+
+script.render = render;
+script.__file = "src/components/api/asdf-dialog.vue";
+
+const injectApi = ()=>{
+    const apiRoot = document.createElement('div');
+    const apiId = 'asdf-id-'+(new Date().getTime());
+    apiRoot.id = apiId;
+    document.body.appendChild(apiRoot);
+    vue.createApp({name:'asdf-api', ...script}).mount(`#${apiId}`);
+};
+
+const confirm = (question = null) =>{
+    if(question === null){
+        return
+    }
+
+    const options = {
+        showCancel: true,
+        dialog : question
+    };
+
+    return new Promise((resolve, reject)=>{
+        document.body.addEventListener('asdf-close-dialog', (event)=>{
+            event.detail ? resolve(true) : reject(false);
+        }, { once: true } );
+        document.body.dispatchEvent( new CustomEvent('asdf-show-dialog', {detail: options}) );
+    })
+};
+
+const alert = (question = null)=>{
+    if(question === null){
+        return
+    }
+
+    const options = {
+        showCancel: false,
+        dialog : question
+    };
+
+    return new Promise((resolve)=>{
+        document.body.addEventListener('asdf-close-dialog', (event)=>{
+            resolve( event.detail ); 
+        }, { once: true } );
+        document.body.dispatchEvent( new CustomEvent('asdf-show-dialog', {detail: options}) );
+    })
+};
+
 const plugin = {
   install (Vue) {
+    injectApi();
     for (const prop in components) {
       const component = components[prop];
       Vue.component(component.name, component);
     }
     Vue.config.globalProperties.$debounce = debounce;
     Vue.config.globalProperties.$throttle = throttle;
+    Vue.config.globalProperties.$alert = alert;
+    Vue.config.globalProperties.$confirm = confirm;
   }
 };
 

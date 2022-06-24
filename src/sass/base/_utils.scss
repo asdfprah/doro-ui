@@ -18,18 +18,6 @@
     }
 }
 
-@each $size, $value in $textSizes {
-    .font-size-#{$size}{
-        font-size: $value!important;
-    }
-}
-
-@each $align, $value in $textAligns {
-    .text-align-#{$align}{
-        text-align: $value!important;
-    }
-}
-
 @each $step, $percentage in $percentagesSteps {
     .w-#{$step}{
         width: $percentage!important;
@@ -114,18 +102,6 @@
         @each $direction, $value in $flexDirections {
             .flex-#{$breakpoint}-#{$direction} , .flex-direction-#{$breakpoint}-#{$direction}{
                 flex-direction: $value!important;
-            }
-        }
-
-        @each $size, $value in $textSizes {
-            .font-size-#{$breakpoint}-#{$size}{
-                font-size: $value!important;
-            }
-        }
-
-        @each $align, $value in $textAligns {
-            .font-size-#{$breakpoint}-#{$align}{
-                text-align: $value!important;
             }
         }
 

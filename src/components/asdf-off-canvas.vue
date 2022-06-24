@@ -1,5 +1,5 @@
 <template>
-    <Teleport  to="body">
+    <Teleport to="body">
         <div class="off-canvas-overlay" :class="{'open':open }" :style="css" @click="$emit('close')">
             <div class="off-canvas" :class="classList">
                 <slot></slot>

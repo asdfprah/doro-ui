@@ -6,7 +6,7 @@ const injectApi = ()=>{
     const apiId = 'asdf-id-'+(new Date().getTime())
     apiRoot.id = apiId
     document.body.appendChild(apiRoot)
-    createApp(ApiComponent).mount(apiId)
+    createApp({name:'asdf-api', ...ApiComponent}).mount(`#${apiId}`)
 }
 
 const confirm = (question = null) =>{

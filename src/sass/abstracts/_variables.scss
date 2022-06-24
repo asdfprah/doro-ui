@@ -94,23 +94,6 @@ $flexDirections : (
     "column-reverse": column-reverse
 );
 
-$textSizes : (
-    1 : 2.5rem,
-    2 : 2rem,
-    3 : 1.75rem,
-    4 : 1.5rem,
-    5 : 1.25rem,
-    6 : 1rem,
-    7 : .75rem
-);
-
-$textAligns : (
-    'left' : 'left',
-    'right': 'right',
-    'center': 'center',
-    'justify' : 'justify',
-);
-
 $percentagesSteps : (
     0:0%,
     10:10%,
@@ -167,4 +150,41 @@ $container-max-widths: (
   lg: 960px,
   xl: 1140px,
   xxl: 1320px,
+);
+
+$typography-api : (
+    "font-size" : (
+        "1" : 2.5rem,
+        "2" : 2rem,
+        "3" : 1.75rem,
+        "4" : 1.5rem,
+        "5" : 1.25rem,
+        "6" : 1rem,
+        "7" : .75rem
+    ),
+    "font-style":(
+        "normal" : normal,
+        "italic" : italic,
+        "oblique": oblique
+    ),
+    "text-align" :(
+        "left" : left,
+        "right": right,
+        "center": center,
+        "justify" : justify,
+    ),
+    "text-transform": (
+        "capitalize" : capitalize,
+        "uppercase" : uppercase,
+        "lowercase" : lowercase,
+        "full-width": full-width,
+    ),
+    'font-variant-caps': (
+        'small-caps': small-caps,
+        'all-caps': all-small-caps,
+        'petite-caps': petite-caps,
+        'all-petite-caps': all-petite-caps,
+        'unicase': unicase,
+        'titling-caps': titling-caps,
+    ),
 );
