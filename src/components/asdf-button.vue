@@ -1,5 +1,5 @@
 <template>
-    <button :type="type" :class="`btn ${classList} ${size} ${isDisabled()? 'no-pointer-events op-60': ''}`" :style="style"
+    <button :type="type" :class="`btn ${classList} ${size} ${isDisabled? 'no-pointer-events op-60': ''}`" :style="style"
         @click="e=>$emit('click', e)" 
         @focus="e=>$emit('focus', e)"
         @blur="e=$emit('blur', e)"
@@ -50,8 +50,14 @@ export default{
     },
     emits:["click", "focus", "blur", "mouseover", "mousedown", "mouseover", "mouseenter", "mouseleave"],
     computed:{
+        isOutlined(){
+            return this.outline === 'true' || this.outline === true
+        },
+        isDisabled(){
+            return this.disabled === 'true' || this.disabled === true
+        },
         classList(){
-            return this.isOutlined() ? this.outlineClassList() : this.solidClassList()
+            return this.isOutlined ? this.outlineClassList() : this.solidClassList()
         },
         style(){
             switch (this.variation) {
@@ -75,12 +81,6 @@ export default{
         }
     },
     methods:{
-        isOutlined(){
-            return this.outline === 'true' || this.outline === true
-        },
-        isDisabled(){
-            return this.disabled === 'true' || this.outline === true
-        },
         solidClassList(){
             switch (this.variation) {
                 case "primary":

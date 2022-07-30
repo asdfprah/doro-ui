@@ -88,8 +88,8 @@ input:not([type="submit"]){
             width: 0.5rem;
             border-top-color: transparent;
             border-left-color: transparent;
-            border-bottom-color: var(--color-primary-500);
-            border-right-color: var(--color-primary-500);
+            border-bottom-color: var(--checkbox-color);
+            border-right-color: var(--checkbox-color);
         }
     }
 }

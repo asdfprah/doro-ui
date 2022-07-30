@@ -1,6 +1,7 @@
 .btn{
     position: relative;
     border-radius: .25rem;
+    font-size: 1rem;
     cursor: pointer;
     transition: all .3s ease;
     outline: unset;
@@ -9,6 +10,7 @@
     border-style: solid;
     border-width: 2px;
     &.sm{
+        font-size: .85rem;
         height: 1.75rem;
         padding: 0 .5rem;
     }
