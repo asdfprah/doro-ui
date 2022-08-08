@@ -2,7 +2,7 @@
     <label @mousedown="handleMouseDown" class="checkbox pos-relative d-flex flex-row" :class="{'checked' : modelValue , 'no-pointer-events op-60': disabled}" :style="style">
         <div class="checkmark pos-absolute" />
         <span>{{label}}</span>
-        <input type="checkbox" v-model="modalValue" class="op-60 pos-absolute" />
+        <input type="checkbox" v-model="modalValue" class="pos-absolute" />
     </label>
 </template>
 
@@ -25,10 +25,6 @@ export default {
             type: String,
             default: 'primary'
         },
-        checkedColor:{
-            type: String,
-            default: ''
-        }
     },
     computed:{
         style(){
@@ -62,7 +58,7 @@ export default {
                 case 'red':
                     return 'var(--color-red-500)'
                 default:
-                    return this.checkedColor
+                    return 'var(--color-primary-500)'
             }
         }
     }
