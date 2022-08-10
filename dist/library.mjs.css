@@ -7945,171 +7945,171 @@ button:hover {
   }
 }
 .flex-row {
-  flex-direction: "row" !important;
+  flex-direction: row !important;
 }
 
 .flex-row-reverse {
-  flex-direction: "row-reverse" !important;
+  flex-direction: row-reverse !important;
 }
 
 .flex-column {
-  flex-direction: "column-reverse" !important;
+  flex-direction: column-reverse !important;
 }
 
 .flex-justify-start {
-  justify-content: "flex-start" !important;
+  justify-content: flex-start !important;
 }
 
 .flex-justify-end {
-  justify-content: "flex-end" !important;
+  justify-content: flex-end !important;
 }
 
 .flex-justify-center {
-  justify-content: "center" !important;
+  justify-content: center !important;
 }
 
 .flex-justify-between {
-  justify-content: "space-between" !important;
+  justify-content: space-between !important;
 }
 
 .flex-justify-space-around {
-  justify-content: "space-around" !important;
+  justify-content: space-around !important;
 }
 
 .flex-justify-items-start {
-  justify-items: "start" !important;
+  justify-items: start !important;
 }
 
 .flex-justify-items-end {
-  justify-items: "end" !important;
+  justify-items: end !important;
 }
 
 .flex-justify-items-center {
-  justify-items: "center" !important;
+  justify-items: center !important;
 }
 
 .flex-justify-items-stretch {
-  justify-items: "stretch" !important;
+  justify-items: stretch !important;
 }
 
 .flex-justify-self-auto {
-  justify-self: "auto" !important;
+  justify-self: auto !important;
 }
 
 .flex-justify-self-start {
-  justify-self: "start" !important;
+  justify-self: start !important;
 }
 
 .flex-justify-self-end {
-  justify-self: "end" !important;
+  justify-self: end !important;
 }
 
 .flex-justify-self-center {
-  justify-self: "center" !important;
+  justify-self: center !important;
 }
 
 .flex-justify-self-stretch {
-  justify-self: "stretch" !important;
+  justify-self: stretch !important;
 }
 
 .flex-align-content-center {
-  align-content: "center" !important;
+  align-content: center !important;
 }
 
 .flex-align-content-start {
-  align-content: "flex-start" !important;
+  align-content: flex-start !important;
 }
 
 .flex-align-content-end {
-  align-content: "flex-end" !important;
+  align-content: flex-end !important;
 }
 
 .flex-align-content-between {
-  align-content: "space-between" !important;
+  align-content: space-between !important;
 }
 
 .flex-align-content-around {
-  align-content: "space-around" !important;
+  align-content: space-around !important;
 }
 
 .flex-align-content-evenly {
-  align-content: "space-evenly" !important;
+  align-content: space-evenly !important;
 }
 
 .flex-align-items-start {
-  align-items: "flex-start" !important;
+  align-items: flex-start !important;
 }
 
 .flex-align-items-end {
-  align-items: "flex-end" !important;
+  align-items: flex-end !important;
 }
 
 .flex-align-items-center {
-  align-items: "center" !important;
+  align-items: center !important;
 }
 
 .flex-align-items-stretch {
-  align-items: "stretch" !important;
+  align-items: stretch !important;
 }
 
 .flex-align-items-baseline {
-  align-items: "baseline" !important;
+  align-items: baseline !important;
 }
 
 .flex-align-self-auto {
-  align-self: "auto" !important;
+  align-self: auto !important;
 }
 
 .flex-align-self-start {
-  align-self: "flex-start" !important;
+  align-self: flex-start !important;
 }
 
 .flex-align-self-end {
-  align-self: "flex-end" !important;
+  align-self: flex-end !important;
 }
 
 .flex-align-self-center {
-  align-self: "center" !important;
+  align-self: center !important;
 }
 
 .flex-align-self-stretch {
-  align-self: "stretch" !important;
+  align-self: stretch !important;
 }
 
 .flex-align-self-baseline {
-  align-self: "baseline" !important;
+  align-self: baseline !important;
 }
 
 .flex-1 {
-  flex: "1 1 0%" !important;
+  flex: 1 1 0% !important;
 }
 
 .flex-auto {
-  flex: "1 1 auto" !important;
+  flex: 1 1 auto !important;
 }
 
 .flex-initial {
-  flex: "0 1 auto" !important;
+  flex: 0 1 auto !important;
 }
 
 .flex-none {
-  flex: "none" !important;
+  flex: none !important;
 }
 
 .flex-allow-grow {
-  flex-grow: "1" !important;
+  flex-grow: 1 !important;
 }
 
 .flex-prevent-grow {
-  flex-grow: "0" !important;
+  flex-grow: 0 !important;
 }
 
 .flex-allow-shrink {
-  flex-shrink: "1" !important;
+  flex-shrink: 1 !important;
 }
 
 .flex-prevent-grow {
-  flex-shrink: "0" !important;
+  flex-shrink: 0 !important;
 }
 
 .flex-0 {
@@ -8202,130 +8202,130 @@ button:hover {
 
 @media (min-width: 576px) {
   .flex-sm-row {
-    flex-direction: "row" !important;
+    flex-direction: row !important;
   }
   .flex-sm-row-reverse {
-    flex-direction: "row-reverse" !important;
+    flex-direction: row-reverse !important;
   }
   .flex-sm-column {
-    flex-direction: "column-reverse" !important;
+    flex-direction: column-reverse !important;
   }
   .flex-sm-justify-start {
-    justify-content: "flex-start" !important;
+    justify-content: flex-start !important;
   }
   .flex-sm-justify-end {
-    justify-content: "flex-end" !important;
+    justify-content: flex-end !important;
   }
   .flex-sm-justify-center {
-    justify-content: "center" !important;
+    justify-content: center !important;
   }
   .flex-sm-justify-between {
-    justify-content: "space-between" !important;
+    justify-content: space-between !important;
   }
   .flex-sm-justify-space-around {
-    justify-content: "space-around" !important;
+    justify-content: space-around !important;
   }
   .flex-sm-justify-items-start {
-    justify-items: "start" !important;
+    justify-items: start !important;
   }
   .flex-sm-justify-items-end {
-    justify-items: "end" !important;
+    justify-items: end !important;
   }
   .flex-sm-justify-items-center {
-    justify-items: "center" !important;
+    justify-items: center !important;
   }
   .flex-sm-justify-items-stretch {
-    justify-items: "stretch" !important;
+    justify-items: stretch !important;
   }
   .flex-sm-justify-self-auto {
-    justify-self: "auto" !important;
+    justify-self: auto !important;
   }
   .flex-sm-justify-self-start {
-    justify-self: "start" !important;
+    justify-self: start !important;
   }
   .flex-sm-justify-self-end {
-    justify-self: "end" !important;
+    justify-self: end !important;
   }
   .flex-sm-justify-self-center {
-    justify-self: "center" !important;
+    justify-self: center !important;
   }
   .flex-sm-justify-self-stretch {
-    justify-self: "stretch" !important;
+    justify-self: stretch !important;
   }
   .flex-sm-align-content-center {
-    align-content: "center" !important;
+    align-content: center !important;
   }
   .flex-sm-align-content-start {
-    align-content: "flex-start" !important;
+    align-content: flex-start !important;
   }
   .flex-sm-align-content-end {
-    align-content: "flex-end" !important;
+    align-content: flex-end !important;
   }
   .flex-sm-align-content-between {
-    align-content: "space-between" !important;
+    align-content: space-between !important;
   }
   .flex-sm-align-content-around {
-    align-content: "space-around" !important;
+    align-content: space-around !important;
   }
   .flex-sm-align-content-evenly {
-    align-content: "space-evenly" !important;
+    align-content: space-evenly !important;
   }
   .flex-sm-align-items-start {
-    align-items: "flex-start" !important;
+    align-items: flex-start !important;
   }
   .flex-sm-align-items-end {
-    align-items: "flex-end" !important;
+    align-items: flex-end !important;
   }
   .flex-sm-align-items-center {
-    align-items: "center" !important;
+    align-items: center !important;
   }
   .flex-sm-align-items-stretch {
-    align-items: "stretch" !important;
+    align-items: stretch !important;
   }
   .flex-sm-align-items-baseline {
-    align-items: "baseline" !important;
+    align-items: baseline !important;
   }
   .flex-sm-align-self-auto {
-    align-self: "auto" !important;
+    align-self: auto !important;
   }
   .flex-sm-align-self-start {
-    align-self: "flex-start" !important;
+    align-self: flex-start !important;
   }
   .flex-sm-align-self-end {
-    align-self: "flex-end" !important;
+    align-self: flex-end !important;
   }
   .flex-sm-align-self-center {
-    align-self: "center" !important;
+    align-self: center !important;
   }
   .flex-sm-align-self-stretch {
-    align-self: "stretch" !important;
+    align-self: stretch !important;
   }
   .flex-sm-align-self-baseline {
-    align-self: "baseline" !important;
+    align-self: baseline !important;
   }
   .flex-sm-1 {
-    flex: "1 1 0%" !important;
+    flex: 1 1 0% !important;
   }
   .flex-sm-auto {
-    flex: "1 1 auto" !important;
+    flex: 1 1 auto !important;
   }
   .flex-sm-initial {
-    flex: "0 1 auto" !important;
+    flex: 0 1 auto !important;
   }
   .flex-sm-none {
-    flex: "none" !important;
+    flex: none !important;
   }
   .flex-sm-allow-grow {
-    flex-grow: "1" !important;
+    flex-grow: 1 !important;
   }
   .flex-sm-prevent-grow {
-    flex-grow: "0" !important;
+    flex-grow: 0 !important;
   }
   .flex-sm-allow-shrink {
-    flex-shrink: "1" !important;
+    flex-shrink: 1 !important;
   }
   .flex-sm-prevent-grow {
-    flex-shrink: "0" !important;
+    flex-shrink: 0 !important;
   }
   .flex-sm-0 {
     gap: 0rem !important;
@@ -8396,130 +8396,130 @@ button:hover {
 }
 @media (min-width: 768px) {
   .flex-md-row {
-    flex-direction: "row" !important;
+    flex-direction: row !important;
   }
   .flex-md-row-reverse {
-    flex-direction: "row-reverse" !important;
+    flex-direction: row-reverse !important;
   }
   .flex-md-column {
-    flex-direction: "column-reverse" !important;
+    flex-direction: column-reverse !important;
   }
   .flex-md-justify-start {
-    justify-content: "flex-start" !important;
+    justify-content: flex-start !important;
   }
   .flex-md-justify-end {
-    justify-content: "flex-end" !important;
+    justify-content: flex-end !important;
   }
   .flex-md-justify-center {
-    justify-content: "center" !important;
+    justify-content: center !important;
   }
   .flex-md-justify-between {
-    justify-content: "space-between" !important;
+    justify-content: space-between !important;
   }
   .flex-md-justify-space-around {
-    justify-content: "space-around" !important;
+    justify-content: space-around !important;
   }
   .flex-md-justify-items-start {
-    justify-items: "start" !important;
+    justify-items: start !important;
   }
   .flex-md-justify-items-end {
-    justify-items: "end" !important;
+    justify-items: end !important;
   }
   .flex-md-justify-items-center {
-    justify-items: "center" !important;
+    justify-items: center !important;
   }
   .flex-md-justify-items-stretch {
-    justify-items: "stretch" !important;
+    justify-items: stretch !important;
   }
   .flex-md-justify-self-auto {
-    justify-self: "auto" !important;
+    justify-self: auto !important;
   }
   .flex-md-justify-self-start {
-    justify-self: "start" !important;
+    justify-self: start !important;
   }
   .flex-md-justify-self-end {
-    justify-self: "end" !important;
+    justify-self: end !important;
   }
   .flex-md-justify-self-center {
-    justify-self: "center" !important;
+    justify-self: center !important;
   }
   .flex-md-justify-self-stretch {
-    justify-self: "stretch" !important;
+    justify-self: stretch !important;
   }
   .flex-md-align-content-center {
-    align-content: "center" !important;
+    align-content: center !important;
   }
   .flex-md-align-content-start {
-    align-content: "flex-start" !important;
+    align-content: flex-start !important;
   }
   .flex-md-align-content-end {
-    align-content: "flex-end" !important;
+    align-content: flex-end !important;
   }
   .flex-md-align-content-between {
-    align-content: "space-between" !important;
+    align-content: space-between !important;
   }
   .flex-md-align-content-around {
-    align-content: "space-around" !important;
+    align-content: space-around !important;
   }
   .flex-md-align-content-evenly {
-    align-content: "space-evenly" !important;
+    align-content: space-evenly !important;
   }
   .flex-md-align-items-start {
-    align-items: "flex-start" !important;
+    align-items: flex-start !important;
   }
   .flex-md-align-items-end {
-    align-items: "flex-end" !important;
+    align-items: flex-end !important;
   }
   .flex-md-align-items-center {
-    align-items: "center" !important;
+    align-items: center !important;
   }
   .flex-md-align-items-stretch {
-    align-items: "stretch" !important;
+    align-items: stretch !important;
   }
   .flex-md-align-items-baseline {
-    align-items: "baseline" !important;
+    align-items: baseline !important;
   }
   .flex-md-align-self-auto {
-    align-self: "auto" !important;
+    align-self: auto !important;
   }
   .flex-md-align-self-start {
-    align-self: "flex-start" !important;
+    align-self: flex-start !important;
   }
   .flex-md-align-self-end {
-    align-self: "flex-end" !important;
+    align-self: flex-end !important;
   }
   .flex-md-align-self-center {
-    align-self: "center" !important;
+    align-self: center !important;
   }
   .flex-md-align-self-stretch {
-    align-self: "stretch" !important;
+    align-self: stretch !important;
   }
   .flex-md-align-self-baseline {
-    align-self: "baseline" !important;
+    align-self: baseline !important;
   }
   .flex-md-1 {
-    flex: "1 1 0%" !important;
+    flex: 1 1 0% !important;
   }
   .flex-md-auto {
-    flex: "1 1 auto" !important;
+    flex: 1 1 auto !important;
   }
   .flex-md-initial {
-    flex: "0 1 auto" !important;
+    flex: 0 1 auto !important;
   }
   .flex-md-none {
-    flex: "none" !important;
+    flex: none !important;
   }
   .flex-md-allow-grow {
-    flex-grow: "1" !important;
+    flex-grow: 1 !important;
   }
   .flex-md-prevent-grow {
-    flex-grow: "0" !important;
+    flex-grow: 0 !important;
   }
   .flex-md-allow-shrink {
-    flex-shrink: "1" !important;
+    flex-shrink: 1 !important;
   }
   .flex-md-prevent-grow {
-    flex-shrink: "0" !important;
+    flex-shrink: 0 !important;
   }
   .flex-md-0 {
     gap: 0rem !important;
@@ -8590,130 +8590,130 @@ button:hover {
 }
 @media (min-width: 992px) {
   .flex-lg-row {
-    flex-direction: "row" !important;
+    flex-direction: row !important;
   }
   .flex-lg-row-reverse {
-    flex-direction: "row-reverse" !important;
+    flex-direction: row-reverse !important;
   }
   .flex-lg-column {
-    flex-direction: "column-reverse" !important;
+    flex-direction: column-reverse !important;
   }
   .flex-lg-justify-start {
-    justify-content: "flex-start" !important;
+    justify-content: flex-start !important;
   }
   .flex-lg-justify-end {
-    justify-content: "flex-end" !important;
+    justify-content: flex-end !important;
   }
   .flex-lg-justify-center {
-    justify-content: "center" !important;
+    justify-content: center !important;
   }
   .flex-lg-justify-between {
-    justify-content: "space-between" !important;
+    justify-content: space-between !important;
   }
   .flex-lg-justify-space-around {
-    justify-content: "space-around" !important;
+    justify-content: space-around !important;
   }
   .flex-lg-justify-items-start {
-    justify-items: "start" !important;
+    justify-items: start !important;
   }
   .flex-lg-justify-items-end {
-    justify-items: "end" !important;
+    justify-items: end !important;
   }
   .flex-lg-justify-items-center {
-    justify-items: "center" !important;
+    justify-items: center !important;
   }
   .flex-lg-justify-items-stretch {
-    justify-items: "stretch" !important;
+    justify-items: stretch !important;
   }
   .flex-lg-justify-self-auto {
-    justify-self: "auto" !important;
+    justify-self: auto !important;
   }
   .flex-lg-justify-self-start {
-    justify-self: "start" !important;
+    justify-self: start !important;
   }
   .flex-lg-justify-self-end {
-    justify-self: "end" !important;
+    justify-self: end !important;
   }
   .flex-lg-justify-self-center {
-    justify-self: "center" !important;
+    justify-self: center !important;
   }
   .flex-lg-justify-self-stretch {
-    justify-self: "stretch" !important;
+    justify-self: stretch !important;
   }
   .flex-lg-align-content-center {
-    align-content: "center" !important;
+    align-content: center !important;
   }
   .flex-lg-align-content-start {
-    align-content: "flex-start" !important;
+    align-content: flex-start !important;
   }
   .flex-lg-align-content-end {
-    align-content: "flex-end" !important;
+    align-content: flex-end !important;
   }
   .flex-lg-align-content-between {
-    align-content: "space-between" !important;
+    align-content: space-between !important;
   }
   .flex-lg-align-content-around {
-    align-content: "space-around" !important;
+    align-content: space-around !important;
   }
   .flex-lg-align-content-evenly {
-    align-content: "space-evenly" !important;
+    align-content: space-evenly !important;
   }
   .flex-lg-align-items-start {
-    align-items: "flex-start" !important;
+    align-items: flex-start !important;
   }
   .flex-lg-align-items-end {
-    align-items: "flex-end" !important;
+    align-items: flex-end !important;
   }
   .flex-lg-align-items-center {
-    align-items: "center" !important;
+    align-items: center !important;
   }
   .flex-lg-align-items-stretch {
-    align-items: "stretch" !important;
+    align-items: stretch !important;
   }
   .flex-lg-align-items-baseline {
-    align-items: "baseline" !important;
+    align-items: baseline !important;
   }
   .flex-lg-align-self-auto {
-    align-self: "auto" !important;
+    align-self: auto !important;
   }
   .flex-lg-align-self-start {
-    align-self: "flex-start" !important;
+    align-self: flex-start !important;
   }
   .flex-lg-align-self-end {
-    align-self: "flex-end" !important;
+    align-self: flex-end !important;
   }
   .flex-lg-align-self-center {
-    align-self: "center" !important;
+    align-self: center !important;
   }
   .flex-lg-align-self-stretch {
-    align-self: "stretch" !important;
+    align-self: stretch !important;
   }
   .flex-lg-align-self-baseline {
-    align-self: "baseline" !important;
+    align-self: baseline !important;
   }
   .flex-lg-1 {
-    flex: "1 1 0%" !important;
+    flex: 1 1 0% !important;
   }
   .flex-lg-auto {
-    flex: "1 1 auto" !important;
+    flex: 1 1 auto !important;
   }
   .flex-lg-initial {
-    flex: "0 1 auto" !important;
+    flex: 0 1 auto !important;
   }
   .flex-lg-none {
-    flex: "none" !important;
+    flex: none !important;
   }
   .flex-lg-allow-grow {
-    flex-grow: "1" !important;
+    flex-grow: 1 !important;
   }
   .flex-lg-prevent-grow {
-    flex-grow: "0" !important;
+    flex-grow: 0 !important;
   }
   .flex-lg-allow-shrink {
-    flex-shrink: "1" !important;
+    flex-shrink: 1 !important;
   }
   .flex-lg-prevent-grow {
-    flex-shrink: "0" !important;
+    flex-shrink: 0 !important;
   }
   .flex-lg-0 {
     gap: 0rem !important;
@@ -8784,130 +8784,130 @@ button:hover {
 }
 @media (min-width: 1200px) {
   .flex-xl-row {
-    flex-direction: "row" !important;
+    flex-direction: row !important;
   }
   .flex-xl-row-reverse {
-    flex-direction: "row-reverse" !important;
+    flex-direction: row-reverse !important;
   }
   .flex-xl-column {
-    flex-direction: "column-reverse" !important;
+    flex-direction: column-reverse !important;
   }
   .flex-xl-justify-start {
-    justify-content: "flex-start" !important;
+    justify-content: flex-start !important;
   }
   .flex-xl-justify-end {
-    justify-content: "flex-end" !important;
+    justify-content: flex-end !important;
   }
   .flex-xl-justify-center {
-    justify-content: "center" !important;
+    justify-content: center !important;
   }
   .flex-xl-justify-between {
-    justify-content: "space-between" !important;
+    justify-content: space-between !important;
   }
   .flex-xl-justify-space-around {
-    justify-content: "space-around" !important;
+    justify-content: space-around !important;
   }
   .flex-xl-justify-items-start {
-    justify-items: "start" !important;
+    justify-items: start !important;
   }
   .flex-xl-justify-items-end {
-    justify-items: "end" !important;
+    justify-items: end !important;
   }
   .flex-xl-justify-items-center {
-    justify-items: "center" !important;
+    justify-items: center !important;
   }
   .flex-xl-justify-items-stretch {
-    justify-items: "stretch" !important;
+    justify-items: stretch !important;
   }
   .flex-xl-justify-self-auto {
-    justify-self: "auto" !important;
+    justify-self: auto !important;
   }
   .flex-xl-justify-self-start {
-    justify-self: "start" !important;
+    justify-self: start !important;
   }
   .flex-xl-justify-self-end {
-    justify-self: "end" !important;
+    justify-self: end !important;
   }
   .flex-xl-justify-self-center {
-    justify-self: "center" !important;
+    justify-self: center !important;
   }
   .flex-xl-justify-self-stretch {
-    justify-self: "stretch" !important;
+    justify-self: stretch !important;
   }
   .flex-xl-align-content-center {
-    align-content: "center" !important;
+    align-content: center !important;
   }
   .flex-xl-align-content-start {
-    align-content: "flex-start" !important;
+    align-content: flex-start !important;
   }
   .flex-xl-align-content-end {
-    align-content: "flex-end" !important;
+    align-content: flex-end !important;
   }
   .flex-xl-align-content-between {
-    align-content: "space-between" !important;
+    align-content: space-between !important;
   }
   .flex-xl-align-content-around {
-    align-content: "space-around" !important;
+    align-content: space-around !important;
   }
   .flex-xl-align-content-evenly {
-    align-content: "space-evenly" !important;
+    align-content: space-evenly !important;
   }
   .flex-xl-align-items-start {
-    align-items: "flex-start" !important;
+    align-items: flex-start !important;
   }
   .flex-xl-align-items-end {
-    align-items: "flex-end" !important;
+    align-items: flex-end !important;
   }
   .flex-xl-align-items-center {
-    align-items: "center" !important;
+    align-items: center !important;
   }
   .flex-xl-align-items-stretch {
-    align-items: "stretch" !important;
+    align-items: stretch !important;
   }
   .flex-xl-align-items-baseline {
-    align-items: "baseline" !important;
+    align-items: baseline !important;
   }
   .flex-xl-align-self-auto {
-    align-self: "auto" !important;
+    align-self: auto !important;
   }
   .flex-xl-align-self-start {
-    align-self: "flex-start" !important;
+    align-self: flex-start !important;
   }
   .flex-xl-align-self-end {
-    align-self: "flex-end" !important;
+    align-self: flex-end !important;
   }
   .flex-xl-align-self-center {
-    align-self: "center" !important;
+    align-self: center !important;
   }
   .flex-xl-align-self-stretch {
-    align-self: "stretch" !important;
+    align-self: stretch !important;
   }
   .flex-xl-align-self-baseline {
-    align-self: "baseline" !important;
+    align-self: baseline !important;
   }
   .flex-xl-1 {
-    flex: "1 1 0%" !important;
+    flex: 1 1 0% !important;
   }
   .flex-xl-auto {
-    flex: "1 1 auto" !important;
+    flex: 1 1 auto !important;
   }
   .flex-xl-initial {
-    flex: "0 1 auto" !important;
+    flex: 0 1 auto !important;
   }
   .flex-xl-none {
-    flex: "none" !important;
+    flex: none !important;
   }
   .flex-xl-allow-grow {
-    flex-grow: "1" !important;
+    flex-grow: 1 !important;
   }
   .flex-xl-prevent-grow {
-    flex-grow: "0" !important;
+    flex-grow: 0 !important;
   }
   .flex-xl-allow-shrink {
-    flex-shrink: "1" !important;
+    flex-shrink: 1 !important;
   }
   .flex-xl-prevent-grow {
-    flex-shrink: "0" !important;
+    flex-shrink: 0 !important;
   }
   .flex-xl-0 {
     gap: 0rem !important;
@@ -8978,130 +8978,130 @@ button:hover {
 }
 @media (min-width: 1400px) {
   .flex-xxl-row {
-    flex-direction: "row" !important;
+    flex-direction: row !important;
   }
   .flex-xxl-row-reverse {
-    flex-direction: "row-reverse" !important;
+    flex-direction: row-reverse !important;
   }
   .flex-xxl-column {
-    flex-direction: "column-reverse" !important;
+    flex-direction: column-reverse !important;
   }
   .flex-xxl-justify-start {
-    justify-content: "flex-start" !important;
+    justify-content: flex-start !important;
   }
   .flex-xxl-justify-end {
-    justify-content: "flex-end" !important;
+    justify-content: flex-end !important;
   }
   .flex-xxl-justify-center {
-    justify-content: "center" !important;
+    justify-content: center !important;
   }
   .flex-xxl-justify-between {
-    justify-content: "space-between" !important;
+    justify-content: space-between !important;
   }
   .flex-xxl-justify-space-around {
-    justify-content: "space-around" !important;
+    justify-content: space-around !important;
   }
   .flex-xxl-justify-items-start {
-    justify-items: "start" !important;
+    justify-items: start !important;
   }
   .flex-xxl-justify-items-end {
-    justify-items: "end" !important;
+    justify-items: end !important;
   }
   .flex-xxl-justify-items-center {
-    justify-items: "center" !important;
+    justify-items: center !important;
   }
   .flex-xxl-justify-items-stretch {
-    justify-items: "stretch" !important;
+    justify-items: stretch !important;
   }
   .flex-xxl-justify-self-auto {
-    justify-self: "auto" !important;
+    justify-self: auto !important;
   }
   .flex-xxl-justify-self-start {
-    justify-self: "start" !important;
+    justify-self: start !important;
   }
   .flex-xxl-justify-self-end {
-    justify-self: "end" !important;
+    justify-self: end !important;
   }
   .flex-xxl-justify-self-center {
-    justify-self: "center" !important;
+    justify-self: center !important;
   }
   .flex-xxl-justify-self-stretch {
-    justify-self: "stretch" !important;
+    justify-self: stretch !important;
   }
   .flex-xxl-align-content-center {
-    align-content: "center" !important;
+    align-content: center !important;
   }
   .flex-xxl-align-content-start {
-    align-content: "flex-start" !important;
+    align-content: flex-start !important;
   }
   .flex-xxl-align-content-end {
-    align-content: "flex-end" !important;
+    align-content: flex-end !important;
   }
   .flex-xxl-align-content-between {
-    align-content: "space-between" !important;
+    align-content: space-between !important;
   }
   .flex-xxl-align-content-around {
-    align-content: "space-around" !important;
+    align-content: space-around !important;
   }
   .flex-xxl-align-content-evenly {
-    align-content: "space-evenly" !important;
+    align-content: space-evenly !important;
   }
   .flex-xxl-align-items-start {
-    align-items: "flex-start" !important;
+    align-items: flex-start !important;
   }
   .flex-xxl-align-items-end {
-    align-items: "flex-end" !important;
+    align-items: flex-end !important;
   }
   .flex-xxl-align-items-center {
-    align-items: "center" !important;
+    align-items: center !important;
   }
   .flex-xxl-align-items-stretch {
-    align-items: "stretch" !important;
+    align-items: stretch !important;
   }
   .flex-xxl-align-items-baseline {
-    align-items: "baseline" !important;
+    align-items: baseline !important;
   }
   .flex-xxl-align-self-auto {
-    align-self: "auto" !important;
+    align-self: auto !important;
   }
   .flex-xxl-align-self-start {
-    align-self: "flex-start" !important;
+    align-self: flex-start !important;
   }
   .flex-xxl-align-self-end {
-    align-self: "flex-end" !important;
+    align-self: flex-end !important;
   }
   .flex-xxl-align-self-center {
-    align-self: "center" !important;
+    align-self: center !important;
   }
   .flex-xxl-align-self-stretch {
-    align-self: "stretch" !important;
+    align-self: stretch !important;
   }
   .flex-xxl-align-self-baseline {
-    align-self: "baseline" !important;
+    align-self: baseline !important;
   }
   .flex-xxl-1 {
-    flex: "1 1 0%" !important;
+    flex: 1 1 0% !important;
   }
   .flex-xxl-auto {
-    flex: "1 1 auto" !important;
+    flex: 1 1 auto !important;
   }
   .flex-xxl-initial {
-    flex: "0 1 auto" !important;
+    flex: 0 1 auto !important;
   }
   .flex-xxl-none {
-    flex: "none" !important;
+    flex: none !important;
   }
   .flex-xxl-allow-grow {
-    flex-grow: "1" !important;
+    flex-grow: 1 !important;
   }
   .flex-xxl-prevent-grow {
-    flex-grow: "0" !important;
+    flex-grow: 0 !important;
   }
   .flex-xxl-allow-shrink {
-    flex-shrink: "1" !important;
+    flex-shrink: 1 !important;
   }
   .flex-xxl-prevent-grow {
-    flex-shrink: "0" !important;
+    flex-shrink: 0 !important;
   }
   .flex-xxl-0 {
     gap: 0rem !important;
@@ -9171,811 +9171,811 @@ button:hover {
   }
 }
 .mouse-cursor-auto {
-  cursor: "auto" !important;
+  cursor: auto !important;
 }
 
 .mouse-cursor-default {
-  cursor: "default" !important;
+  cursor: default !important;
 }
 
 .mouse-cursor-none {
-  cursor: "none" !important;
+  cursor: none !important;
 }
 
 .mouse-cursor-context-menu {
-  cursor: "context-menu" !important;
+  cursor: context-menu !important;
 }
 
 .mouse-cursor-help {
-  cursor: "help" !important;
+  cursor: help !important;
 }
 
-.mouse-cursor-ponter {
-  cursor: "pointer" !important;
+.mouse-cursor-pointer {
+  cursor: pointer !important;
 }
 
 .mouse-cursor-progress {
-  cursor: "progress" !important;
+  cursor: progress !important;
 }
 
 .mouse-cursor-wait {
-  cursor: "wait" !important;
+  cursor: wait !important;
 }
 
 .mouse-cursor-cell {
-  cursor: "cell" !important;
+  cursor: cell !important;
 }
 
 .mouse-cursor-crosshair {
-  cursor: "crosshair" !important;
+  cursor: crosshair !important;
 }
 
 .mouse-cursor-text {
-  cursor: "text" !important;
+  cursor: text !important;
 }
 
 .mouse-cursor-vertical-text {
-  cursor: "vertical-text" !important;
+  cursor: vertical-text !important;
 }
 
 .mouse-cursor-alias {
-  cursor: "alias" !important;
+  cursor: alias !important;
 }
 
 .mouse-cursor-copy {
-  cursor: "copy" !important;
+  cursor: copy !important;
 }
 
 .mouse-cursor-move {
-  cursor: "move" !important;
+  cursor: move !important;
 }
 
 .mouse-cursor-no-drop {
-  cursor: "no-drop" !important;
+  cursor: no-drop !important;
 }
 
 .mouse-cursor-not-allowed {
-  cursor: "not-allowed" !important;
+  cursor: not-allowed !important;
 }
 
 .mouse-cursor-all-scroll {
-  cursor: "all-scroll" !important;
+  cursor: all-scroll !important;
 }
 
 .mouse-cursor-col-resize {
-  cursor: "col-resize" !important;
+  cursor: col-resize !important;
 }
 
 .mouse-cursor-e-resize {
-  cursor: "e-resize" !important;
+  cursor: e-resize !important;
 }
 
 .mouse-cursor-ew-resize {
-  cursor: "ew-resize" !important;
+  cursor: ew-resize !important;
 }
 
 .mouse-cursor-n-resize {
-  cursor: "n-resize" !important;
+  cursor: n-resize !important;
 }
 
 .mouse-cursor-ne-resize {
-  cursor: "ne-resize" !important;
+  cursor: ne-resize !important;
 }
 
 .mouse-cursor-nesw-resize {
-  cursor: "nesw-resize" !important;
+  cursor: nesw-resize !important;
 }
 
 .mouse-cursor-ns-resize {
-  cursor: "ns-resize" !important;
+  cursor: ns-resize !important;
 }
 
 .mouse-cursor-nw-resize {
-  cursor: "nw-resize" !important;
+  cursor: nw-resize !important;
 }
 
 .mouse-cursor-nwse-resize {
-  cursor: "nwse-resize" !important;
+  cursor: nwse-resize !important;
 }
 
 .mouse-cursor-row-resize {
-  cursor: "row-resize" !important;
+  cursor: row-resize !important;
 }
 
 .mouse-cursor-s-resize {
-  cursor: "s-resize" !important;
+  cursor: s-resize !important;
 }
 
 .mouse-cursor-se-resize {
-  cursor: "se-resize" !important;
+  cursor: se-resize !important;
 }
 
 .mouse-cursor-sw-resize {
-  cursor: "sw-resize" !important;
+  cursor: sw-resize !important;
 }
 
 .mouse-cursor-w-resize {
-  cursor: "w-resize" !important;
+  cursor: w-resize !important;
 }
 
 .mouse-pointer-auto {
-  pointer-events: "auto" !important;
+  pointer-events: auto !important;
 }
 
 .mouse-pointer-none {
-  pointer-events: "none" !important;
+  pointer-events: none !important;
 }
 
 .mouse-pointer-visible-painter {
-  pointer-events: "visiblePainted" !important;
+  pointer-events: visiblePainted !important;
 }
 
 .mouse-pointer-visible-fill {
-  pointer-events: "visibleFill" !important;
+  pointer-events: visibleFill !important;
 }
 
 .mouse-pointer-visible-stroke {
-  pointer-events: "visibleStroke" !important;
+  pointer-events: visibleStroke !important;
 }
 
 .mouse-pointer-visible {
-  pointer-events: "visible" !important;
+  pointer-events: visible !important;
 }
 
 .mouse-pointer-painter {
-  pointer-events: "painted" !important;
+  pointer-events: painted !important;
 }
 
 .mouse-pointer-fill {
-  pointer-events: "fill" !important;
+  pointer-events: fill !important;
 }
 
 .mouse-pointer-stroke {
-  pointer-events: "stroke" !important;
+  pointer-events: stroke !important;
 }
 
 .mouse-ponter-all {
-  pointer-events: "all" !important;
+  pointer-events: all !important;
 }
 
 @media (min-width: 576px) {
   .mouse-sm-cursor-auto {
-    cursor: "auto" !important;
+    cursor: auto !important;
   }
   .mouse-sm-cursor-default {
-    cursor: "default" !important;
+    cursor: default !important;
   }
   .mouse-sm-cursor-none {
-    cursor: "none" !important;
+    cursor: none !important;
   }
   .mouse-sm-cursor-context-menu {
-    cursor: "context-menu" !important;
+    cursor: context-menu !important;
   }
   .mouse-sm-cursor-help {
-    cursor: "help" !important;
+    cursor: help !important;
   }
-  .mouse-sm-cursor-ponter {
-    cursor: "pointer" !important;
+  .mouse-sm-cursor-pointer {
+    cursor: pointer !important;
   }
   .mouse-sm-cursor-progress {
-    cursor: "progress" !important;
+    cursor: progress !important;
   }
   .mouse-sm-cursor-wait {
-    cursor: "wait" !important;
+    cursor: wait !important;
   }
   .mouse-sm-cursor-cell {
-    cursor: "cell" !important;
+    cursor: cell !important;
   }
   .mouse-sm-cursor-crosshair {
-    cursor: "crosshair" !important;
+    cursor: crosshair !important;
   }
   .mouse-sm-cursor-text {
-    cursor: "text" !important;
+    cursor: text !important;
   }
   .mouse-sm-cursor-vertical-text {
-    cursor: "vertical-text" !important;
+    cursor: vertical-text !important;
   }
   .mouse-sm-cursor-alias {
-    cursor: "alias" !important;
+    cursor: alias !important;
   }
   .mouse-sm-cursor-copy {
-    cursor: "copy" !important;
+    cursor: copy !important;
   }
   .mouse-sm-cursor-move {
-    cursor: "move" !important;
+    cursor: move !important;
   }
   .mouse-sm-cursor-no-drop {
-    cursor: "no-drop" !important;
+    cursor: no-drop !important;
   }
   .mouse-sm-cursor-not-allowed {
-    cursor: "not-allowed" !important;
+    cursor: not-allowed !important;
   }
   .mouse-sm-cursor-all-scroll {
-    cursor: "all-scroll" !important;
+    cursor: all-scroll !important;
   }
   .mouse-sm-cursor-col-resize {
-    cursor: "col-resize" !important;
+    cursor: col-resize !important;
   }
   .mouse-sm-cursor-e-resize {
-    cursor: "e-resize" !important;
+    cursor: e-resize !important;
   }
   .mouse-sm-cursor-ew-resize {
-    cursor: "ew-resize" !important;
+    cursor: ew-resize !important;
   }
   .mouse-sm-cursor-n-resize {
-    cursor: "n-resize" !important;
+    cursor: n-resize !important;
   }
   .mouse-sm-cursor-ne-resize {
-    cursor: "ne-resize" !important;
+    cursor: ne-resize !important;
   }
   .mouse-sm-cursor-nesw-resize {
-    cursor: "nesw-resize" !important;
+    cursor: nesw-resize !important;
   }
   .mouse-sm-cursor-ns-resize {
-    cursor: "ns-resize" !important;
+    cursor: ns-resize !important;
   }
   .mouse-sm-cursor-nw-resize {
-    cursor: "nw-resize" !important;
+    cursor: nw-resize !important;
   }
   .mouse-sm-cursor-nwse-resize {
-    cursor: "nwse-resize" !important;
+    cursor: nwse-resize !important;
   }
   .mouse-sm-cursor-row-resize {
-    cursor: "row-resize" !important;
+    cursor: row-resize !important;
   }
   .mouse-sm-cursor-s-resize {
-    cursor: "s-resize" !important;
+    cursor: s-resize !important;
   }
   .mouse-sm-cursor-se-resize {
-    cursor: "se-resize" !important;
+    cursor: se-resize !important;
   }
   .mouse-sm-cursor-sw-resize {
-    cursor: "sw-resize" !important;
+    cursor: sw-resize !important;
   }
   .mouse-sm-cursor-w-resize {
-    cursor: "w-resize" !important;
+    cursor: w-resize !important;
   }
   .mouse-sm-pointer-auto {
-    pointer-events: "auto" !important;
+    pointer-events: auto !important;
   }
   .mouse-sm-pointer-none {
-    pointer-events: "none" !important;
+    pointer-events: none !important;
   }
   .mouse-sm-pointer-visible-painter {
-    pointer-events: "visiblePainted" !important;
+    pointer-events: visiblePainted !important;
   }
   .mouse-sm-pointer-visible-fill {
-    pointer-events: "visibleFill" !important;
+    pointer-events: visibleFill !important;
   }
   .mouse-sm-pointer-visible-stroke {
-    pointer-events: "visibleStroke" !important;
+    pointer-events: visibleStroke !important;
   }
   .mouse-sm-pointer-visible {
-    pointer-events: "visible" !important;
+    pointer-events: visible !important;
   }
   .mouse-sm-pointer-painter {
-    pointer-events: "painted" !important;
+    pointer-events: painted !important;
   }
   .mouse-sm-pointer-fill {
-    pointer-events: "fill" !important;
+    pointer-events: fill !important;
   }
   .mouse-sm-pointer-stroke {
-    pointer-events: "stroke" !important;
+    pointer-events: stroke !important;
   }
   .mouse-sm-ponter-all {
-    pointer-events: "all" !important;
+    pointer-events: all !important;
   }
 }
 @media (min-width: 768px) {
   .mouse-md-cursor-auto {
-    cursor: "auto" !important;
+    cursor: auto !important;
   }
   .mouse-md-cursor-default {
-    cursor: "default" !important;
+    cursor: default !important;
   }
   .mouse-md-cursor-none {
-    cursor: "none" !important;
+    cursor: none !important;
   }
   .mouse-md-cursor-context-menu {
-    cursor: "context-menu" !important;
+    cursor: context-menu !important;
   }
   .mouse-md-cursor-help {
-    cursor: "help" !important;
+    cursor: help !important;
   }
-  .mouse-md-cursor-ponter {
-    cursor: "pointer" !important;
+  .mouse-md-cursor-pointer {
+    cursor: pointer !important;
   }
   .mouse-md-cursor-progress {
-    cursor: "progress" !important;
+    cursor: progress !important;
   }
   .mouse-md-cursor-wait {
-    cursor: "wait" !important;
+    cursor: wait !important;
   }
   .mouse-md-cursor-cell {
-    cursor: "cell" !important;
+    cursor: cell !important;
   }
   .mouse-md-cursor-crosshair {
-    cursor: "crosshair" !important;
+    cursor: crosshair !important;
   }
   .mouse-md-cursor-text {
-    cursor: "text" !important;
+    cursor: text !important;
   }
   .mouse-md-cursor-vertical-text {
-    cursor: "vertical-text" !important;
+    cursor: vertical-text !important;
   }
   .mouse-md-cursor-alias {
-    cursor: "alias" !important;
+    cursor: alias !important;
   }
   .mouse-md-cursor-copy {
-    cursor: "copy" !important;
+    cursor: copy !important;
   }
   .mouse-md-cursor-move {
-    cursor: "move" !important;
+    cursor: move !important;
   }
   .mouse-md-cursor-no-drop {
-    cursor: "no-drop" !important;
+    cursor: no-drop !important;
   }
   .mouse-md-cursor-not-allowed {
-    cursor: "not-allowed" !important;
+    cursor: not-allowed !important;
   }
   .mouse-md-cursor-all-scroll {
-    cursor: "all-scroll" !important;
+    cursor: all-scroll !important;
   }
   .mouse-md-cursor-col-resize {
-    cursor: "col-resize" !important;
+    cursor: col-resize !important;
   }
   .mouse-md-cursor-e-resize {
-    cursor: "e-resize" !important;
+    cursor: e-resize !important;
   }
   .mouse-md-cursor-ew-resize {
-    cursor: "ew-resize" !important;
+    cursor: ew-resize !important;
   }
   .mouse-md-cursor-n-resize {
-    cursor: "n-resize" !important;
+    cursor: n-resize !important;
   }
   .mouse-md-cursor-ne-resize {
-    cursor: "ne-resize" !important;
+    cursor: ne-resize !important;
   }
   .mouse-md-cursor-nesw-resize {
-    cursor: "nesw-resize" !important;
+    cursor: nesw-resize !important;
   }
   .mouse-md-cursor-ns-resize {
-    cursor: "ns-resize" !important;
+    cursor: ns-resize !important;
   }
   .mouse-md-cursor-nw-resize {
-    cursor: "nw-resize" !important;
+    cursor: nw-resize !important;
   }
   .mouse-md-cursor-nwse-resize {
-    cursor: "nwse-resize" !important;
+    cursor: nwse-resize !important;
   }
   .mouse-md-cursor-row-resize {
-    cursor: "row-resize" !important;
+    cursor: row-resize !important;
   }
   .mouse-md-cursor-s-resize {
-    cursor: "s-resize" !important;
+    cursor: s-resize !important;
   }
   .mouse-md-cursor-se-resize {
-    cursor: "se-resize" !important;
+    cursor: se-resize !important;
   }
   .mouse-md-cursor-sw-resize {
-    cursor: "sw-resize" !important;
+    cursor: sw-resize !important;
   }
   .mouse-md-cursor-w-resize {
-    cursor: "w-resize" !important;
+    cursor: w-resize !important;
   }
   .mouse-md-pointer-auto {
-    pointer-events: "auto" !important;
+    pointer-events: auto !important;
   }
   .mouse-md-pointer-none {
-    pointer-events: "none" !important;
+    pointer-events: none !important;
   }
   .mouse-md-pointer-visible-painter {
-    pointer-events: "visiblePainted" !important;
+    pointer-events: visiblePainted !important;
   }
   .mouse-md-pointer-visible-fill {
-    pointer-events: "visibleFill" !important;
+    pointer-events: visibleFill !important;
   }
   .mouse-md-pointer-visible-stroke {
-    pointer-events: "visibleStroke" !important;
+    pointer-events: visibleStroke !important;
   }
   .mouse-md-pointer-visible {
-    pointer-events: "visible" !important;
+    pointer-events: visible !important;
   }
   .mouse-md-pointer-painter {
-    pointer-events: "painted" !important;
+    pointer-events: painted !important;
   }
   .mouse-md-pointer-fill {
-    pointer-events: "fill" !important;
+    pointer-events: fill !important;
   }
   .mouse-md-pointer-stroke {
-    pointer-events: "stroke" !important;
+    pointer-events: stroke !important;
   }
   .mouse-md-ponter-all {
-    pointer-events: "all" !important;
+    pointer-events: all !important;
   }
 }
 @media (min-width: 992px) {
   .mouse-lg-cursor-auto {
-    cursor: "auto" !important;
+    cursor: auto !important;
   }
   .mouse-lg-cursor-default {
-    cursor: "default" !important;
+    cursor: default !important;
   }
   .mouse-lg-cursor-none {
-    cursor: "none" !important;
+    cursor: none !important;
   }
   .mouse-lg-cursor-context-menu {
-    cursor: "context-menu" !important;
+    cursor: context-menu !important;
   }
   .mouse-lg-cursor-help {
-    cursor: "help" !important;
+    cursor: help !important;
   }
-  .mouse-lg-cursor-ponter {
-    cursor: "pointer" !important;
+  .mouse-lg-cursor-pointer {
+    cursor: pointer !important;
   }
   .mouse-lg-cursor-progress {
-    cursor: "progress" !important;
+    cursor: progress !important;
   }
   .mouse-lg-cursor-wait {
-    cursor: "wait" !important;
+    cursor: wait !important;
   }
   .mouse-lg-cursor-cell {
-    cursor: "cell" !important;
+    cursor: cell !important;
   }
   .mouse-lg-cursor-crosshair {
-    cursor: "crosshair" !important;
+    cursor: crosshair !important;
   }
   .mouse-lg-cursor-text {
-    cursor: "text" !important;
+    cursor: text !important;
   }
   .mouse-lg-cursor-vertical-text {
-    cursor: "vertical-text" !important;
+    cursor: vertical-text !important;
   }
   .mouse-lg-cursor-alias {
-    cursor: "alias" !important;
+    cursor: alias !important;
   }
   .mouse-lg-cursor-copy {
-    cursor: "copy" !important;
+    cursor: copy !important;
   }
   .mouse-lg-cursor-move {
-    cursor: "move" !important;
+    cursor: move !important;
   }
   .mouse-lg-cursor-no-drop {
-    cursor: "no-drop" !important;
+    cursor: no-drop !important;
   }
   .mouse-lg-cursor-not-allowed {
-    cursor: "not-allowed" !important;
+    cursor: not-allowed !important;
   }
   .mouse-lg-cursor-all-scroll {
-    cursor: "all-scroll" !important;
+    cursor: all-scroll !important;
   }
   .mouse-lg-cursor-col-resize {
-    cursor: "col-resize" !important;
+    cursor: col-resize !important;
   }
   .mouse-lg-cursor-e-resize {
-    cursor: "e-resize" !important;
+    cursor: e-resize !important;
   }
   .mouse-lg-cursor-ew-resize {
-    cursor: "ew-resize" !important;
+    cursor: ew-resize !important;
   }
   .mouse-lg-cursor-n-resize {
-    cursor: "n-resize" !important;
+    cursor: n-resize !important;
   }
   .mouse-lg-cursor-ne-resize {
-    cursor: "ne-resize" !important;
+    cursor: ne-resize !important;
   }
   .mouse-lg-cursor-nesw-resize {
-    cursor: "nesw-resize" !important;
+    cursor: nesw-resize !important;
   }
   .mouse-lg-cursor-ns-resize {
-    cursor: "ns-resize" !important;
+    cursor: ns-resize !important;
   }
   .mouse-lg-cursor-nw-resize {
-    cursor: "nw-resize" !important;
+    cursor: nw-resize !important;
   }
   .mouse-lg-cursor-nwse-resize {
-    cursor: "nwse-resize" !important;
+    cursor: nwse-resize !important;
   }
   .mouse-lg-cursor-row-resize {
-    cursor: "row-resize" !important;
+    cursor: row-resize !important;
   }
   .mouse-lg-cursor-s-resize {
-    cursor: "s-resize" !important;
+    cursor: s-resize !important;
   }
   .mouse-lg-cursor-se-resize {
-    cursor: "se-resize" !important;
+    cursor: se-resize !important;
   }
   .mouse-lg-cursor-sw-resize {
-    cursor: "sw-resize" !important;
+    cursor: sw-resize !important;
   }
   .mouse-lg-cursor-w-resize {
-    cursor: "w-resize" !important;
+    cursor: w-resize !important;
   }
   .mouse-lg-pointer-auto {
-    pointer-events: "auto" !important;
+    pointer-events: auto !important;
   }
   .mouse-lg-pointer-none {
-    pointer-events: "none" !important;
+    pointer-events: none !important;
   }
   .mouse-lg-pointer-visible-painter {
-    pointer-events: "visiblePainted" !important;
+    pointer-events: visiblePainted !important;
   }
   .mouse-lg-pointer-visible-fill {
-    pointer-events: "visibleFill" !important;
+    pointer-events: visibleFill !important;
   }
   .mouse-lg-pointer-visible-stroke {
-    pointer-events: "visibleStroke" !important;
+    pointer-events: visibleStroke !important;
   }
   .mouse-lg-pointer-visible {
-    pointer-events: "visible" !important;
+    pointer-events: visible !important;
   }
   .mouse-lg-pointer-painter {
-    pointer-events: "painted" !important;
+    pointer-events: painted !important;
   }
   .mouse-lg-pointer-fill {
-    pointer-events: "fill" !important;
+    pointer-events: fill !important;
   }
   .mouse-lg-pointer-stroke {
-    pointer-events: "stroke" !important;
+    pointer-events: stroke !important;
   }
   .mouse-lg-ponter-all {
-    pointer-events: "all" !important;
+    pointer-events: all !important;
   }
 }
 @media (min-width: 1200px) {
   .mouse-xl-cursor-auto {
-    cursor: "auto" !important;
+    cursor: auto !important;
   }
   .mouse-xl-cursor-default {
-    cursor: "default" !important;
+    cursor: default !important;
   }
   .mouse-xl-cursor-none {
-    cursor: "none" !important;
+    cursor: none !important;
   }
   .mouse-xl-cursor-context-menu {
-    cursor: "context-menu" !important;
+    cursor: context-menu !important;
   }
   .mouse-xl-cursor-help {
-    cursor: "help" !important;
+    cursor: help !important;
   }
-  .mouse-xl-cursor-ponter {
-    cursor: "pointer" !important;
+  .mouse-xl-cursor-pointer {
+    cursor: pointer !important;
   }
   .mouse-xl-cursor-progress {
-    cursor: "progress" !important;
+    cursor: progress !important;
   }
   .mouse-xl-cursor-wait {
-    cursor: "wait" !important;
+    cursor: wait !important;
   }
   .mouse-xl-cursor-cell {
-    cursor: "cell" !important;
+    cursor: cell !important;
   }
   .mouse-xl-cursor-crosshair {
-    cursor: "crosshair" !important;
+    cursor: crosshair !important;
   }
   .mouse-xl-cursor-text {
-    cursor: "text" !important;
+    cursor: text !important;
   }
   .mouse-xl-cursor-vertical-text {
-    cursor: "vertical-text" !important;
+    cursor: vertical-text !important;
   }
   .mouse-xl-cursor-alias {
-    cursor: "alias" !important;
+    cursor: alias !important;
   }
   .mouse-xl-cursor-copy {
-    cursor: "copy" !important;
+    cursor: copy !important;
   }
   .mouse-xl-cursor-move {
-    cursor: "move" !important;
+    cursor: move !important;
   }
   .mouse-xl-cursor-no-drop {
-    cursor: "no-drop" !important;
+    cursor: no-drop !important;
   }
   .mouse-xl-cursor-not-allowed {
-    cursor: "not-allowed" !important;
+    cursor: not-allowed !important;
   }
   .mouse-xl-cursor-all-scroll {
-    cursor: "all-scroll" !important;
+    cursor: all-scroll !important;
   }
   .mouse-xl-cursor-col-resize {
-    cursor: "col-resize" !important;
+    cursor: col-resize !important;
   }
   .mouse-xl-cursor-e-resize {
-    cursor: "e-resize" !important;
+    cursor: e-resize !important;
   }
   .mouse-xl-cursor-ew-resize {
-    cursor: "ew-resize" !important;
+    cursor: ew-resize !important;
   }
   .mouse-xl-cursor-n-resize {
-    cursor: "n-resize" !important;
+    cursor: n-resize !important;
   }
   .mouse-xl-cursor-ne-resize {
-    cursor: "ne-resize" !important;
+    cursor: ne-resize !important;
   }
   .mouse-xl-cursor-nesw-resize {
-    cursor: "nesw-resize" !important;
+    cursor: nesw-resize !important;
   }
   .mouse-xl-cursor-ns-resize {
-    cursor: "ns-resize" !important;
+    cursor: ns-resize !important;
   }
   .mouse-xl-cursor-nw-resize {
-    cursor: "nw-resize" !important;
+    cursor: nw-resize !important;
   }
   .mouse-xl-cursor-nwse-resize {
-    cursor: "nwse-resize" !important;
+    cursor: nwse-resize !important;
   }
   .mouse-xl-cursor-row-resize {
-    cursor: "row-resize" !important;
+    cursor: row-resize !important;
   }
   .mouse-xl-cursor-s-resize {
-    cursor: "s-resize" !important;
+    cursor: s-resize !important;
   }
   .mouse-xl-cursor-se-resize {
-    cursor: "se-resize" !important;
+    cursor: se-resize !important;
   }
   .mouse-xl-cursor-sw-resize {
-    cursor: "sw-resize" !important;
+    cursor: sw-resize !important;
   }
   .mouse-xl-cursor-w-resize {
-    cursor: "w-resize" !important;
+    cursor: w-resize !important;
   }
   .mouse-xl-pointer-auto {
-    pointer-events: "auto" !important;
+    pointer-events: auto !important;
   }
   .mouse-xl-pointer-none {
-    pointer-events: "none" !important;
+    pointer-events: none !important;
   }
   .mouse-xl-pointer-visible-painter {
-    pointer-events: "visiblePainted" !important;
+    pointer-events: visiblePainted !important;
   }
   .mouse-xl-pointer-visible-fill {
-    pointer-events: "visibleFill" !important;
+    pointer-events: visibleFill !important;
   }
   .mouse-xl-pointer-visible-stroke {
-    pointer-events: "visibleStroke" !important;
+    pointer-events: visibleStroke !important;
   }
   .mouse-xl-pointer-visible {
-    pointer-events: "visible" !important;
+    pointer-events: visible !important;
   }
   .mouse-xl-pointer-painter {
-    pointer-events: "painted" !important;
+    pointer-events: painted !important;
   }
   .mouse-xl-pointer-fill {
-    pointer-events: "fill" !important;
+    pointer-events: fill !important;
   }
   .mouse-xl-pointer-stroke {
-    pointer-events: "stroke" !important;
+    pointer-events: stroke !important;
   }
   .mouse-xl-ponter-all {
-    pointer-events: "all" !important;
+    pointer-events: all !important;
   }
 }
 @media (min-width: 1400px) {
   .mouse-xxl-cursor-auto {
-    cursor: "auto" !important;
+    cursor: auto !important;
   }
   .mouse-xxl-cursor-default {
-    cursor: "default" !important;
+    cursor: default !important;
   }
   .mouse-xxl-cursor-none {
-    cursor: "none" !important;
+    cursor: none !important;
   }
   .mouse-xxl-cursor-context-menu {
-    cursor: "context-menu" !important;
+    cursor: context-menu !important;
   }
   .mouse-xxl-cursor-help {
-    cursor: "help" !important;
+    cursor: help !important;
   }
-  .mouse-xxl-cursor-ponter {
-    cursor: "pointer" !important;
+  .mouse-xxl-cursor-pointer {
+    cursor: pointer !important;
   }
   .mouse-xxl-cursor-progress {
-    cursor: "progress" !important;
+    cursor: progress !important;
   }
   .mouse-xxl-cursor-wait {
-    cursor: "wait" !important;
+    cursor: wait !important;
   }
   .mouse-xxl-cursor-cell {
-    cursor: "cell" !important;
+    cursor: cell !important;
   }
   .mouse-xxl-cursor-crosshair {
-    cursor: "crosshair" !important;
+    cursor: crosshair !important;
   }
   .mouse-xxl-cursor-text {
-    cursor: "text" !important;
+    cursor: text !important;
   }
   .mouse-xxl-cursor-vertical-text {
-    cursor: "vertical-text" !important;
+    cursor: vertical-text !important;
   }
   .mouse-xxl-cursor-alias {
-    cursor: "alias" !important;
+    cursor: alias !important;
   }
   .mouse-xxl-cursor-copy {
-    cursor: "copy" !important;
+    cursor: copy !important;
   }
   .mouse-xxl-cursor-move {
-    cursor: "move" !important;
+    cursor: move !important;
   }
   .mouse-xxl-cursor-no-drop {
-    cursor: "no-drop" !important;
+    cursor: no-drop !important;
   }
   .mouse-xxl-cursor-not-allowed {
-    cursor: "not-allowed" !important;
+    cursor: not-allowed !important;
   }
   .mouse-xxl-cursor-all-scroll {
-    cursor: "all-scroll" !important;
+    cursor: all-scroll !important;
   }
   .mouse-xxl-cursor-col-resize {
-    cursor: "col-resize" !important;
+    cursor: col-resize !important;
   }
   .mouse-xxl-cursor-e-resize {
-    cursor: "e-resize" !important;
+    cursor: e-resize !important;
   }
   .mouse-xxl-cursor-ew-resize {
-    cursor: "ew-resize" !important;
+    cursor: ew-resize !important;
   }
   .mouse-xxl-cursor-n-resize {
-    cursor: "n-resize" !important;
+    cursor: n-resize !important;
   }
   .mouse-xxl-cursor-ne-resize {
-    cursor: "ne-resize" !important;
+    cursor: ne-resize !important;
   }
   .mouse-xxl-cursor-nesw-resize {
-    cursor: "nesw-resize" !important;
+    cursor: nesw-resize !important;
   }
   .mouse-xxl-cursor-ns-resize {
-    cursor: "ns-resize" !important;
+    cursor: ns-resize !important;
   }
   .mouse-xxl-cursor-nw-resize {
-    cursor: "nw-resize" !important;
+    cursor: nw-resize !important;
   }
   .mouse-xxl-cursor-nwse-resize {
-    cursor: "nwse-resize" !important;
+    cursor: nwse-resize !important;
   }
   .mouse-xxl-cursor-row-resize {
-    cursor: "row-resize" !important;
+    cursor: row-resize !important;
   }
   .mouse-xxl-cursor-s-resize {
-    cursor: "s-resize" !important;
+    cursor: s-resize !important;
   }
   .mouse-xxl-cursor-se-resize {
-    cursor: "se-resize" !important;
+    cursor: se-resize !important;
   }
   .mouse-xxl-cursor-sw-resize {
-    cursor: "sw-resize" !important;
+    cursor: sw-resize !important;
   }
   .mouse-xxl-cursor-w-resize {
-    cursor: "w-resize" !important;
+    cursor: w-resize !important;
   }
   .mouse-xxl-pointer-auto {
-    pointer-events: "auto" !important;
+    pointer-events: auto !important;
   }
   .mouse-xxl-pointer-none {
-    pointer-events: "none" !important;
+    pointer-events: none !important;
   }
   .mouse-xxl-pointer-visible-painter {
-    pointer-events: "visiblePainted" !important;
+    pointer-events: visiblePainted !important;
   }
   .mouse-xxl-pointer-visible-fill {
-    pointer-events: "visibleFill" !important;
+    pointer-events: visibleFill !important;
   }
   .mouse-xxl-pointer-visible-stroke {
-    pointer-events: "visibleStroke" !important;
+    pointer-events: visibleStroke !important;
   }
   .mouse-xxl-pointer-visible {
-    pointer-events: "visible" !important;
+    pointer-events: visible !important;
   }
   .mouse-xxl-pointer-painter {
-    pointer-events: "painted" !important;
+    pointer-events: painted !important;
   }
   .mouse-xxl-pointer-fill {
-    pointer-events: "fill" !important;
+    pointer-events: fill !important;
   }
   .mouse-xxl-pointer-stroke {
-    pointer-events: "stroke" !important;
+    pointer-events: stroke !important;
   }
   .mouse-xxl-ponter-all {
-    pointer-events: "all" !important;
+    pointer-events: all !important;
   }
 }
 .no-border {

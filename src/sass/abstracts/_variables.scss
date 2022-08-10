@@ -193,7 +193,8 @@ $flex-api : (
     'flex-direction' : (
         'row' : row,
         'row-reverse' : row-reverse,
-        'column' : column-reverse
+        'column' : column,
+        'column-reverse': column-reverse
     ),
     'justify-content' : (
         'justify-start' : flex-start,

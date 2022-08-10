@@ -2,7 +2,7 @@
 
 var vue = require('vue');
 
-var script$a = {
+var script$b = {
     name: 'doro-button',
     props:{
         type:{
@@ -115,12 +115,12 @@ var script$a = {
     }
 };
 
-const _hoisted_1$7 = ["type"];
+const _hoisted_1$8 = ["type"];
 
-function render$a(_ctx, _cache, $props, $setup, $data, $options) {
+function render$b(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("button", {
     type: $props.type,
-    class: vue.normalizeClass(`btn ${$options.classList} ${$props.size} ${$options.isDisabled? 'no-pointer-events op-60': ''}`),
+    class: vue.normalizeClass(`btn mouse-cursor-pointer ${$options.classList} ${$props.size} ${$options.isDisabled? 'no-pointer-events op-60': ''}`),
     style: vue.normalizeStyle($options.style),
     onClick: _cache[0] || (_cache[0] = e=>_ctx.$emit('click', e)),
     onFocus: _cache[1] || (_cache[1] = e=>_ctx.$emit('focus', e)),
@@ -131,13 +131,13 @@ function render$a(_ctx, _cache, $props, $setup, $data, $options) {
     onMouseleave: _cache[6] || (_cache[6] = e=>_ctx.$emit('mouseleave', e))
   }, [
     vue.renderSlot(_ctx.$slots, "default")
-  ], 46 /* CLASS, STYLE, PROPS, HYDRATE_EVENTS */, _hoisted_1$7))
+  ], 46 /* CLASS, STYLE, PROPS, HYDRATE_EVENTS */, _hoisted_1$8))
 }
 
-script$a.render = render$a;
-script$a.__file = "src/components/doro-button.vue";
+script$b.render = render$b;
+script$b.__file = "src/components/doro-button.vue";
 
-var script$9 = {
+var script$a = {
     name: 'doro-checkbox',
     props:{
         modelValue:{
@@ -194,30 +194,29 @@ var script$9 = {
     }
 };
 
-const _hoisted_1$6 = /*#__PURE__*/vue.createElementVNode("div", { class: "checkmark pos-absolute" }, null, -1 /* HOISTED */);
+const _hoisted_1$7 = /*#__PURE__*/vue.createElementVNode("div", { class: "checkmark pos-absolute" }, null, -1 /* HOISTED */);
+const _hoisted_2$4 = ["value"];
 
-function render$9(_ctx, _cache, $props, $setup, $data, $options) {
+function render$a(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("label", {
-    onMousedown: _cache[1] || (_cache[1] = (...args) => ($options.handleMouseDown && $options.handleMouseDown(...args))),
-    class: vue.normalizeClass(["checkbox pos-relative d-flex flex-row", {'checked' : $props.modelValue , 'no-pointer-events op-60': $props.disabled}]),
+    onMousedown: _cache[0] || (_cache[0] = (...args) => ($options.handleMouseDown && $options.handleMouseDown(...args))),
+    class: vue.normalizeClass(["checkbox mouse-cursor-pointer pos-relative d-flex flex-row", {'checked' : $props.modelValue , 'no-pointer-events op-60': $props.disabled}]),
     style: vue.normalizeStyle($options.style)
   }, [
-    _hoisted_1$6,
+    _hoisted_1$7,
     vue.createElementVNode("span", null, vue.toDisplayString($props.label), 1 /* TEXT */),
-    vue.withDirectives(vue.createElementVNode("input", {
+    vue.createElementVNode("input", {
       type: "checkbox",
-      "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((_ctx.modalValue) = $event)),
+      value: $props.modelValue,
       class: "pos-absolute"
-    }, null, 512 /* NEED_PATCH */), [
-      [vue.vModelCheckbox, _ctx.modalValue]
-    ])
+    }, null, 8 /* PROPS */, _hoisted_2$4)
   ], 38 /* CLASS, STYLE, HYDRATE_EVENTS */))
 }
 
-script$9.render = render$9;
-script$9.__file = "src/components/doro-checkbox.vue";
+script$a.render = render$a;
+script$a.__file = "src/components/doro-checkbox.vue";
 
-var script$8 = {
+var script$9 = {
     name:'doro-chip',
     props:{
         size:{
@@ -259,16 +258,16 @@ var script$8 = {
     }
 };
 
-function render$8(_ctx, _cache, $props, $setup, $data, $options) {
+function render$9(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("div", {
-    class: vue.normalizeClass(`d-inline chip ${$options.classList} ${$props.size}`)
+    class: vue.normalizeClass(`d-inline chip ${$options.classList} ${$props.size} mouse-cursor-default`)
   }, [
     vue.renderSlot(_ctx.$slots, "default")
   ], 2 /* CLASS */))
 }
 
-script$8.render = render$8;
-script$8.__file = "src/components/doro-chip.vue";
+script$9.render = render$9;
+script$9.__file = "src/components/doro-chip.vue";
 
 /**
  * Returns a function, that, as long as it continues to be invoked, will not
@@ -298,10 +297,10 @@ script$8.__file = "src/components/doro-chip.vue";
 	}
 }
 
-var script$7 = {
+var script$8 = {
     name: 'doro-dropdown',
     components:{
-        DoroButton: script$a
+        DoroButton: script$b
     },
     props:{
         width:{
@@ -381,13 +380,13 @@ var script$7 = {
     }
 };
 
-const _hoisted_1$5 = { class: "dropdown" };
+const _hoisted_1$6 = { class: "dropdown" };
 const _hoisted_2$3 = /*#__PURE__*/vue.createTextVNode("Options");
 
-function render$7(_ctx, _cache, $props, $setup, $data, $options) {
+function render$8(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_doro_button = vue.resolveComponent("doro-button");
 
-  return (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$5, [
+  return (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$6, [
     vue.createElementVNode("div", {
       class: vue.normalizeClass(["dropdown-trigger", {'open':$data.open}]),
       tabindex: "0",
@@ -418,8 +417,8 @@ function render$7(_ctx, _cache, $props, $setup, $data, $options) {
   ]))
 }
 
-script$7.render = render$7;
-script$7.__file = "src/components/doro-dropdown.vue";
+script$8.render = render$8;
+script$8.__file = "src/components/doro-dropdown.vue";
 
 const toUnixTimestamp = (date) =>{
     return parseInt(date.getTime() / 1000).toFixed(0)
@@ -575,7 +574,7 @@ class Validator{
     }
 }
 
-var script$6 = {
+var script$7 = {
     name: 'doro-input',
     emits:['blur', 'input', 'update:modelValue', 'focus', 'valid' , 'invalid', 'click'],
     props:{
@@ -720,9 +719,9 @@ var script$6 = {
     }
 };
 
-const _hoisted_1$4 = ["type", "value", "placeholder"];
+const _hoisted_1$5 = ["type", "value", "placeholder"];
 
-function render$6(_ctx, _cache, $props, $setup, $data, $options) {
+function render$7(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("input", {
     style: vue.normalizeStyle($options.style),
     class: vue.normalizeClass(`${$options.classList} ${$props.size} ${$options.isReadonly ? 'no-pointer-events' : ''} ${$options.isDisabled ? 'no-pointer-events op-60' : ''}`),
@@ -734,13 +733,13 @@ function render$6(_ctx, _cache, $props, $setup, $data, $options) {
     onBlur: _cache[1] || (_cache[1] = (...args) => ($options.handleBlur && $options.handleBlur(...args))),
     onFocus: _cache[2] || (_cache[2] = (...args) => ($options.handleFocus && $options.handleFocus(...args))),
     onClick: _cache[3] || (_cache[3] = e=>_ctx.$emit('click', e))
-  }, null, 46 /* CLASS, STYLE, PROPS, HYDRATE_EVENTS */, _hoisted_1$4))
+  }, null, 46 /* CLASS, STYLE, PROPS, HYDRATE_EVENTS */, _hoisted_1$5))
 }
 
-script$6.render = render$6;
-script$6.__file = "src/components/doro-input.vue";
+script$7.render = render$7;
+script$7.__file = "src/components/doro-input.vue";
 
-var script$5 = {
+var script$6 = {
     name: 'doro-modal',
     props:{
         open:{
@@ -790,7 +789,7 @@ var script$5 = {
     }
 };
 
-function render$5(_ctx, _cache, $props, $setup, $data, $options) {
+function render$6(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createBlock(vue.Teleport, { to: "body" }, [
     vue.createElementVNode("div", {
       class: vue.normalizeClass(["modal-overlay", {'open':$props.open}]),
@@ -809,10 +808,10 @@ function render$5(_ctx, _cache, $props, $setup, $data, $options) {
   ]))
 }
 
-script$5.render = render$5;
-script$5.__file = "src/components/doro-modal.vue";
+script$6.render = render$6;
+script$6.__file = "src/components/doro-modal.vue";
 
-var script$4 = {
+var script$5 = {
     name: 'doro-off-canvas',
     props:{
         open:{
@@ -845,7 +844,7 @@ var script$4 = {
     }
 };
 
-function render$4(_ctx, _cache, $props, $setup, $data, $options) {
+function render$5(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createBlock(vue.Teleport, { to: "body" }, [
     vue.createElementVNode("div", {
       class: vue.normalizeClass(["off-canvas-overlay", {'open':$props.open }]),
@@ -861,10 +860,10 @@ function render$4(_ctx, _cache, $props, $setup, $data, $options) {
   ]))
 }
 
-script$4.render = render$4;
-script$4.__file = "src/components/doro-off-canvas.vue";
+script$5.render = render$5;
+script$5.__file = "src/components/doro-off-canvas.vue";
 
-var script$3 = {
+var script$4 = {
     name: 'doro-pagination',
     props:{
         showArrows : {
@@ -955,7 +954,7 @@ var script$3 = {
     },
 };
 
-const _hoisted_1$3 = { class: "d-flex flex-row pagination" };
+const _hoisted_1$4 = { class: "d-flex flex-row pagination" };
 const _hoisted_2$2 = { key: 0 };
 const _hoisted_3$2 = /*#__PURE__*/vue.createTextVNode(" < ");
 const _hoisted_4$2 = { key: 1 };
@@ -965,10 +964,10 @@ const _hoisted_7$1 = /*#__PURE__*/vue.createTextVNode(" ... ");
 const _hoisted_8 = { key: 3 };
 const _hoisted_9 = /*#__PURE__*/vue.createTextVNode(" > ");
 
-function render$3(_ctx, _cache, $props, $setup, $data, $options) {
+function render$4(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_doro_button = vue.resolveComponent("doro-button");
 
-  return (vue.openBlock(), vue.createElementBlock("ul", _hoisted_1$3, [
+  return (vue.openBlock(), vue.createElementBlock("ul", _hoisted_1$4, [
     ($props.showArrows)
       ? (vue.openBlock(), vue.createElementBlock("li", _hoisted_2$2, [
           vue.createVNode(_component_doro_button, {
@@ -1044,15 +1043,15 @@ function render$3(_ctx, _cache, $props, $setup, $data, $options) {
   ]))
 }
 
-script$3.render = render$3;
-script$3.__file = "src/components/doro-pagination.vue";
+script$4.render = render$4;
+script$4.__file = "src/components/doro-pagination.vue";
 
-var script$2 = {
+var script$3 = {
     name: 'doro-select',
     components:{
-        DoroDropdown: script$7,
-        DoroInput: script$6,
-        DoroChip: script$8
+        DoroDropdown: script$8,
+        DoroInput: script$7,
+        DoroChip: script$9
     },
     watch:{
         multiple(newVal){
@@ -1199,7 +1198,7 @@ var script$2 = {
     }
 };
 
-const _hoisted_1$2 = { ref: "trigger-wrapper" };
+const _hoisted_1$3 = { ref: "trigger-wrapper" };
 const _hoisted_2$1 = {
   key: 0,
   class: "pos-relative dropdown-trigger-wrapper"
@@ -1217,52 +1216,57 @@ const _hoisted_5$1 = { class: "d-inline-block pos-absolute" };
 const _hoisted_6 = ["onClick"];
 const _hoisted_7 = ["onClick"];
 
-function render$2(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_doroinput = vue.resolveComponent("doroinput");
-  const _component_dorochip = vue.resolveComponent("dorochip");
-  const _component_dorodropdown = vue.resolveComponent("dorodropdown");
+function render$3(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_doro_input = vue.resolveComponent("doro-input");
+  const _component_doro_chip = vue.resolveComponent("doro-chip");
+  const _component_doro_dropdown = vue.resolveComponent("doro-dropdown");
 
   return (vue.openBlock(), vue.createElementBlock("div", {
-    class: "doroselect-wrapper",
+    class: "doro-select-wrapper",
     style: vue.normalizeStyle($options.style)
   }, [
-    vue.createVNode(_component_dorodropdown, {
+    vue.createVNode(_component_doro_dropdown, {
       ref: "dropdown",
       class: "select-trigger",
       width: $data.triggerWidth
     }, {
       trigger: vue.withCtx(() => [
-        vue.createElementVNode("div", _hoisted_1$2, [
+        vue.createElementVNode("div", _hoisted_1$3, [
           (!$options.isMultiple)
             ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$1, [
                 (!$data.isFocus)
                   ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_3$1, vue.toDisplayString($options.currentValue), 1 /* TEXT */))
                   : vue.createCommentVNode("v-if", true),
-                vue.createVNode(_component_doroinput, {
+                vue.createVNode(_component_doro_input, {
                   ref: "trigger",
-                  "v-model": $options.searchValue,
+                  class: vue.normalizeClass({'mouse-cursor-pointer':!$data.isFocus}),
+                  modelValue: $options.searchValue,
+                  "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => (($options.searchValue) = $event)),
                   onClick: $options.handleClick,
                   onFocus: $options.handleFocus,
                   onBlur: $options.handleBlur
-                }, null, 8 /* PROPS */, ["v-model", "onClick", "onFocus", "onBlur"])
+                }, null, 8 /* PROPS */, ["class", "modelValue", "onClick", "onFocus", "onBlur"])
               ]))
             : (vue.openBlock(), vue.createElementBlock("div", _hoisted_4$1, [
-                vue.createVNode(_component_doroinput, {
+                vue.createVNode(_component_doro_input, {
                   ref: "trigger",
                   onClick: $options.handleClick,
+                  class: vue.normalizeClass({'mouse-cursor-pointer':!$data.isFocus}),
                   modelValue: $options.searchValue,
-                  "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => (($options.searchValue) = $event))
-                }, null, 8 /* PROPS */, ["onClick", "modelValue"]),
+                  "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => (($options.searchValue) = $event)),
+                  onFocus: $options.handleFocus,
+                  onBlur: $options.handleBlur
+                }, null, 8 /* PROPS */, ["onClick", "class", "modelValue", "onFocus", "onBlur"]),
                 vue.createElementVNode("div", _hoisted_5$1, [
                   (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList($props.modelValue, (val) => {
-                    return (vue.openBlock(), vue.createBlock(_component_dorochip, {
+                    return (vue.openBlock(), vue.createBlock(_component_doro_chip, {
                       class: "mr-50",
                       key: val[$props.valueKey]
                     }, {
                       default: vue.withCtx(() => [
                         vue.createTextVNode(vue.toDisplayString(val[$props.labelKey]) + " ", 1 /* TEXT */),
                         vue.createElementVNode("span", {
-                          class: "ml-25 cursor-pointer",
+                          class: "ml-25 mouse-cursor-pointer",
                           onClick: $event => ($options.removeValue(val))
                         }, "×", 8 /* PROPS */, _hoisted_6)
                       ]),
@@ -1287,10 +1291,10 @@ function render$2(_ctx, _cache, $props, $setup, $data, $options) {
   ], 4 /* STYLE */))
 }
 
-script$2.render = render$2;
-script$2.__file = "src/components/doro-select.vue";
+script$3.render = render$3;
+script$3.__file = "src/components/doro-select.vue";
 
-var script$1 = {
+var script$2 = {
     name: 'doro-switch',
     props:{
         modelValue:{
@@ -1313,14 +1317,14 @@ var script$1 = {
     }
 };
 
-const _hoisted_1$1 = /*#__PURE__*/vue.createElementVNode("div", { class: "lever" }, null, -1 /* HOISTED */);
+const _hoisted_1$2 = /*#__PURE__*/vue.createElementVNode("div", { class: "lever" }, null, -1 /* HOISTED */);
 
-function render$1(_ctx, _cache, $props, $setup, $data, $options) {
+function render$2(_ctx, _cache, $props, $setup, $data, $options) {
   return (vue.openBlock(), vue.createElementBlock("label", {
     onMousedown: _cache[1] || (_cache[1] = (...args) => ($options.handleMouseDown && $options.handleMouseDown(...args))),
     class: vue.normalizeClass(["switch pos-relative d-flex flex-row", { 'switch-on':$props.modelValue , 'no-pointer-events op-60': $props.disabled}])
   }, [
-    _hoisted_1$1,
+    _hoisted_1$2,
     vue.withDirectives(vue.createElementVNode("input", {
       type: "checkbox",
       "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((_ctx.modalValue) = $event)),
@@ -1331,10 +1335,95 @@ function render$1(_ctx, _cache, $props, $setup, $data, $options) {
   ], 34 /* CLASS, HYDRATE_EVENTS */))
 }
 
-script$1.render = render$1;
-script$1.__file = "src/components/doro-switch.vue";
+script$2.render = render$2;
+script$2.__file = "src/components/doro-switch.vue";
 
-var components = { Button: script$a, Checkbox: script$9, Chip: script$8, Dropdown: script$7, Input: script$6, Modal: script$5, OffCanvas: script$4, Select: script$2, Switch: script$1 , Pagination: script$3 };
+var script$1 = {
+    props:{
+        label: {
+            type: String,
+            default: ''
+        },
+        value:{
+            required:true
+        },
+        modelValue:{
+            type:Boolean,
+            default: false
+        },
+        variation:{
+            type: String,
+            default: 'primary'
+        },
+        disabled:{
+            type:[Boolean, String],
+            default: false,
+            validation:(value)=>['true', true, 'false', false].includes(value)
+        }
+    },
+    computed:{
+        style(){
+            return {
+                '--radio-color': this.getColor()
+            }
+        },
+        isChecked(){
+            return this.value == this.modelValue
+        },
+        isDisabled(){
+            return ['true', true].includes(this.disabled)
+        }
+    },
+    methods:{
+        getColor(){
+            switch (this.variation) {
+                case 'primary':
+                    return 'var(--color-primary-500)'
+                case 'accent1':
+                    return 'var(--color-accent1-500)'
+                case 'accent2':
+                    return 'var(--color-accent2-500)'
+                case 'gray':
+                    return 'var(--color-gray-900)'
+                case 'light':
+                    return 'var(--color-gray-100)'
+                case 'green':
+                    return 'var(--color-green-500)'
+                case 'red':
+                    return 'var(--color-red-500)'
+                default:
+                    return 'var(--color-primary-500)'
+            }
+        }
+    }
+};
+
+const _hoisted_1$1 = ["value", "checked"];
+
+function render$1(_ctx, _cache, $props, $setup, $data, $options) {
+  return (vue.openBlock(), vue.createElementBlock("label", {
+    class: vue.normalizeClass(["radio-button pos-relative pl-200 cursor-pointer", {'checked':$options.isChecked}]),
+    style: vue.normalizeStyle($options.style)
+  }, [
+    vue.createTextVNode(vue.toDisplayString($props.label) + " ", 1 /* TEXT */),
+    vue.withDirectives(vue.createElementVNode("input", vue.mergeProps({
+      type: "radio",
+      ref: "radio",
+      class: "pos-absolute"
+    }, _ctx.$attrs, {
+      "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => (($props.modelValue) = $event)),
+      value: $props.value,
+      checked: $options.isChecked
+    }), null, 16 /* FULL_PROPS */, _hoisted_1$1), [
+      [vue.vModelRadio, $props.modelValue]
+    ])
+  ], 6 /* CLASS, STYLE */))
+}
+
+script$1.render = render$1;
+script$1.__file = "src/components/doro-radio-button.vue";
+
+var components = { Button: script$b, Checkbox: script$a, Chip: script$9, Dropdown: script$8, Input: script$7, Modal: script$6, OffCanvas: script$5, Radio: script$1 , Select: script$3, Switch: script$2 , Pagination: script$4 };
 
 /**
  * Returns a function, that, when invoked, will only be triggered at most once during a given window of time. 
@@ -1390,8 +1479,8 @@ var components = { Button: script$a, Checkbox: script$9, Chip: script$8, Dropdow
 
 var script = {
     components:{
-        doroModal: script$5,
-        doroButton: script$a
+        doroModal: script$6,
+        doroButton: script$b
     },
     mounted(){
         document.body.addEventListener('doro-show-dialog', this.handleOpenDialogEvent);
