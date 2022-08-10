@@ -8116,91 +8116,91 @@ button:hover {
   flex-shrink: 0 !important;
 }
 
-.flex-0 {
+.flex-gap-0 {
   gap: 0rem !important;
 }
 
-.flex-25 {
+.flex-gap-25 {
   gap: 0.25rem !important;
 }
 
-.flex-50 {
+.flex-gap-50 {
   gap: 0.5rem !important;
 }
 
-.flex-75 {
+.flex-gap-75 {
   gap: 0.75rem !important;
 }
 
-.flex-100 {
+.flex-gap-100 {
   gap: 1rem !important;
 }
 
-.flex-125 {
+.flex-gap-125 {
   gap: 1.25rem !important;
 }
 
-.flex-150 {
+.flex-gap-150 {
   gap: 1.5rem !important;
 }
 
-.flex-175 {
+.flex-gap-175 {
   gap: 1.75rem !important;
 }
 
-.flex-200 {
+.flex-gap-200 {
   gap: 2rem !important;
 }
 
-.flex-225 {
+.flex-gap-225 {
   gap: 2.25rem !important;
 }
 
-.flex-250 {
+.flex-gap-250 {
   gap: 2.5rem !important;
 }
 
-.flex-275 {
+.flex-gap-275 {
   gap: 2.75rem !important;
 }
 
-.flex-300 {
+.flex-gap-300 {
   gap: 3rem !important;
 }
 
-.flex-325 {
+.flex-gap-325 {
   gap: 3.25 !important;
 }
 
-.flex-350 {
+.flex-gap-350 {
   gap: 3.53rem !important;
 }
 
-.flex-375 {
+.flex-gap-375 {
   gap: 3.75rem !important;
 }
 
-.flex-400 {
+.flex-gap-400 {
   gap: 4rem !important;
 }
 
-.flex-425 {
+.flex-gap-425 {
   gap: 4.25rem !important;
 }
 
-.flex-450 {
+.flex-gap-450 {
   gap: 4.5rem !important;
 }
 
-.flex-475 {
+.flex-gap-475 {
   gap: 4.75rem !important;
 }
 
-.flex-500 {
+.flex-gap-500 {
   gap: 5rem !important;
 }
 
-.flex-auto {
+.flex-gap-auto {
   gap: auto !important;
 }
 
@@ -8334,70 +8334,70 @@ button:hover {
   .flex-sm-prevent-grow {
     flex-shrink: 0 !important;
   }
-  .flex-sm-0 {
+  .flex-sm-gap-0 {
     gap: 0rem !important;
   }
-  .flex-sm-25 {
+  .flex-sm-gap-25 {
     gap: 0.25rem !important;
   }
-  .flex-sm-50 {
+  .flex-sm-gap-50 {
     gap: 0.5rem !important;
   }
-  .flex-sm-75 {
+  .flex-sm-gap-75 {
     gap: 0.75rem !important;
   }
-  .flex-sm-100 {
+  .flex-sm-gap-100 {
     gap: 1rem !important;
   }
-  .flex-sm-125 {
+  .flex-sm-gap-125 {
     gap: 1.25rem !important;
   }
-  .flex-sm-150 {
+  .flex-sm-gap-150 {
     gap: 1.5rem !important;
   }
-  .flex-sm-175 {
+  .flex-sm-gap-175 {
     gap: 1.75rem !important;
   }
-  .flex-sm-200 {
+  .flex-sm-gap-200 {
     gap: 2rem !important;
   }
-  .flex-sm-225 {
+  .flex-sm-gap-225 {
     gap: 2.25rem !important;
   }
-  .flex-sm-250 {
+  .flex-sm-gap-250 {
     gap: 2.5rem !important;
   }
-  .flex-sm-275 {
+  .flex-sm-gap-275 {
     gap: 2.75rem !important;
   }
-  .flex-sm-300 {
+  .flex-sm-gap-300 {
     gap: 3rem !important;
   }
-  .flex-sm-325 {
+  .flex-sm-gap-325 {
     gap: 3.25 !important;
   }
-  .flex-sm-350 {
+  .flex-sm-gap-350 {
     gap: 3.53rem !important;
   }
-  .flex-sm-375 {
+  .flex-sm-gap-375 {
     gap: 3.75rem !important;
   }
-  .flex-sm-400 {
+  .flex-sm-gap-400 {
     gap: 4rem !important;
   }
-  .flex-sm-425 {
+  .flex-sm-gap-425 {
     gap: 4.25rem !important;
   }
-  .flex-sm-450 {
+  .flex-sm-gap-450 {
     gap: 4.5rem !important;
   }
-  .flex-sm-475 {
+  .flex-sm-gap-475 {
     gap: 4.75rem !important;
   }
-  .flex-sm-500 {
+  .flex-sm-gap-500 {
     gap: 5rem !important;
   }
-  .flex-sm-auto {
+  .flex-sm-gap-auto {
     gap: auto !important;
   }
 }
@@ -8531,70 +8531,70 @@ button:hover {
   .flex-md-prevent-grow {
     flex-shrink: 0 !important;
   }
-  .flex-md-0 {
+  .flex-md-gap-0 {
     gap: 0rem !important;
   }
-  .flex-md-25 {
+  .flex-md-gap-25 {
     gap: 0.25rem !important;
   }
-  .flex-md-50 {
+  .flex-md-gap-50 {
     gap: 0.5rem !important;
   }
-  .flex-md-75 {
+  .flex-md-gap-75 {
     gap: 0.75rem !important;
   }
-  .flex-md-100 {
+  .flex-md-gap-100 {
     gap: 1rem !important;
   }
-  .flex-md-125 {
+  .flex-md-gap-125 {
     gap: 1.25rem !important;
   }
-  .flex-md-150 {
+  .flex-md-gap-150 {
     gap: 1.5rem !important;
   }
-  .flex-md-175 {
+  .flex-md-gap-175 {
     gap: 1.75rem !important;
   }
-  .flex-md-200 {
+  .flex-md-gap-200 {
     gap: 2rem !important;
   }
-  .flex-md-225 {
+  .flex-md-gap-225 {
     gap: 2.25rem !important;
   }
-  .flex-md-250 {
+  .flex-md-gap-250 {
     gap: 2.5rem !important;
   }
-  .flex-md-275 {
+  .flex-md-gap-275 {
     gap: 2.75rem !important;
   }
-  .flex-md-300 {
+  .flex-md-gap-300 {
     gap: 3rem !important;
   }
-  .flex-md-325 {
+  .flex-md-gap-325 {
     gap: 3.25 !important;
   }
-  .flex-md-350 {
+  .flex-md-gap-350 {
     gap: 3.53rem !important;
   }
-  .flex-md-375 {
+  .flex-md-gap-375 {
     gap: 3.75rem !important;
   }
-  .flex-md-400 {
+  .flex-md-gap-400 {
     gap: 4rem !important;
   }
-  .flex-md-425 {
+  .flex-md-gap-425 {
     gap: 4.25rem !important;
   }
-  .flex-md-450 {
+  .flex-md-gap-450 {
     gap: 4.5rem !important;
   }
-  .flex-md-475 {
+  .flex-md-gap-475 {
     gap: 4.75rem !important;
   }
-  .flex-md-500 {
+  .flex-md-gap-500 {
     gap: 5rem !important;
   }
-  .flex-md-auto {
+  .flex-md-gap-auto {
     gap: auto !important;
   }
 }
@@ -8728,70 +8728,70 @@ button:hover {
   .flex-lg-prevent-grow {
     flex-shrink: 0 !important;
   }
-  .flex-lg-0 {
+  .flex-lg-gap-0 {
     gap: 0rem !important;
   }
-  .flex-lg-25 {
+  .flex-lg-gap-25 {
     gap: 0.25rem !important;
   }
-  .flex-lg-50 {
+  .flex-lg-gap-50 {
     gap: 0.5rem !important;
   }
-  .flex-lg-75 {
+  .flex-lg-gap-75 {
     gap: 0.75rem !important;
   }
-  .flex-lg-100 {
+  .flex-lg-gap-100 {
     gap: 1rem !important;
   }
-  .flex-lg-125 {
+  .flex-lg-gap-125 {
     gap: 1.25rem !important;
   }
-  .flex-lg-150 {
+  .flex-lg-gap-150 {
     gap: 1.5rem !important;
   }
-  .flex-lg-175 {
+  .flex-lg-gap-175 {
     gap: 1.75rem !important;
   }
-  .flex-lg-200 {
+  .flex-lg-gap-200 {
     gap: 2rem !important;
   }
-  .flex-lg-225 {
+  .flex-lg-gap-225 {
     gap: 2.25rem !important;
   }
-  .flex-lg-250 {
+  .flex-lg-gap-250 {
     gap: 2.5rem !important;
   }
-  .flex-lg-275 {
+  .flex-lg-gap-275 {
     gap: 2.75rem !important;
   }
-  .flex-lg-300 {
+  .flex-lg-gap-300 {
     gap: 3rem !important;
   }
-  .flex-lg-325 {
+  .flex-lg-gap-325 {
     gap: 3.25 !important;
   }
-  .flex-lg-350 {
+  .flex-lg-gap-350 {
     gap: 3.53rem !important;
   }
-  .flex-lg-375 {
+  .flex-lg-gap-375 {
     gap: 3.75rem !important;
   }
-  .flex-lg-400 {
+  .flex-lg-gap-400 {
     gap: 4rem !important;
   }
-  .flex-lg-425 {
+  .flex-lg-gap-425 {
     gap: 4.25rem !important;
   }
-  .flex-lg-450 {
+  .flex-lg-gap-450 {
     gap: 4.5rem !important;
   }
-  .flex-lg-475 {
+  .flex-lg-gap-475 {
     gap: 4.75rem !important;
   }
-  .flex-lg-500 {
+  .flex-lg-gap-500 {
     gap: 5rem !important;
   }
-  .flex-lg-auto {
+  .flex-lg-gap-auto {
     gap: auto !important;
   }
 }
@@ -8925,70 +8925,70 @@ button:hover {
   .flex-xl-prevent-grow {
     flex-shrink: 0 !important;
   }
-  .flex-xl-0 {
+  .flex-xl-gap-0 {
     gap: 0rem !important;
   }
-  .flex-xl-25 {
+  .flex-xl-gap-25 {
     gap: 0.25rem !important;
   }
-  .flex-xl-50 {
+  .flex-xl-gap-50 {
     gap: 0.5rem !important;
   }
-  .flex-xl-75 {
+  .flex-xl-gap-75 {
     gap: 0.75rem !important;
   }
-  .flex-xl-100 {
+  .flex-xl-gap-100 {
     gap: 1rem !important;
   }
-  .flex-xl-125 {
+  .flex-xl-gap-125 {
     gap: 1.25rem !important;
   }
-  .flex-xl-150 {
+  .flex-xl-gap-150 {
     gap: 1.5rem !important;
   }
-  .flex-xl-175 {
+  .flex-xl-gap-175 {
     gap: 1.75rem !important;
   }
-  .flex-xl-200 {
+  .flex-xl-gap-200 {
     gap: 2rem !important;
   }
-  .flex-xl-225 {
+  .flex-xl-gap-225 {
     gap: 2.25rem !important;
   }
-  .flex-xl-250 {
+  .flex-xl-gap-250 {
     gap: 2.5rem !important;
   }
-  .flex-xl-275 {
+  .flex-xl-gap-275 {
     gap: 2.75rem !important;
   }
-  .flex-xl-300 {
+  .flex-xl-gap-300 {
     gap: 3rem !important;
   }
-  .flex-xl-325 {
+  .flex-xl-gap-325 {
     gap: 3.25 !important;
   }
-  .flex-xl-350 {
+  .flex-xl-gap-350 {
     gap: 3.53rem !important;
   }
-  .flex-xl-375 {
+  .flex-xl-gap-375 {
     gap: 3.75rem !important;
   }
-  .flex-xl-400 {
+  .flex-xl-gap-400 {
     gap: 4rem !important;
   }
-  .flex-xl-425 {
+  .flex-xl-gap-425 {
     gap: 4.25rem !important;
   }
-  .flex-xl-450 {
+  .flex-xl-gap-450 {
     gap: 4.5rem !important;
   }
-  .flex-xl-475 {
+  .flex-xl-gap-475 {
     gap: 4.75rem !important;
   }
-  .flex-xl-500 {
+  .flex-xl-gap-500 {
     gap: 5rem !important;
   }
-  .flex-xl-auto {
+  .flex-xl-gap-auto {
     gap: auto !important;
   }
 }
@@ -9122,70 +9122,70 @@ button:hover {
   .flex-xxl-prevent-grow {
     flex-shrink: 0 !important;
   }
-  .flex-xxl-0 {
+  .flex-xxl-gap-0 {
     gap: 0rem !important;
   }
-  .flex-xxl-25 {
+  .flex-xxl-gap-25 {
     gap: 0.25rem !important;
   }
-  .flex-xxl-50 {
+  .flex-xxl-gap-50 {
     gap: 0.5rem !important;
   }
-  .flex-xxl-75 {
+  .flex-xxl-gap-75 {
     gap: 0.75rem !important;
   }
-  .flex-xxl-100 {
+  .flex-xxl-gap-100 {
     gap: 1rem !important;
   }
-  .flex-xxl-125 {
+  .flex-xxl-gap-125 {
     gap: 1.25rem !important;
   }
-  .flex-xxl-150 {
+  .flex-xxl-gap-150 {
     gap: 1.5rem !important;
   }
-  .flex-xxl-175 {
+  .flex-xxl-gap-175 {
     gap: 1.75rem !important;
   }
-  .flex-xxl-200 {
+  .flex-xxl-gap-200 {
     gap: 2rem !important;
   }
-  .flex-xxl-225 {
+  .flex-xxl-gap-225 {
     gap: 2.25rem !important;
   }
-  .flex-xxl-250 {
+  .flex-xxl-gap-250 {
     gap: 2.5rem !important;
   }
-  .flex-xxl-275 {
+  .flex-xxl-gap-275 {
     gap: 2.75rem !important;
   }
-  .flex-xxl-300 {
+  .flex-xxl-gap-300 {
     gap: 3rem !important;
   }
-  .flex-xxl-325 {
+  .flex-xxl-gap-325 {
     gap: 3.25 !important;
   }
-  .flex-xxl-350 {
+  .flex-xxl-gap-350 {
     gap: 3.53rem !important;
   }
-  .flex-xxl-375 {
+  .flex-xxl-gap-375 {
     gap: 3.75rem !important;
   }
-  .flex-xxl-400 {
+  .flex-xxl-gap-400 {
     gap: 4rem !important;
   }
-  .flex-xxl-425 {
+  .flex-xxl-gap-425 {
     gap: 4.25rem !important;
   }
-  .flex-xxl-450 {
+  .flex-xxl-gap-450 {
     gap: 4.5rem !important;
   }
-  .flex-xxl-475 {
+  .flex-xxl-gap-475 {
     gap: 4.75rem !important;
   }
-  .flex-xxl-500 {
+  .flex-xxl-gap-500 {
     gap: 5rem !important;
   }
-  .flex-xxl-auto {
+  .flex-xxl-gap-auto {
     gap: auto !important;
   }
 }

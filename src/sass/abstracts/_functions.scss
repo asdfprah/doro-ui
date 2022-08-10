@@ -1,0 +1,10 @@
+@use "sass:map";
+@function prefixMapKeys( $prefix , $originalMap   ) {
+    $newMap : ();
+    @each $originalKey , $originalValue in $originalMap {
+        $newMap : map-merge($newMap , (
+            #{$prefix}-#{$originalKey}: $originalValue
+        ) );
+    }
+    @return $newMap;
+}

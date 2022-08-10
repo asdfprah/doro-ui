@@ -253,7 +253,7 @@ $flex-api : (
         'allow-shrink': 1,
         'prevent-grow': 0
     ),
-    'gap':$spacingSteps,
+    'gap': prefixMapKeys('gap', $spacingSteps) ,
 );
 
 $mouse-api:(
