@@ -1,40 +1,40 @@
 <template>
     <ul class="d-flex flex-row pagination">
         <li v-if="showArrows">
-            <asdf-button size="sm" :variation="unSelectedVariation" :disabled="currentPage === 1">
+            <doro-button size="sm" :variation="unSelectedVariation" :disabled="currentPage === 1">
                 <slot name="arrow-left">
                     &#60;
                 </slot>
-            </asdf-button>
+            </doro-button>
         </li>
         <li v-if="hasHiddenPagesOnLeft">
-            <asdf-button size="sm" :variation="unSelectedVariation">
+            <doro-button size="sm" :variation="unSelectedVariation">
                 ...
-            </asdf-button>
+            </doro-button>
         </li>
         <li v-for="page in displayedPages">
-            <asdf-button size="sm"  @click="page.onClick" :variation="page.isCurrentPage ? selectedVariation : unSelectedVariation">
+            <doro-button size="sm"  @click="page.onClick" :variation="page.isCurrentPage ? selectedVariation : unSelectedVariation">
                 {{page.label}}
-            </asdf-button>
+            </doro-button>
         </li>
         <li v-if="hasHiddenPagesOnRight">
-            <asdf-button size="sm" :variation="unSelectedVariation">
+            <doro-button size="sm" :variation="unSelectedVariation">
                 ...
-            </asdf-button>
+            </doro-button>
         </li>
         <li v-if="showArrows">
-            <asdf-button size="sm" :variation="unSelectedVariation" :disabled="currentPage === totalPages">
+            <doro-button size="sm" :variation="unSelectedVariation" :disabled="currentPage === totalPages">
                 <slot name="arrow-right">
                     &#62;
                 </slot>
-            </asdf-button>
+            </doro-button>
         </li>
     </ul>
 </template>
 
 <script>
 export default {
-    name: 'asdf-pagination',
+    name: 'doro-pagination',
     props:{
         showArrows : {
             type: Boolean,

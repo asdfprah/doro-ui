@@ -1,8 +1,9 @@
-import AsdfCheckbox from '../components/asdf-checkbox.vue'
+import { ref } from 'vue';
+import DoroCheckbox from '../components/doro-checkbox.vue'
 
 export default {
-    title: 'AsdfCheckbox',
-    component:{ AsdfCheckbox },
+    title: 'DoroCheckbox',
+    component:{ DoroCheckbox },
     argsTypes:{
         modelValue:{
             control: 'boolean',
@@ -16,10 +17,10 @@ export default {
             description: "Label text for the checkbox"
         },
         variation: {
-            options: ['primary', 'accent1', 'accent2', "gray", "light", "green","red","custom"],
-            control: 'select',
-            defaultValue: 'primary',
-            description: 'Selected color for the checkbox. Use the prop checkedColor and the variation:custom if you want to define it manually',
+          options: ['primary', 'accent1', 'accent2', "gray", "light", "green","red","custom"],
+          control: 'select',
+          defaultValue: 'primary',
+          description: 'Preset of styles for the button. Use custom to define the style using CSS classes',
         },
         checkedColor:{
             control: 'color'
@@ -28,45 +29,18 @@ export default {
 }
 
 const Template = (args) => ({
-    components: { AsdfCheckbox },
+    components: { DoroCheckbox },
     setup() {
+      let value = ref(false)
       //👇 The args will now be passed down to the template
-      return { args };
+      return { args , value };
     },
-    template: '<AsdfCheckbox v-bind="args" />',
+    template: '<DoroCheckbox v-model="value" v-bind="args" />',
   });
 
 
-export const UncheckedEnabled = Template.bind({});
-UncheckedEnabled.args = {
-  modelValue: false,
-  disabled: false,
-  label: "Checkbox",
-  variation: 'primary',
-  checkedColor: null
-};
-
-export const CheckedEnabled = Template.bind({});
-CheckedEnabled.args = {
-  modelValue: true,
-  disabled: false,
-  label: "Checkbox",
-  variation: 'primary',
-  checkedColor: null
-};
-
-export const UncheckedDisabled = Template.bind({});
-UncheckedDisabled.args = {
-  modelValue: false,
-  disabled: true,
-  label: "Checkbox",
-  variation: 'primary',
-  checkedColor: null
-};
-
-export const CheckedDisabled = Template.bind({});
-CheckedDisabled.args = {
-  modelValue: true,
+export const Default = Template.bind({});
+Default.args = {
   disabled: false,
   label: "Checkbox",
   variation: 'primary',

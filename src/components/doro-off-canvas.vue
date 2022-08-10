@@ -10,7 +10,7 @@
 
 <script>
 export default {
-    name: 'asdf-off-canvas',
+    name: 'doro-off-canvas',
     props:{
         open:{
             type: Boolean,

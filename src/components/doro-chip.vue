@@ -1,12 +1,12 @@
 <template>
-    <div :class="`d-inline chip ${classList} ${size}`">
+    <div :class="`d-inline chip ${classList} ${size} mouse-cursor-default`">
         <slot />
     </div>
 </template>
 
 <script>
 export default {
-    name:'asdf-chip',
+    name:'doro-chip',
     props:{
         size:{
             type: String,

@@ -175,24 +175,47 @@
     }
 }
 
-.flex-wrap{
-    flex-wrap: wrap;
+@each $property, $values in $flex-api {
+    @each $class-name , $value in $values {
+        .flex-#{$class-name}{
+            #{$property}: $value !important;
+        }
+    }
 }
-.flex-no-wrap{
-    flex-wrap: nowrap;
+@each $breakpoint, $width in $breakpoints {
+    @include media($breakpoint) {
+        @each $property, $values in $flex-api {
+            @each $class-name , $value in $values {
+                .flex-#{$breakpoint}-#{$class-name}{
+                    #{$property}: $value !important;
+                }
+            }
+        }
+    }
 }
-.flex-wrap-reverse{
-    flex-wrap: wrap-reverse;
+
+@each $property, $values in $mouse-api {
+    @each $class-name , $value in $values {
+        .mouse-#{$class-name}{
+            #{$property}: $value !important;
+        }
+    }
 }
-.flex-grow{
-    flex-grow: 1;
+@each $breakpoint, $width in $breakpoints {
+    @include media($breakpoint) {
+        @each $property, $values in $mouse-api {
+            @each $class-name , $value in $values {
+                .mouse-#{$breakpoint}-#{$class-name}{
+                    #{$property}: $value !important;
+                }
+            }
+        }
+    }
 }
+
 .no-border{
     border:none;
 }
 .no-outline{
     outline: none;
-}
-.no-pointer-events{
-    pointer-events: none;
 }

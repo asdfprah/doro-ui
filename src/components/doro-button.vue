@@ -1,5 +1,5 @@
 <template>
-    <button :type="type" :class="`btn ${classList} ${size} ${isDisabled? 'no-pointer-events op-60': ''}`" :style="style"
+    <button :type="type" :class="`btn mouse-cursor-pointer ${classList} ${size} ${isDisabled? 'no-pointer-events op-60': ''}`" :style="style"
         @click="e=>$emit('click', e)" 
         @focus="e=>$emit('focus', e)"
         @blur="e=$emit('blur', e)"
@@ -13,7 +13,7 @@
 
 <script>
 export default{
-    name: 'asdf-button',
+    name: 'doro-button',
     props:{
         type:{
             type: String,

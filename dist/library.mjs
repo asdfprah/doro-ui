@@ -1,7 +1,7 @@
 import { openBlock, createElementBlock, normalizeClass, normalizeStyle, renderSlot, createElementVNode, toDisplayString, withDirectives, vModelCheckbox, resolveComponent, createVNode, withCtx, createBlock, Teleport, createCommentVNode, createTextVNode, withKeys, Fragment, renderList, createApp } from 'vue';
 
 var script$a = {
-    name: 'asdf-button',
+    name: 'doro-button',
     props:{
         type:{
             type: String,
@@ -38,8 +38,14 @@ var script$a = {
     },
     emits:["click", "focus", "blur", "mouseover", "mousedown", "mouseover", "mouseenter", "mouseleave"],
     computed:{
+        isOutlined(){
+            return this.outline === 'true' || this.outline === true
+        },
+        isDisabled(){
+            return this.disabled === 'true' || this.disabled === true
+        },
         classList(){
-            return this.isOutlined() ? this.outlineClassList() : this.solidClassList()
+            return this.isOutlined ? this.outlineClassList() : this.solidClassList()
         },
         style(){
             switch (this.variation) {
@@ -63,12 +69,6 @@ var script$a = {
         }
     },
     methods:{
-        isOutlined(){
-            return this.outline === 'true' || this.outline === true
-        },
-        isDisabled(){
-            return this.disabled === 'true' || this.outline === true
-        },
         solidClassList(){
             switch (this.variation) {
                 case "primary":
@@ -118,7 +118,7 @@ const _hoisted_1$7 = ["type"];
 function render$a(_ctx, _cache, $props, $setup, $data, $options) {
   return (openBlock(), createElementBlock("button", {
     type: $props.type,
-    class: normalizeClass(`btn ${$options.classList} ${$props.size} ${$options.isDisabled()? 'no-pointer-events op-60': ''}`),
+    class: normalizeClass(`btn ${$options.classList} ${$props.size} ${$options.isDisabled? 'no-pointer-events op-60': ''}`),
     style: normalizeStyle($options.style),
     onClick: _cache[0] || (_cache[0] = e=>_ctx.$emit('click', e)),
     onFocus: _cache[1] || (_cache[1] = e=>_ctx.$emit('focus', e)),
@@ -133,10 +133,10 @@ function render$a(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$a.render = render$a;
-script$a.__file = "src/components/asdf-button.vue";
+script$a.__file = "src/components/doro-button.vue";
 
 var script$9 = {
-    name: 'asdf-checkbox',
+    name: 'doro-checkbox',
     props:{
         modelValue:{
             type:Boolean,
@@ -148,6 +148,17 @@ var script$9 = {
         },
         label:{
             type: String
+        },
+        variation:{
+            type: String,
+            default: 'primary'
+        },
+    },
+    computed:{
+        style(){
+            return {
+                '--checkbox-color': this.getColor()
+            }
         }
     },
     methods:{
@@ -157,6 +168,26 @@ var script$9 = {
             }
             this.$emit('input', !this.modelValue);
             this.$emit('update:modelValue', !this.modelValue);
+        },
+        getColor(){
+            switch (this.variation) {
+                case 'primary':
+                    return 'var(--color-primary-500)'
+                case 'accent1':
+                    return 'var(--color-accent1-500)'
+                case 'accent2':
+                    return 'var(--color-accent2-500)'
+                case 'gray':
+                    return 'var(--color-gray-900)'
+                case 'light':
+                    return 'var(--color-gray-100)'
+                case 'green':
+                    return 'var(--color-green-500)'
+                case 'red':
+                    return 'var(--color-red-500)'
+                default:
+                    return 'var(--color-primary-500)'
+            }
         }
     }
 };
@@ -166,25 +197,26 @@ const _hoisted_1$6 = /*#__PURE__*/createElementVNode("div", { class: "checkmark 
 function render$9(_ctx, _cache, $props, $setup, $data, $options) {
   return (openBlock(), createElementBlock("label", {
     onMousedown: _cache[1] || (_cache[1] = (...args) => ($options.handleMouseDown && $options.handleMouseDown(...args))),
-    class: normalizeClass(["checkbox pos-relative d-flex flex-row", {'checked' : $props.modelValue , 'no-pointer-events op-60': $props.disabled}])
+    class: normalizeClass(["checkbox pos-relative d-flex flex-row", {'checked' : $props.modelValue , 'no-pointer-events op-60': $props.disabled}]),
+    style: normalizeStyle($options.style)
   }, [
     _hoisted_1$6,
     createElementVNode("span", null, toDisplayString($props.label), 1 /* TEXT */),
     withDirectives(createElementVNode("input", {
       type: "checkbox",
       "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((_ctx.modalValue) = $event)),
-      class: "op-60 pos-absolute"
+      class: "pos-absolute"
     }, null, 512 /* NEED_PATCH */), [
       [vModelCheckbox, _ctx.modalValue]
     ])
-  ], 34 /* CLASS, HYDRATE_EVENTS */))
+  ], 38 /* CLASS, STYLE, HYDRATE_EVENTS */))
 }
 
 script$9.render = render$9;
-script$9.__file = "src/components/asdf-checkbox.vue";
+script$9.__file = "src/components/doro-checkbox.vue";
 
 var script$8 = {
-    name:'asdf-chip',
+    name:'doro-chip',
     props:{
         size:{
             type: String,
@@ -234,7 +266,7 @@ function render$8(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$8.render = render$8;
-script$8.__file = "src/components/asdf-chip.vue";
+script$8.__file = "src/components/doro-chip.vue";
 
 /**
  * Returns a function, that, as long as it continues to be invoked, will not
@@ -265,9 +297,9 @@ script$8.__file = "src/components/asdf-chip.vue";
 }
 
 var script$7 = {
-    name: 'asdf-dropdown',
+    name: 'doro-dropdown',
     components:{
-        AsdfButton: script$a
+        DoroButton: script$a
     },
     props:{
         width:{
@@ -351,7 +383,7 @@ const _hoisted_1$5 = { class: "dropdown" };
 const _hoisted_2$3 = /*#__PURE__*/createTextVNode("Options");
 
 function render$7(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_asdf_button = resolveComponent("asdf-button");
+  const _component_doro_button = resolveComponent("doro-button");
 
   return (openBlock(), createElementBlock("div", _hoisted_1$5, [
     createElementVNode("div", {
@@ -361,7 +393,7 @@ function render$7(_ctx, _cache, $props, $setup, $data, $options) {
       onClick: _cache[0] || (_cache[0] = (...args) => ($options.show && $options.show(...args)))
     }, [
       renderSlot(_ctx.$slots, "trigger", {}, () => [
-        createVNode(_component_asdf_button, null, {
+        createVNode(_component_doro_button, null, {
           default: withCtx(() => [
             _hoisted_2$3
           ]),
@@ -385,7 +417,7 @@ function render$7(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$7.render = render$7;
-script$7.__file = "src/components/asdf-dropdown.vue";
+script$7.__file = "src/components/doro-dropdown.vue";
 
 const toUnixTimestamp = (date) =>{
     return parseInt(date.getTime() / 1000).toFixed(0)
@@ -542,7 +574,7 @@ class Validator{
 }
 
 var script$6 = {
-    name: 'asdf-input',
+    name: 'doro-input',
     emits:['blur', 'input', 'update:modelValue', 'focus', 'valid' , 'invalid', 'click'],
     props:{
         modelValue:{
@@ -704,10 +736,10 @@ function render$6(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$6.render = render$6;
-script$6.__file = "src/components/asdf-input.vue";
+script$6.__file = "src/components/doro-input.vue";
 
 var script$5 = {
-    name: 'asdf-modal',
+    name: 'doro-modal',
     props:{
         open:{
             type: Boolean,
@@ -776,10 +808,10 @@ function render$5(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$5.render = render$5;
-script$5.__file = "src/components/asdf-modal.vue";
+script$5.__file = "src/components/doro-modal.vue";
 
 var script$4 = {
-    name: 'asdf-off-canvas',
+    name: 'doro-off-canvas',
     props:{
         open:{
             type: Boolean,
@@ -828,10 +860,10 @@ function render$4(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$4.render = render$4;
-script$4.__file = "src/components/asdf-off-canvas.vue";
+script$4.__file = "src/components/doro-off-canvas.vue";
 
 var script$3 = {
-    name: 'asdf-pagination',
+    name: 'doro-pagination',
     props:{
         showArrows : {
             type: Boolean,
@@ -924,20 +956,20 @@ var script$3 = {
 const _hoisted_1$3 = { class: "d-flex flex-row pagination" };
 const _hoisted_2$2 = { key: 0 };
 const _hoisted_3$2 = /*#__PURE__*/createTextVNode(" < ");
-const _hoisted_4$1 = { key: 1 };
-const _hoisted_5$1 = /*#__PURE__*/createTextVNode(" ... ");
-const _hoisted_6 = { key: 2 };
-const _hoisted_7 = /*#__PURE__*/createTextVNode(" ... ");
+const _hoisted_4$2 = { key: 1 };
+const _hoisted_5$2 = /*#__PURE__*/createTextVNode(" ... ");
+const _hoisted_6$1 = { key: 2 };
+const _hoisted_7$1 = /*#__PURE__*/createTextVNode(" ... ");
 const _hoisted_8 = { key: 3 };
 const _hoisted_9 = /*#__PURE__*/createTextVNode(" > ");
 
 function render$3(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_asdf_button = resolveComponent("asdf-button");
+  const _component_doro_button = resolveComponent("doro-button");
 
   return (openBlock(), createElementBlock("ul", _hoisted_1$3, [
     ($props.showArrows)
       ? (openBlock(), createElementBlock("li", _hoisted_2$2, [
-          createVNode(_component_asdf_button, {
+          createVNode(_component_doro_button, {
             size: "sm",
             variation: $props.unSelectedVariation,
             disabled: $props.currentPage === 1
@@ -952,13 +984,13 @@ function render$3(_ctx, _cache, $props, $setup, $data, $options) {
         ]))
       : createCommentVNode("v-if", true),
     ($options.hasHiddenPagesOnLeft)
-      ? (openBlock(), createElementBlock("li", _hoisted_4$1, [
-          createVNode(_component_asdf_button, {
+      ? (openBlock(), createElementBlock("li", _hoisted_4$2, [
+          createVNode(_component_doro_button, {
             size: "sm",
             variation: $props.unSelectedVariation
           }, {
             default: withCtx(() => [
-              _hoisted_5$1
+              _hoisted_5$2
             ]),
             _: 1 /* STABLE */
           }, 8 /* PROPS */, ["variation"])
@@ -966,7 +998,7 @@ function render$3(_ctx, _cache, $props, $setup, $data, $options) {
       : createCommentVNode("v-if", true),
     (openBlock(true), createElementBlock(Fragment, null, renderList($options.displayedPages, (page) => {
       return (openBlock(), createElementBlock("li", null, [
-        createVNode(_component_asdf_button, {
+        createVNode(_component_doro_button, {
           size: "sm",
           onClick: page.onClick,
           variation: page.isCurrentPage ? $props.selectedVariation : $props.unSelectedVariation
@@ -979,13 +1011,13 @@ function render$3(_ctx, _cache, $props, $setup, $data, $options) {
       ]))
     }), 256 /* UNKEYED_FRAGMENT */)),
     ($options.hasHiddenPagesOnRight)
-      ? (openBlock(), createElementBlock("li", _hoisted_6, [
-          createVNode(_component_asdf_button, {
+      ? (openBlock(), createElementBlock("li", _hoisted_6$1, [
+          createVNode(_component_doro_button, {
             size: "sm",
             variation: $props.unSelectedVariation
           }, {
             default: withCtx(() => [
-              _hoisted_7
+              _hoisted_7$1
             ]),
             _: 1 /* STABLE */
           }, 8 /* PROPS */, ["variation"])
@@ -993,7 +1025,7 @@ function render$3(_ctx, _cache, $props, $setup, $data, $options) {
       : createCommentVNode("v-if", true),
     ($props.showArrows)
       ? (openBlock(), createElementBlock("li", _hoisted_8, [
-          createVNode(_component_asdf_button, {
+          createVNode(_component_doro_button, {
             size: "sm",
             variation: $props.unSelectedVariation,
             disabled: $props.currentPage === $options.totalPages
@@ -1011,14 +1043,21 @@ function render$3(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$3.render = render$3;
-script$3.__file = "src/components/asdf-pagination.vue";
+script$3.__file = "src/components/doro-pagination.vue";
 
 var script$2 = {
-    name: 'asdf-select',
+    name: 'doro-select',
     components:{
-        AsdfDropdown: script$7,
-        AsdfInput: script$6,
-        AsdfChip: script$8
+        DoroDropdown: script$7,
+        DoroInput: script$6,
+        DoroChip: script$8
+    },
+    watch:{
+        multiple(newVal){
+            if(newVal){
+                this.handleInput(this.modelValue);
+            }
+        }
     },
     props:{
         labelKey: {
@@ -1061,19 +1100,12 @@ var script$2 = {
             }
         }
     },
-    created(){
-        window.addEventListener('resize', this.handleDocumentResize);
-    },
     mounted(){
+        window.addEventListener('resize', this.handleDocumentResize);
         this.handleDocumentResize();
     },
     beforeUnmount(){
         window.removeEventListener('resize', this.handleDocumentResize);
-    },
-    data(){
-        return {
-            triggerWidth: 300
-        }
     },
     computed:{
         isMultiple(){
@@ -1084,6 +1116,29 @@ var script$2 = {
                 return ''
             }
             return this.modelValue[this.labelKey]
+        },
+        selectOptions(){
+            return this.options.filter((option)=>{
+                return option[this.labelKey].toLowerCase().includes(this.searchValue.toLowerCase())
+            })
+        },
+        currentValue(){
+            if(this.isMultiple){
+                return ''
+            }
+            if(this.modelValue === null){
+                return ''
+            }
+            return this.modelValue[this.labelKey]
+        },
+        searchValue:{
+            get(){
+                return this.searchInputValue
+            },
+            set(value){
+                this.handleClick();
+                this.searchInputValue = value;
+            }
         },
         style(){
             switch (this.variation) {
@@ -1100,81 +1155,129 @@ var script$2 = {
             }
         }
     },
+    data(){
+        return {
+            triggerWidth: 300,
+            searchInputValue:'',
+            isFocus: false
+        }
+    },
     methods:{
         handleDocumentResize(){
-            this.triggerWidth  = this.$refs.trigger.$el.offsetWidth;
+            this.triggerWidth  = this.$refs['trigger'].$el.offsetWidth;
         },
         handleInput(value){
             if(this.multiple){
-                value = Array.isArray(this.modelValue) ? [...this.modelValue , value] : [ value ];
+                value = Array.isArray(this.modelValue) ? this.addToValueArrayIfNotPresent(value) : [ value ];
             }
             this.$emit('update:modelValue', value);
             this.$refs.dropdown.close();
         },
-        handleMultipleSelectClick(){
-            this.$refs.wrapper.click();
+        addToValueArrayIfNotPresent(value){
+            const found = this.modelValue.some((i)=>i[this.valueKey] === value[this.valueKey]);
+            return !found ? [...this.modelValue , value] : this.modelValue
+        },
+        handleClick(event = null){
+            if(event !== null){
+                event.stopPropagation();
+            }
+            this.$refs['trigger-wrapper'].click();
+        },
+        handleFocus(){
+            this.isFocus = true;
+            this.handleClick();
+        },
+        handleBlur(){
+            this.isFocus = false;
+            this.searchInputValue = "";
+        },
+        removeValue(value){
+            this.$emit('update:modelValue', this.modelValue.filter((i)=>i[this.valueKey] !== value[this.valueKey]));
         }
     }
 };
 
-const _hoisted_1$2 = {
-  key: 1,
-  ref: "wrapper"
+const _hoisted_1$2 = { ref: "trigger-wrapper" };
+const _hoisted_2$1 = {
+  key: 0,
+  class: "pos-relative dropdown-trigger-wrapper"
 };
-const _hoisted_2$1 = { class: "pos-absolute w-90 d-inline-block" };
-const _hoisted_3$1 = ["onClick"];
+const _hoisted_3$1 = {
+  key: 0,
+  class: "pos-absolute",
+  style: {"left":".6rem","top":".6rem"}
+};
+const _hoisted_4$1 = {
+  key: 1,
+  class: "pos-relative dropdown-trigger-wrapper mb-100"
+};
+const _hoisted_5$1 = { class: "d-inline-block pos-absolute" };
+const _hoisted_6 = ["onClick"];
+const _hoisted_7 = ["onClick"];
 
 function render$2(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_asdf_input = resolveComponent("asdf-input");
-  const _component_asdf_chip = resolveComponent("asdf-chip");
-  const _component_asdf_dropdown = resolveComponent("asdf-dropdown");
+  const _component_doroinput = resolveComponent("doroinput");
+  const _component_dorochip = resolveComponent("dorochip");
+  const _component_dorodropdown = resolveComponent("dorodropdown");
 
   return (openBlock(), createElementBlock("div", {
-    class: "asdf-select-wrapper",
+    class: "doroselect-wrapper",
     style: normalizeStyle($options.style)
   }, [
-    createVNode(_component_asdf_dropdown, {
+    createVNode(_component_dorodropdown, {
       ref: "dropdown",
       class: "select-trigger",
       width: $data.triggerWidth
     }, {
       trigger: withCtx(() => [
-        (!$options.isMultiple)
-          ? (openBlock(), createBlock(_component_asdf_input, {
-              key: 0,
-              ref: "trigger",
-              value: $options.inputValue,
-              readonly: "true"
-            }, null, 8 /* PROPS */, ["value"]))
-          : (openBlock(), createElementBlock("div", _hoisted_1$2, [
-              createVNode(_component_asdf_input, {
-                ref: "trigger",
-                value: $options.inputValue,
-                readonly: "true",
-                onClick: $options.handleMultipleSelectClick
-              }, null, 8 /* PROPS */, ["value", "onClick"]),
-              createElementVNode("div", _hoisted_2$1, [
-                (openBlock(true), createElementBlock(Fragment, null, renderList($props.modelValue, (val) => {
-                  return (openBlock(), createBlock(_component_asdf_chip, {
-                    class: "mr-100",
-                    key: val[$props.valueKey]
-                  }, {
-                    default: withCtx(() => [
-                      createTextVNode(toDisplayString(val[$props.labelKey]), 1 /* TEXT */)
-                    ]),
-                    _: 2 /* DYNAMIC */
-                  }, 1024 /* DYNAMIC_SLOTS */))
-                }), 128 /* KEYED_FRAGMENT */))
-              ])
-            ], 512 /* NEED_PATCH */))
+        createElementVNode("div", _hoisted_1$2, [
+          (!$options.isMultiple)
+            ? (openBlock(), createElementBlock("div", _hoisted_2$1, [
+                (!$data.isFocus)
+                  ? (openBlock(), createElementBlock("span", _hoisted_3$1, toDisplayString($options.currentValue), 1 /* TEXT */))
+                  : createCommentVNode("v-if", true),
+                createVNode(_component_doroinput, {
+                  ref: "trigger",
+                  "v-model": $options.searchValue,
+                  onClick: $options.handleClick,
+                  onFocus: $options.handleFocus,
+                  onBlur: $options.handleBlur
+                }, null, 8 /* PROPS */, ["v-model", "onClick", "onFocus", "onBlur"])
+              ]))
+            : (openBlock(), createElementBlock("div", _hoisted_4$1, [
+                createVNode(_component_doroinput, {
+                  ref: "trigger",
+                  onClick: $options.handleClick,
+                  modelValue: $options.searchValue,
+                  "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => (($options.searchValue) = $event))
+                }, null, 8 /* PROPS */, ["onClick", "modelValue"]),
+                createElementVNode("div", _hoisted_5$1, [
+                  (openBlock(true), createElementBlock(Fragment, null, renderList($props.modelValue, (val) => {
+                    return (openBlock(), createBlock(_component_dorochip, {
+                      class: "mr-50",
+                      key: val[$props.valueKey]
+                    }, {
+                      default: withCtx(() => [
+                        createTextVNode(toDisplayString(val[$props.labelKey]) + " ", 1 /* TEXT */),
+                        createElementVNode("span", {
+                          class: "ml-25 cursor-pointer",
+                          onClick: $event => ($options.removeValue(val))
+                        }, "×", 8 /* PROPS */, _hoisted_6)
+                      ]),
+                      _: 2 /* DYNAMIC */
+                    }, 1024 /* DYNAMIC_SLOTS */))
+                  }), 128 /* KEYED_FRAGMENT */))
+                ])
+              ]))
+        ], 512 /* NEED_PATCH */)
       ]),
       default: withCtx(() => [
-        (openBlock(true), createElementBlock(Fragment, null, renderList($props.options, (option, index) => {
+        (openBlock(true), createElementBlock(Fragment, null, renderList($options.selectOptions, (option, index) => {
           return (openBlock(), createElementBlock("div", {
             key: index,
             class: "bg-transparent bg-hover-primary-500 text-gray-800 text-hover-white px-1 dropdown-option",
             onClick: ()=>$options.handleInput(option)
-          }, toDisplayString(option[$props.labelKey]), 9 /* TEXT, PROPS */, _hoisted_3$1))
+          }, toDisplayString(option[$props.labelKey]), 9 /* TEXT, PROPS */, _hoisted_7))
         }), 128 /* KEYED_FRAGMENT */))
       ]),
       _: 1 /* STABLE */
@@ -1183,10 +1286,10 @@ function render$2(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$2.render = render$2;
-script$2.__file = "src/components/asdf-select.vue";
+script$2.__file = "src/components/doro-select.vue";
 
 var script$1 = {
-    name: 'asdf-switch',
+    name: 'doro-switch',
     props:{
         modelValue:{
             type:Boolean,
@@ -1227,7 +1330,7 @@ function render$1(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$1.render = render$1;
-script$1.__file = "src/components/asdf-switch.vue";
+script$1.__file = "src/components/doro-switch.vue";
 
 var components = { Button: script$a, Checkbox: script$9, Chip: script$8, Dropdown: script$7, Input: script$6, Modal: script$5, OffCanvas: script$4, Select: script$2, Switch: script$1 , Pagination: script$3 };
 
@@ -1285,14 +1388,14 @@ var components = { Button: script$a, Checkbox: script$9, Chip: script$8, Dropdow
 
 var script = {
     components:{
-        asdfModal: script$5,
-        asdfButton: script$a
+        doroModal: script$5,
+        doroButton: script$a
     },
     mounted(){
-        document.body.addEventListener('asdf-show-dialog', this.handleOpenDialogEvent);
+        document.body.addEventListener('doro-show-dialog', this.handleOpenDialogEvent);
     },
     beforeUnmount(){
-        document.body.removeEventListener('asdf-show-dialog', this.handleOpenDialogEvent);
+        document.body.removeEventListener('doro-show-dialog', this.handleOpenDialogEvent);
     },
     data(){
         return   {
@@ -1308,12 +1411,12 @@ var script = {
             this.showDialog = true;
         },
         resolve(){
-            const event = new CustomEvent('asdf-close-dialog', {detail: true});
+            const event = new CustomEvent('doro-close-dialog', {detail: true});
             document.body.dispatchEvent(event);
             this.showDialog = false;
         },
         reject(){
-            const event = new CustomEvent('asdf-close-dialog', {detail: false});
+            const event = new CustomEvent('doro-close-dialog', {detail: false});
             document.body.dispatchEvent(event);
             this.showDialog = false;
         }
@@ -1327,10 +1430,10 @@ const _hoisted_4 = /*#__PURE__*/createTextVNode("Aceptar");
 const _hoisted_5 = /*#__PURE__*/createTextVNode("Cancelar");
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_asdf_button = resolveComponent("asdf-button");
-  const _component_asdf_modal = resolveComponent("asdf-modal");
+  const _component_doro_button = resolveComponent("doro-button");
+  const _component_doro_modal = resolveComponent("doro-modal");
 
-  return (openBlock(), createBlock(_component_asdf_modal, {
+  return (openBlock(), createBlock(_component_doro_modal, {
     open: $data.showDialog,
     onClose: $options.reject
   }, {
@@ -1340,7 +1443,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           createElementVNode("p", null, toDisplayString($data.dialog), 1 /* TEXT */)
         ]),
         createElementVNode("div", _hoisted_3, [
-          createVNode(_component_asdf_button, {
+          createVNode(_component_doro_button, {
             variation: "primary",
             onClick: $options.resolve
           }, {
@@ -1350,7 +1453,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             _: 1 /* STABLE */
           }, 8 /* PROPS */, ["onClick"]),
           ($data.showCancel)
-            ? (openBlock(), createBlock(_component_asdf_button, {
+            ? (openBlock(), createBlock(_component_doro_button, {
                 key: 0,
                 variation: "light",
                 class: "ml-auto mr-0",
@@ -1370,14 +1473,14 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script.render = render;
-script.__file = "src/components/api/asdf-dialog.vue";
+script.__file = "src/components/api/doro-dialog.vue";
 
 const injectApi = ()=>{
     const apiRoot = document.createElement('div');
-    const apiId = 'asdf-id-'+(new Date().getTime());
+    const apiId = 'doro-id-'+(new Date().getTime());
     apiRoot.id = apiId;
     document.body.appendChild(apiRoot);
-    createApp({name:'asdf-api', ...script}).mount(`#${apiId}`);
+    createApp({name:'doro-api', ...script}).mount(`#${apiId}`);
 };
 
 const confirm = (question = null) =>{
@@ -1391,10 +1494,10 @@ const confirm = (question = null) =>{
     };
 
     return new Promise((resolve, reject)=>{
-        document.body.addEventListener('asdf-close-dialog', (event)=>{
+        document.body.addEventListener('doro-close-dialog', (event)=>{
             event.detail ? resolve(true) : reject(false);
         }, { once: true } );
-        document.body.dispatchEvent( new CustomEvent('asdf-show-dialog', {detail: options}) );
+        document.body.dispatchEvent( new CustomEvent('doro-show-dialog', {detail: options}) );
     })
 };
 
@@ -1409,10 +1512,10 @@ const alert = (question = null)=>{
     };
 
     return new Promise((resolve)=>{
-        document.body.addEventListener('asdf-close-dialog', (event)=>{
+        document.body.addEventListener('doro-close-dialog', (event)=>{
             resolve( event.detail ); 
         }, { once: true } );
-        document.body.dispatchEvent( new CustomEvent('asdf-show-dialog', {detail: options}) );
+        document.body.dispatchEvent( new CustomEvent('doro-show-dialog', {detail: options}) );
     })
 };
 

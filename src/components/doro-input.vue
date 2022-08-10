@@ -11,7 +11,7 @@
 <script>
 import Validator from '../utils/Validator.js'
 export default {
-    name: 'asdf-input',
+    name: 'doro-input',
     emits:['blur', 'input', 'update:modelValue', 'focus', 'valid' , 'invalid', 'click'],
     props:{
         modelValue:{

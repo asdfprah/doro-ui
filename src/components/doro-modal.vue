@@ -10,7 +10,7 @@
 
 <script>
 export default {
-    name: 'asdf-modal',
+    name: 'doro-modal',
     props:{
         open:{
             type: Boolean,

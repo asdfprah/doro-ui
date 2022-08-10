@@ -188,3 +188,118 @@ $typography-api : (
         'titling-caps': titling-caps,
     ),
 );
+
+$flex-api : (
+    'flex-direction' : (
+        'row' : row,
+        'row-reverse' : row-reverse,
+        'column' : column-reverse
+    ),
+    'justify-content' : (
+        'justify-start' : flex-start,
+        'justify-end' : flex-end,
+        'justify-center': center,
+        'justify-between':space-between,
+        'justify-space-around': space-around,
+    ),
+    'justify-items':(
+        'justify-items-start': start,
+        'justify-items-end': end,
+        'justify-items-center': center,
+        'justify-items-stretch': stretch
+    ),
+    'justify-self':(
+        'justify-self-auto': auto,
+        'justify-self-start': start,
+        'justify-self-end': end,
+        'justify-self-center': center,
+        'justify-self-stretch': stretch,
+    ),
+    'align-content':(
+        'align-content-center':center,
+        'align-content-start':flex-start,
+        'align-content-end':flex-end,
+        'align-content-between':space-between,
+        'align-content-around':space-around,
+        'align-content-evenly':space-evenly,
+    ),
+    'align-items': (
+        'align-items-start': flex-start,
+        'align-items-end': flex-end,
+        'align-items-center': center,
+        'align-items-stretch': stretch,
+        'align-items-baseline': baseline
+    ),
+    'align-self': (
+        'align-self-auto': auto,
+        'align-self-start': flex-start,
+        'align-self-end': flex-end,
+        'align-self-center': center,
+        'align-self-stretch': stretch,
+        'align-self-baseline': baseline
+    ),
+    'flex':(
+        '1': 1 1 0%,
+        'auto': 1 1 auto,
+        'initial': 0 1 auto,
+        'none': none
+    ),
+    'flex-grow':(
+        'allow-grow': 1,
+        'prevent-grow': 0
+    ),
+    'flex-shrink':(
+        'allow-shrink': 1,
+        'prevent-grow': 0
+    ),
+    'gap':$spacingSteps,
+);
+
+$mouse-api:(
+    'cursor':(
+        'cursor-auto':auto,
+        'cursor-default': default,
+        'cursor-none':none,
+        'cursor-context-menu': context-menu,
+        'cursor-help': help,
+        'cursor-pointer': pointer,
+        'cursor-progress': progress,
+        'cursor-wait': wait,
+        'cursor-cell': cell,
+        'cursor-crosshair': crosshair,
+        'cursor-text': text,
+        'cursor-vertical-text': vertical-text,
+        'cursor-alias': alias,
+        'cursor-copy': copy,
+        'cursor-move': move,
+        'cursor-no-drop': no-drop,
+        'cursor-not-allowed': not-allowed,
+        'cursor-all-scroll': all-scroll,
+        'cursor-col-resize': col-resize,
+        'cursor-e-resize': e-resize,
+        'cursor-ew-resize': ew-resize,
+        'cursor-n-resize': n-resize,
+        'cursor-ne-resize': ne-resize,
+        'cursor-nesw-resize': nesw-resize,
+        'cursor-ns-resize': ns-resize,
+        'cursor-nw-resize': nw-resize,
+        'cursor-nwse-resize': nwse-resize,
+        'cursor-row-resize': row-resize,
+        'cursor-s-resize': s-resize,
+        'cursor-se-resize': se-resize,
+        'cursor-sw-resize': sw-resize,
+        'cursor-w-resize': w-resize
+    ),
+    'pointer-events':(
+        'pointer-auto':auto,
+        'pointer-none': none,
+        'pointer-visible-painter':visiblePainted,
+        'pointer-visible-fill': visibleFill,
+        'pointer-visible-stroke': visibleStroke,
+        'pointer-visible':visible,
+        'pointer-painter':painted,
+        'pointer-fill':fill,
+        'pointer-stroke':stroke,
+        'ponter-all':all
+    )
+);

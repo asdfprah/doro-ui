@@ -2,7 +2,7 @@
     <div class="dropdown">
         <div class="dropdown-trigger" :class="{'open':open}" tabindex="0" ref="trigger" @click="show">
             <slot name="trigger">
-                <asdf-button>Options</asdf-button>
+                <doro-button>Options</doro-button>
             </slot>
         </div>
         <Teleport to="body">
@@ -14,13 +14,13 @@
 </template>
 
 <script>
-import AsdfButton from './asdf-button.vue';
+import DoroButton from './doro-button.vue';
 import debounce from '../utils/Debounce.js'
 
 export default {
-    name: 'asdf-dropdown',
+    name: 'doro-dropdown',
     components:{
-        AsdfButton
+        DoroButton
     },
     props:{
         width:{

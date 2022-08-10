@@ -7,7 +7,7 @@
 
 <script>
 export default {
-    name: 'asdf-switch',
+    name: 'doro-switch',
     props:{
         modelValue:{
             type:Boolean,
