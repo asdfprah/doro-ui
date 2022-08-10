@@ -7953,6 +7953,10 @@ button:hover {
 }
 
 .flex-column {
+  flex-direction: column !important;
+}
+
+.flex-column-reverse {
   flex-direction: column-reverse !important;
 }
 
@@ -8208,6 +8212,9 @@ button:hover {
     flex-direction: row-reverse !important;
   }
   .flex-sm-column {
+    flex-direction: column !important;
+  }
+  .flex-sm-column-reverse {
     flex-direction: column-reverse !important;
   }
   .flex-sm-justify-start {
@@ -8402,6 +8409,9 @@ button:hover {
     flex-direction: row-reverse !important;
   }
   .flex-md-column {
+    flex-direction: column !important;
+  }
+  .flex-md-column-reverse {
     flex-direction: column-reverse !important;
   }
   .flex-md-justify-start {
@@ -8596,6 +8606,9 @@ button:hover {
     flex-direction: row-reverse !important;
   }
   .flex-lg-column {
+    flex-direction: column !important;
+  }
+  .flex-lg-column-reverse {
     flex-direction: column-reverse !important;
   }
   .flex-lg-justify-start {
@@ -8790,6 +8803,9 @@ button:hover {
     flex-direction: row-reverse !important;
   }
   .flex-xl-column {
+    flex-direction: column !important;
+  }
+  .flex-xl-column-reverse {
     flex-direction: column-reverse !important;
   }
   .flex-xl-justify-start {
@@ -8984,6 +9000,9 @@ button:hover {
     flex-direction: row-reverse !important;
   }
   .flex-xxl-column {
+    flex-direction: column !important;
+  }
+  .flex-xxl-column-reverse {
     flex-direction: column-reverse !important;
   }
   .flex-xxl-justify-start {
@@ -12568,7 +12587,6 @@ button:hover {
   position: relative;
   border-radius: 0.25rem;
   font-size: 1rem;
-  cursor: pointer;
   transition: all 0.3s ease;
   outline: unset;
   border: unset;

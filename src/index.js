@@ -12,10 +12,7 @@ const plugin = {
       const component = components[prop]
       Vue.component(component.name, component)
     }
-    Vue.config.globalProperties.$debounce = debounce
-    Vue.config.globalProperties.$throttle = throttle
-    Vue.config.globalProperties.$alert = alert
-    Vue.config.globalProperties.$confirm = confirm
+    Vue.config.globalProperties.$doro = {debounce,throttle,alert,confirm}
   }
 }
 
