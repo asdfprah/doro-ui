@@ -72,6 +72,7 @@ export default {
     },
     methods:{
         show(){
+            this.getTriggerPosition()
             this.open = true
         },
         close(){
