@@ -1559,36 +1559,6 @@ button:hover {
   margin-bottom: 5rem !important;
 }
 
-.p-auto {
-  padding: auto !important;
-}
-
-.pt-auto {
-  padding-top: auto !important;
-}
-
-.pl-auto {
-  padding-left: auto !important;
-}
-
-.pr-auto {
-  padding-right: auto !important;
-}
-
-.pb-auto {
-  padding-bottom: auto !important;
-}
-
-.px-auto {
-  padding-left: auto !important;
-  padding-right: auto !important;
-}
-
-.py-auto {
-  padding-top: auto !important;
-  padding-bottom: auto !important;
-}
-
 .m-auto {
   margin: auto !important;
 }
@@ -2837,29 +2807,6 @@ button:hover {
   }
 }
 @media (min-width: 576px) and (min-width: 576px) {
-  .p-sm-auto {
-    padding: auto !important;
-  }
-  .pt-sm-auto {
-    padding-top: auto !important;
-  }
-  .pl-sm-auto {
-    padding-left: auto !important;
-  }
-  .pr-sm-auto {
-    padding-right: auto !important;
-  }
-  .pb-sm-auto {
-    padding-bottom: auto !important;
-  }
-  .px-sm-auto {
-    padding-left: auto !important;
-    padding-right: auto !important;
-  }
-  .py-sm-auto {
-    padding-top: auto !important;
-    padding-bottom: auto !important;
-  }
   .m-sm-auto {
     margin: auto !important;
   }
@@ -4102,29 +4049,6 @@ button:hover {
   }
 }
 @media (min-width: 768px) and (min-width: 768px) {
-  .p-md-auto {
-    padding: auto !important;
-  }
-  .pt-md-auto {
-    padding-top: auto !important;
-  }
-  .pl-md-auto {
-    padding-left: auto !important;
-  }
-  .pr-md-auto {
-    padding-right: auto !important;
-  }
-  .pb-md-auto {
-    padding-bottom: auto !important;
-  }
-  .px-md-auto {
-    padding-left: auto !important;
-    padding-right: auto !important;
-  }
-  .py-md-auto {
-    padding-top: auto !important;
-    padding-bottom: auto !important;
-  }
   .m-md-auto {
     margin: auto !important;
   }
@@ -5367,29 +5291,6 @@ button:hover {
   }
 }
 @media (min-width: 992px) and (min-width: 992px) {
-  .p-lg-auto {
-    padding: auto !important;
-  }
-  .pt-lg-auto {
-    padding-top: auto !important;
-  }
-  .pl-lg-auto {
-    padding-left: auto !important;
-  }
-  .pr-lg-auto {
-    padding-right: auto !important;
-  }
-  .pb-lg-auto {
-    padding-bottom: auto !important;
-  }
-  .px-lg-auto {
-    padding-left: auto !important;
-    padding-right: auto !important;
-  }
-  .py-lg-auto {
-    padding-top: auto !important;
-    padding-bottom: auto !important;
-  }
   .m-lg-auto {
     margin: auto !important;
   }
@@ -6632,29 +6533,6 @@ button:hover {
   }
 }
 @media (min-width: 1200px) and (min-width: 1200px) {
-  .p-xl-auto {
-    padding: auto !important;
-  }
-  .pt-xl-auto {
-    padding-top: auto !important;
-  }
-  .pl-xl-auto {
-    padding-left: auto !important;
-  }
-  .pr-xl-auto {
-    padding-right: auto !important;
-  }
-  .pb-xl-auto {
-    padding-bottom: auto !important;
-  }
-  .px-xl-auto {
-    padding-left: auto !important;
-    padding-right: auto !important;
-  }
-  .py-xl-auto {
-    padding-top: auto !important;
-    padding-bottom: auto !important;
-  }
   .m-xl-auto {
     margin: auto !important;
   }
@@ -7897,29 +7775,6 @@ button:hover {
   }
 }
 @media (min-width: 1400px) and (min-width: 1400px) {
-  .p-xxl-auto {
-    padding: auto !important;
-  }
-  .pt-xxl-auto {
-    padding-top: auto !important;
-  }
-  .pl-xxl-auto {
-    padding-left: auto !important;
-  }
-  .pr-xxl-auto {
-    padding-right: auto !important;
-  }
-  .pb-xxl-auto {
-    padding-bottom: auto !important;
-  }
-  .px-xxl-auto {
-    padding-left: auto !important;
-    padding-right: auto !important;
-  }
-  .py-xxl-auto {
-    padding-top: auto !important;
-    padding-bottom: auto !important;
-  }
   .m-xxl-auto {
     margin: auto !important;
   }
@@ -8200,10 +8055,6 @@ button:hover {
   gap: 5rem !important;
 }
 
-.flex-gap-auto {
-  gap: auto !important;
-}
-
 @media (min-width: 576px) {
   .flex-sm-row {
     flex-direction: row !important;
@@ -8396,9 +8247,6 @@ button:hover {
   }
   .flex-sm-gap-500 {
     gap: 5rem !important;
-  }
-  .flex-sm-gap-auto {
-    gap: auto !important;
   }
 }
 @media (min-width: 768px) {
@@ -8594,9 +8442,6 @@ button:hover {
   .flex-md-gap-500 {
     gap: 5rem !important;
   }
-  .flex-md-gap-auto {
-    gap: auto !important;
-  }
 }
 @media (min-width: 992px) {
   .flex-lg-row {
@@ -8790,9 +8635,6 @@ button:hover {
   }
   .flex-lg-gap-500 {
     gap: 5rem !important;
-  }
-  .flex-lg-gap-auto {
-    gap: auto !important;
   }
 }
 @media (min-width: 1200px) {
@@ -8988,9 +8830,6 @@ button:hover {
   .flex-xl-gap-500 {
     gap: 5rem !important;
   }
-  .flex-xl-gap-auto {
-    gap: auto !important;
-  }
 }
 @media (min-width: 1400px) {
   .flex-xxl-row {
@@ -9184,9 +9023,6 @@ button:hover {
   }
   .flex-xxl-gap-500 {
     gap: 5rem !important;
-  }
-  .flex-xxl-gap-auto {
-    gap: auto !important;
   }
 }
 .mouse-cursor-auto {

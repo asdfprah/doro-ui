@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "sass:color";
 
 $primary: #0085ff;
@@ -253,7 +254,7 @@ $flex-api : (
         'allow-shrink': 1,
         'prevent-grow': 0
     ),
-    'gap': prefixMapKeys('gap', $spacingSteps) ,
+    'gap': prefixMapKeys('gap', map.remove( $spacingSteps , auto)) ,
 );
 
 $mouse-api:(

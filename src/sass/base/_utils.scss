@@ -35,29 +35,31 @@
     }
 }
 
-@each $step, $space in $spacingSteps { 
-    .p-#{$step}{
-        padding: $space!important;
-    }
-    .pt-#{$step}{
-        padding-top: $space!important;
-    }
-    .pl-#{$step}{
-        padding-left: $space!important;
-    }
-    .pr-#{$step}{
-        padding-right: $space!important;
-    }
-    .pb-#{$step}{
-        padding-bottom: $space!important;
-    }
-    .px-#{$step}{
-        padding-left: $space!important;
-        padding-right: $space!important;
-    }
-    .py-#{$step}{
-        padding-top: $space!important;
-        padding-bottom: $space!important;
+@each $step, $space in $spacingSteps {
+    @if $step != auto {
+        .p-#{$step}{
+            padding: $space!important;
+        }
+        .pt-#{$step}{
+            padding-top: $space!important;
+        }
+        .pl-#{$step}{
+            padding-left: $space!important;
+        }
+        .pr-#{$step}{
+            padding-right: $space!important;
+        }
+        .pb-#{$step}{
+            padding-bottom: $space!important;
+        }
+        .px-#{$step}{
+            padding-left: $space!important;
+            padding-right: $space!important;
+        }
+        .py-#{$step}{
+            padding-top: $space!important;
+            padding-bottom: $space!important;
+        }
     }
     .m-#{$step}{
         margin: $space!important;
@@ -124,28 +126,30 @@
 
         @each $step, $space in $spacingSteps {
             @include media($breakpoint) {
-                .p-#{$breakpoint}-#{$step}{
-                    padding: $space!important;
-                }
-                .pt-#{$breakpoint}-#{$step}{
-                    padding-top: $space!important;
-                }
-                .pl-#{$breakpoint}-#{$step}{
-                    padding-left: $space!important;
-                }
-                .pr-#{$breakpoint}-#{$step}{
-                    padding-right: $space!important;
-                }
-                .pb-#{$breakpoint}-#{$step}{
-                    padding-bottom: $space!important;
-                }
-                .px-#{$breakpoint}-#{$step}{
-                    padding-left: $space!important;
-                    padding-right: $space!important;
-                }
-                .py-#{$breakpoint}-#{$step}{
-                    padding-top: $space!important;
-                    padding-bottom: $space!important;
+                @if $step != auto {
+                    .p-#{$breakpoint}-#{$step}{
+                        padding: $space!important;
+                    }
+                    .pt-#{$breakpoint}-#{$step}{
+                        padding-top: $space!important;
+                    }
+                    .pl-#{$breakpoint}-#{$step}{
+                        padding-left: $space!important;
+                    }
+                    .pr-#{$breakpoint}-#{$step}{
+                        padding-right: $space!important;
+                    }
+                    .pb-#{$breakpoint}-#{$step}{
+                        padding-bottom: $space!important;
+                    }
+                    .px-#{$breakpoint}-#{$step}{
+                        padding-left: $space!important;
+                        padding-right: $space!important;
+                    }
+                    .py-#{$breakpoint}-#{$step}{
+                        padding-top: $space!important;
+                        padding-bottom: $space!important;
+                    }
                 }
                 .m-#{$breakpoint}-#{$step}{
                     margin: $space!important;
