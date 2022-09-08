@@ -1,6 +1,6 @@
 {
   "name": "@asdfprah/doro-ui",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Personal set of vue components",
   "main": "dist/library.js",
   "module": "dist/library.mjs",
