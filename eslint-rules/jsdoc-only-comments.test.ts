@@ -17,6 +17,7 @@ tester.run('jsdoc-only-comments', rule, {
     '/* eslint-disable no-console */\nconsole.log(1)',
     '/// <reference types="vite/client" />\nexport {}',
     '// @ts-expect-error\nconst a = b',
+    '#!/usr/bin/env node\nexport {}',
     {
       code: '<template><div /></template>\n<script>\n/** Component. */\nexport default {}\n</script>',
       languageOptions: { parser: vueParser },

@@ -10,21 +10,28 @@
     "url": "git+ssh://git@github.com/asdfprah/doro-ui.git"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
+  "bin": {
+    "doro-ui": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist/cli",
+    "registry"
+  ],
   "scripts": {
+    "build": "rm -rf dist && tsc -p cli/tsconfig.build.json",
+    "doro-ui": "node cli/src/index.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json && tsc --noEmit -p cli/tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test"
-  },
-  "peerDependencies": {
-    "vue": "^3.5.0"
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test",
+    "prepublishOnly": "npm run check && npm run build"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -50,5 +57,9 @@
     "vue": "^3.5.43",
     "vue-eslint-parser": "^10.4.1",
     "vue-tsc": "^3.3.12"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.8.1",
+    "diff": "^9.0.0"
   }
 }

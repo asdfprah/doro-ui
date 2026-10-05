@@ -20,6 +20,15 @@ function isJsdoc(comment) {
   return comment.type === 'Block' && comment.value.startsWith('*')
 }
 
+/**
+ * Determines whether a script comment is the hashbang line of an executable (`#!/usr/bin/env node`).
+ * @param {import('estree').Comment} comment Comment node from the script AST.
+ * @returns {boolean} True when the comment is a hashbang.
+ */
+function isHashbang(comment) {
+  return /** @type {string} */ (comment.type) === 'Shebang'
+}
+
 /** @type {import('eslint').Rule.RuleModule} */
 const rule = {
   meta: {
@@ -50,7 +59,7 @@ const rule = {
        */
       'Program:exit'() {
         for (const comment of sourceCode.getAllComments()) {
-          if (isJsdoc(comment) || isDirective(comment.value)) {
+          if (isJsdoc(comment) || isHashbang(comment) || isDirective(comment.value)) {
             continue
           }
           context.report({

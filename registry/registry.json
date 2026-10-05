@@ -1,0 +1,14 @@
+{
+  "init": ["cn"],
+  "items": [
+    {
+      "name": "cn",
+      "type": "lib",
+      "description": "Joins class values and resolves conflicting Tailwind utilities",
+      "files": ["lib/cn.ts", "lib/cn.test.ts"],
+      "dependencies": ["clsx", "tailwind-merge"],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    }
+  ]
+}
