@@ -1,45 +1,54 @@
 {
   "name": "@asdfprah/doro-ui",
-  "version": "1.0.6",
-  "description": "Personal set of vue components",
-  "main": "dist/library.js",
-  "module": "dist/library.mjs",
-  "files": [
-    "dist/*"
-  ],
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "rollup -c",
-    "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook"
-  },
-  "keywords": [],
-  "author": "",
+  "version": "2.0.0-alpha.0",
+  "description": "Collection of Vue 3 components to copy into your project and use as the base for your own UI",
+  "type": "module",
   "license": "ISC",
+  "author": "Jorge Fuentes",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/asdfprah/doro-ui.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test"
+  },
   "peerDependencies": {
-    "vue": "^3.2"
+    "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.18.6",
-    "@mdx-js/react": "^2.1.2",
-    "@storybook/addon-actions": "^6.5.9",
-    "@storybook/addon-essentials": "^6.5.9",
-    "@storybook/addon-interactions": "^6.5.9",
-    "@storybook/addon-links": "^6.5.9",
-    "@storybook/builder-webpack5": "^6.5.9",
-    "@storybook/manager-webpack5": "^6.5.9",
-    "@storybook/testing-library": "^0.0.13",
-    "@storybook/vue3": "^6.5.9",
-    "babel-loader": "^8.2.5",
-    "css-loader": "^6.7.1",
-    "rollup": "^2.71.1",
-    "rollup-plugin-peer-deps-external": "^2.2.4",
-    "rollup-plugin-scss": "^3.0.0",
-    "rollup-plugin-vue": "^6.0.0",
-    "sass": "^1.54.0",
-    "sass-loader": "^13.0.2",
-    "style-loader": "^3.3.1",
-    "vue": "^3.2",
-    "vue-loader": "^16.8.3"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.1",
+    "@vitejs/plugin-vue": "^6.0.9",
+    "@vitest/coverage-v8": "^5.0.3",
+    "@vue/test-utils": "^2.5.1",
+    "clsx": "^2.1.1",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsdoc": "^63.3.3",
+    "eslint-plugin-vue": "^10.11.1",
+    "globals": "^17.13.0",
+    "happy-dom": "^20.14.5",
+    "prettier": "^3.9.9",
+    "tailwind-merge": "^3.7.0",
+    "tailwind-variants": "^3.3.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.0",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.3",
+    "vue": "^3.5.43",
+    "vue-eslint-parser": "^10.4.1",
+    "vue-tsc": "^3.3.12"
   }
 }
