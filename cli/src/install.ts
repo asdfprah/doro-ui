@@ -3,7 +3,7 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { DoroConfig } from './config.ts'
 import { isTestFile, type RegistryItem } from './registry.ts'
-import { rewriteImports, targetPath } from './transform.ts'
+import { targetPath, transformFile } from './transform.ts'
 
 export type FileStatus = 'created' | 'updated' | 'unchanged' | 'skipped'
 
@@ -42,7 +42,7 @@ export function selectFiles(item: RegistryItem, withTests: boolean): string[] {
 }
 
 /**
- * Reads a registry file and adapts its imports to the project.
+ * Reads a registry file and adapts it to the project configuration.
  * @param {string} registryDir Registry directory.
  * @param {string} file Registry-relative file path.
  * @param {DoroConfig} config Project configuration.
@@ -54,7 +54,7 @@ export async function renderFile(
   config: DoroConfig,
 ): Promise<string> {
   const source = await readFile(join(registryDir, file), 'utf8')
-  return rewriteImports(source, config)
+  return transformFile(file, source, config)
 }
 
 /**

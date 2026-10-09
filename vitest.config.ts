@@ -22,7 +22,7 @@ export default defineConfig({
         test: {
           name: 'node',
           environment: 'node',
-          include: ['cli/test/**/*.test.ts', 'eslint-rules/**/*.test.ts'],
+          include: ['cli/test/**/*.test.ts', 'eslint-rules/**/*.test.ts', 'test/**/*.test.ts'],
         },
       },
     ],

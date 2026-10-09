@@ -1,8 +1,63 @@
 import { describe, expect, it } from 'vitest'
-import { rewriteImports, targetPath } from '../src/transform.ts'
+import { applyDarkMode, rewriteImports, targetPath, transformFile } from '../src/transform.ts'
 import { defaultConfig } from './helpers.ts'
 
 const config = defaultConfig()
+
+const THEME = `@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: blue;
+}
+
+.dark {
+  --primary: navy;
+}
+`
+
+describe('applyDarkMode', () => {
+  it('keeps the registry theme for the class strategy', () => {
+    expect(applyDarkMode(THEME, 'class')).toBe(THEME)
+  })
+
+  it('moves the dark tokens to a prefers-color-scheme query for the media strategy', () => {
+    expect(applyDarkMode(THEME, 'media'))
+      .toBe(`@custom-variant dark (@media (prefers-color-scheme: dark));
+
+:root {
+  --primary: blue;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: navy;
+  }
+}
+`)
+  })
+
+  it('follows the system and keeps .dark and .light overrides for the both strategy', () => {
+    const css = applyDarkMode(THEME, 'both')
+    expect(css).toContain('&:where(.dark, .dark *) {\n    @slot;')
+    expect(css).toContain('&:where(:not(.light, .light *)) {\n      @slot;')
+    expect(css).toContain(
+      '@media (prefers-color-scheme: dark) {\n  :root:not(.light) {\n    --primary: navy;\n  }\n}\n',
+    )
+    expect(css).toContain('.dark {\n  --primary: navy;\n}\n')
+  })
+
+  it('fails when the theme lacks the expected structure', () => {
+    expect(() => applyDarkMode(':root {}\n', 'media')).toThrow('class dark variant')
+  })
+})
+
+describe('transformFile', () => {
+  it('applies the dark mode to the theme and rewrites imports elsewhere', () => {
+    const media = { ...config, darkMode: 'media' as const }
+    expect(transformFile('theme.css', THEME, media)).toContain('prefers-color-scheme')
+    expect(transformFile('lib/x.ts', "import '@doro/lib/cn'", media)).toBe("import '@/lib/cn'")
+  })
+})
 
 describe('targetPath', () => {
   it('maps each registry folder to its configured path', () => {

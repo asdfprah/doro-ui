@@ -1,5 +1,5 @@
 {
-  "init": ["cn"],
+  "init": ["cn", "theme"],
   "items": [
     {
       "name": "cn",
@@ -9,6 +9,16 @@
       "dependencies": ["clsx", "tailwind-merge"],
       "testDependencies": ["vitest"],
       "registryDependencies": []
+    },
+    {
+      "name": "theme",
+      "type": "theme",
+      "description": "Color tokens with scales computed from one base color, plus light and dark modes",
+      "files": ["theme.css"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": [],
+      "notes": "Requires Tailwind CSS v4. Import {css} right after Tailwind in your main CSS file:\n  @import 'tailwindcss';\n  @import '<relative path to {css}>';\nDark mode ({darkMode}): {darkModeHint}\nChange a color by editing --primary (and the other base colors) in :root; the 50-950 scale is computed from it unless you define --primary-50 ... --primary-950 yourself. Run \"doro-ui theme check\" to verify the contrast."
     }
   ]
 }

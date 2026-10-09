@@ -1,4 +1,4 @@
-import { cancel, isCancel, log, text } from '@clack/prompts'
+import { cancel, isCancel, log, select, text } from '@clack/prompts'
 import {
   buildConfig,
   CONFIG_FILE,
@@ -7,6 +7,7 @@ import {
   toAlias,
   writeConfig,
   type ConfigAnswers,
+  type DarkMode,
   type TargetKind,
 } from '../config.ts'
 import { loadRegistry } from '../registry.ts'
@@ -19,6 +20,7 @@ export interface InitOptions {
   overwrite: boolean
   withTests: boolean
   install: boolean
+  darkMode?: DarkMode
 }
 
 /**
@@ -31,7 +33,9 @@ export async function init(options: InitOptions): Promise<void> {
     log.warn(`${CONFIG_FILE} already exists. Edit it directly or delete it to start over.`)
     return
   }
-  const answers = options.yes ? DEFAULT_ANSWERS : await askAnswers()
+  const answers = options.yes
+    ? { ...DEFAULT_ANSWERS, darkMode: options.darkMode ?? DEFAULT_ANSWERS.darkMode }
+    : await askAnswers(options.darkMode)
   if (!answers) {
     cancel('doro-ui was not initialized.')
     return
@@ -45,10 +49,11 @@ export async function init(options: InitOptions): Promise<void> {
 }
 
 /**
- * Asks for the folders and alias where items will be copied.
+ * Asks for the folders and alias where items will be copied, and the dark mode strategy.
+ * @param {DarkMode | undefined} presetDarkMode Strategy given on the command line; skips that question.
  * @returns {Promise<ConfigAnswers | null>} Answers, or null when the user cancels.
  */
-async function askAnswers(): Promise<ConfigAnswers | null> {
+async function askAnswers(presetDarkMode: DarkMode | undefined): Promise<ConfigAnswers | null> {
   const srcDir = await ask('Source folder the import alias points to', DEFAULT_ANSWERS.srcDir)
   if (srcDir === null) return null
   const aliasPrefix = await ask('Import alias of that folder', DEFAULT_ANSWERS.aliasPrefix)
@@ -71,6 +76,23 @@ async function askAnswers(): Promise<ConfigAnswers | null> {
   const css = await ask('Theme CSS file', DEFAULT_ANSWERS.css)
   if (css === null) return null
 
+  const darkMode =
+    presetDarkMode ??
+    (await select<DarkMode>({
+      message: 'How should dark mode be enabled?',
+      initialValue: DEFAULT_ANSWERS.darkMode,
+      options: [
+        {
+          value: 'both',
+          label: 'System preference, overridable',
+          hint: 'follows the OS; .dark or .light on <html> forces a mode',
+        },
+        { value: 'class', label: 'Class only', hint: '.dark on <html>' },
+        { value: 'media', label: 'System preference only', hint: 'prefers-color-scheme' },
+      ],
+    }))
+  if (isCancel(darkMode)) return null
+
   return {
     srcDir,
     aliasPrefix,
@@ -78,6 +100,7 @@ async function askAnswers(): Promise<ConfigAnswers | null> {
     composables: dirs.composables ?? DEFAULT_ANSWERS.composables,
     lib: dirs.lib ?? DEFAULT_ANSWERS.lib,
     css,
+    darkMode,
   }
 }
 

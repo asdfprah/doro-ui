@@ -4,10 +4,15 @@ export const CONFIG_FILE = 'doro.json'
 
 export type TargetKind = 'components' | 'composables' | 'lib'
 
+export const DARK_MODES = ['class', 'media', 'both'] as const
+
+export type DarkMode = (typeof DARK_MODES)[number]
+
 export interface DoroConfig {
   paths: Record<TargetKind, string>
   aliases: Record<TargetKind, string>
   css: string
+  darkMode: DarkMode
 }
 
 export interface ConfigAnswers {
@@ -17,6 +22,7 @@ export interface ConfigAnswers {
   composables: string
   lib: string
   css: string
+  darkMode: DarkMode
 }
 
 export const DEFAULT_ANSWERS: ConfigAnswers = {
@@ -26,6 +32,16 @@ export const DEFAULT_ANSWERS: ConfigAnswers = {
   composables: 'src/composables',
   lib: 'src/lib',
   css: 'src/assets/doro-theme.css',
+  darkMode: 'both',
+}
+
+/**
+ * Tells whether a value is a supported dark mode strategy.
+ * @param {unknown} value Value to check.
+ * @returns {boolean} True for `class`, `media` or `both`.
+ */
+export function isDarkMode(value: unknown): value is DarkMode {
+  return DARK_MODES.includes(value as DarkMode)
 }
 
 /**
@@ -61,18 +77,25 @@ export function buildConfig(answers: ConfigAnswers): DoroConfig {
     paths[kind] = trimSlashes(answers[kind])
     aliases[kind] = toAlias(answers[kind], answers.srcDir, answers.aliasPrefix)
   }
-  return { paths, aliases, css: trimSlashes(answers.css) }
+  return { paths, aliases, css: trimSlashes(answers.css), darkMode: answers.darkMode }
 }
 
 /**
- * Reads `doro.json` from the project root.
+ * Reads `doro.json` from the project root, filling options added after it was created.
  * @param {string} cwd Project root.
  * @returns {Promise<DoroConfig | null>} Stored configuration, or null when the project has not been initialized.
+ * @throws {Error} When `darkMode` has an unsupported value.
  */
 export async function readConfig(cwd: string): Promise<DoroConfig | null> {
   try {
     const raw = await readFile(join(cwd, CONFIG_FILE), 'utf8')
-    return JSON.parse(raw) as DoroConfig
+    const config = { darkMode: DEFAULT_ANSWERS.darkMode, ...JSON.parse(raw) } as DoroConfig
+    if (!isDarkMode(config.darkMode)) {
+      throw new Error(
+        `Invalid darkMode "${String(config.darkMode)}" in ${CONFIG_FILE}. Use ${DARK_MODES.join(', ')}.`,
+      )
+    }
+    return config
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
       return null

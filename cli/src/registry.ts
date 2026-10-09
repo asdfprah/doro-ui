@@ -12,6 +12,7 @@ export interface RegistryItem {
   dependencies: string[]
   testDependencies: string[]
   registryDependencies: string[]
+  notes?: string
 }
 
 export interface Registry {

@@ -1,5 +1,5 @@
 import { cancel, isCancel, log, multiselect } from '@clack/prompts'
-import { readConfig, type DoroConfig } from '../config.ts'
+import { readConfig, type DarkMode, type DoroConfig } from '../config.ts'
 import {
   collectDependencies,
   copyItems,
@@ -73,7 +73,37 @@ export async function addItems(
   const { dependencies, devDependencies } = collectDependencies(items, options.withTests)
   await installPackages(options.cwd, dependencies, false, options.install)
   await installPackages(options.cwd, devDependencies, true, options.install)
+
+  for (const item of items) {
+    const written = results.some(
+      (result) =>
+        result.item === item.name && (result.status === 'created' || result.status === 'updated'),
+    )
+    if (item.notes && written) {
+      log.info(`${item.name}: ${renderNotes(item.notes, config)}`)
+    }
+  }
   return results
+}
+
+const DARK_MODE_HINTS: Record<DarkMode, string> = {
+  class: 'add the dark class to <html> to enable it.',
+  media: 'follows the operating system preference.',
+  both: 'follows the operating system preference; add the dark or light class to <html> to force a mode.',
+}
+
+/**
+ * Fills the placeholders of an item's notes with the project configuration: `{css}` is the theme
+ * file path, `{darkMode}` the dark mode strategy and `{darkModeHint}` how to enable it.
+ * @param {string} notes Notes from the registry.
+ * @param {DoroConfig} config Project configuration.
+ * @returns {string} Notes ready to print.
+ */
+export function renderNotes(notes: string, config: DoroConfig): string {
+  return notes
+    .replaceAll('{css}', config.css)
+    .replaceAll('{darkModeHint}', DARK_MODE_HINTS[config.darkMode])
+    .replaceAll('{darkMode}', config.darkMode)
 }
 
 /**

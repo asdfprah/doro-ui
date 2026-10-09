@@ -13,6 +13,7 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
     "allowJs": true,
     "checkJs": true,
     "skipLibCheck": true,
@@ -25,6 +26,6 @@
   "vueCompilerOptions": {
     "strictTemplates": true
   },
-  "include": ["registry/**/*", "eslint-rules/**/*", "*.config.ts", "*.config.js"],
+  "include": ["registry/**/*", "eslint-rules/**/*", "test/**/*", "*.config.ts", "*.config.js"],
   "exclude": ["node_modules", "legacy"]
 }

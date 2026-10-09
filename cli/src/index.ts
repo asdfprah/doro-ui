@@ -7,6 +7,8 @@ import { add } from './commands/add.ts'
 import { diff } from './commands/diff.ts'
 import { init } from './commands/init.ts'
 import { list } from './commands/list.ts'
+import { theme } from './commands/theme.ts'
+import { DARK_MODES, isDarkMode } from './config.ts'
 import { defaultRegistryDir } from './registry.ts'
 
 const HELP = `Usage: doro-ui <command> [items...] [options]
@@ -16,10 +18,12 @@ Commands:
   add [items...]     Copy items and their dependencies into the project
   list               Show the available items and which ones are added
   diff [items...]    Compare the project copies with doro-ui
+  theme check        Verify the contrast of the project theme (WCAG AA)
 
 Options:
   --cwd <dir>        Project root (default: current directory)
   -y, --yes          Use the default answers in init
+  --dark-mode <mode> Dark mode strategy in init: both, class or media
   -o, --overwrite    Replace files that differ from doro-ui
   --with-tests       Also copy the tests of each item
   --no-install       Print the install command instead of running it
@@ -48,6 +52,7 @@ async function main(argv: string[]): Promise<number> {
     options: {
       cwd: { type: 'string' },
       yes: { type: 'boolean', short: 'y', default: false },
+      'dark-mode': { type: 'string' },
       overwrite: { type: 'boolean', short: 'o', default: false },
       'with-tests': { type: 'boolean', default: false },
       install: { type: 'boolean', default: true },
@@ -66,6 +71,11 @@ async function main(argv: string[]): Promise<number> {
     return values.help ? 0 : 1
   }
 
+  const darkMode = values['dark-mode']
+  if (darkMode !== undefined && !isDarkMode(darkMode)) {
+    throw new Error(`Invalid --dark-mode "${darkMode}". Use ${DARK_MODES.join(', ')}.`)
+  }
+
   const context = {
     cwd: resolve(values.cwd ?? process.cwd()),
     registryDir: defaultRegistryDir(),
@@ -79,7 +89,7 @@ async function main(argv: string[]): Promise<number> {
   intro(`doro-ui ${command}`)
   switch (command) {
     case 'init':
-      await init({ ...context, ...copy, yes: values.yes })
+      await init({ ...context, ...copy, yes: values.yes, darkMode })
       break
     case 'add':
       await add({ ...context, ...copy, names })
@@ -90,6 +100,12 @@ async function main(argv: string[]): Promise<number> {
     case 'diff':
       if (await diff({ ...context, names })) {
         outro('Differences found')
+        return 1
+      }
+      break
+    case 'theme':
+      if (await theme({ cwd: context.cwd, action: names[0] })) {
+        outro('Theme needs attention')
         return 1
       }
       break
