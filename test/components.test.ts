@@ -3,11 +3,18 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { compile } from '@tailwindcss/node'
 import { describe, expect, it } from 'vitest'
-import { contrastRatio } from '../cli/src/theme/color.ts'
+import {
+  contrastRatio,
+  linearRgbToOklch,
+  oklchToLinearRgb,
+  type LinearRgb,
+  type Oklch,
+} from '../cli/src/theme/color.ts'
 import { extractThemeVariables } from '../cli/src/theme/stylesheet.ts'
 import { resolveColor } from '../cli/src/theme/values.ts'
 import { buttonVariants } from '../registry/components/Button/button.variants'
 import { buttonGroupVariants } from '../registry/components/ButtonGroup/button-group.variants'
+import { chipVariants } from '../registry/components/Chip/chip.variants'
 import { spinnerVariants } from '../registry/components/Spinner/spinner.variants'
 
 const THEME_PATH = fileURLToPath(new URL('../registry/theme.css', import.meta.url))
@@ -16,8 +23,6 @@ const palette = extractThemeVariables(
   readFileSync(createRequire(import.meta.url).resolve('tailwindcss/theme.css'), 'utf8'),
 ).theme
 const COLORS = ['primary', 'secondary', 'accent', 'danger', 'success', 'neutral'] as const
-const VARIANTS = ['solid', 'outline', 'soft', 'ghost'] as const
-const SIZES = ['sm', 'md', 'lg', 'icon'] as const
 
 /**
  * Collects every class the component variants can produce.
@@ -26,9 +31,14 @@ const SIZES = ['sm', 'md', 'lg', 'icon'] as const
 function variantClasses(): string[] {
   const outputs: string[] = []
   for (const color of COLORS) {
-    for (const variant of VARIANTS) {
-      for (const size of SIZES) {
+    for (const variant of ['solid', 'outline', 'soft', 'ghost'] as const) {
+      for (const size of ['sm', 'md', 'lg', 'icon'] as const) {
         outputs.push(buttonVariants({ color, variant, size }))
+      }
+    }
+    for (const variant of ['solid', 'outline', 'soft'] as const) {
+      for (const size of ['sm', 'md', 'lg'] as const) {
+        outputs.push(chipVariants({ color, variant, size }))
       }
     }
   }
@@ -40,6 +50,59 @@ function variantClasses(): string[] {
     outputs.push(slots.root(), slots.icon(), slots.track(), slots.indicator())
   }
   return [...new Set(outputs.join(' ').split(/\s+/).filter(Boolean))]
+}
+
+/**
+ * Converts a linear sRGB channel to its gamma-encoded value.
+ * @param {number} channel Linear channel between 0 and 1.
+ * @returns {number} Encoded channel between 0 and 1.
+ */
+function encode(channel: number): number {
+  return channel <= 0.0031308 ? channel * 12.92 : 1.055 * channel ** (1 / 2.4) - 0.055
+}
+
+/**
+ * Converts a gamma-encoded sRGB channel to linear light.
+ * @param {number} channel Encoded channel between 0 and 1.
+ * @returns {number} Linear channel between 0 and 1.
+ */
+function decode(channel: number): number {
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+}
+
+/**
+ * Paints a translucent color over an opaque one the way browsers do, mixing the gamma-encoded
+ * sRGB channels.
+ * @param {Oklch} top Translucent color.
+ * @param {number} alpha Opacity of the top color between 0 and 1.
+ * @param {Oklch} bottom Opaque color underneath.
+ * @returns {Oklch} Resulting opaque color.
+ */
+function composite(top: Oklch, alpha: number, bottom: Oklch): Oklch {
+  const upper = oklchToLinearRgb(top).map(encode)
+  const lower = oklchToLinearRgb(bottom).map(encode)
+  const mixed = upper.map((channel, index) =>
+    decode(channel * alpha + (lower[index] ?? 0) * (1 - alpha)),
+  )
+  return linearRgbToOklch(mixed as LinearRgb)
+}
+
+/**
+ * Reads the CSS variable a color variant assigns, preferring the dark override when asked.
+ * @param {string} classes Classes produced by the variants.
+ * @param {string} variable Variable name without dashes, e.g. `btn-text`.
+ * @param {boolean} dark Whether to read the `dark:` override.
+ * @returns {string} Assigned value, e.g. `var(--color-primary-700)`.
+ */
+function assigned(classes: string, variable: string, dark: boolean): string {
+  const escaped = variable.replace(/[-]/g, '\\-')
+  const plain = new RegExp(`(?:^|\\s)\\[--${escaped}:(var\\(--[\\w-]+\\))\\]`).exec(classes)?.[1]
+  const override = new RegExp(`dark:\\[--${escaped}:(var\\(--[\\w-]+\\))\\]`).exec(classes)?.[1]
+  const value = (dark && override) || plain
+  if (!value) {
+    throw new Error(`--${variable} is not assigned in "${classes}"`)
+  }
+  return value
 }
 
 describe('component variants', () => {
@@ -61,33 +124,37 @@ describe('component variants', () => {
   })
 })
 
-describe('button text tones', () => {
+describe.each([
+  {
+    component: 'Button',
+    prefix: 'btn',
+    soft: 0.12,
+    classesFor: (color: string) => buttonVariants({ color: color as never }),
+  },
+  {
+    component: 'Chip',
+    prefix: 'chip',
+    soft: 0.12,
+    classesFor: (color: string) => chipVariants({ color: color as never }),
+  },
+])('$component text contrast (WCAG AA)', ({ prefix, soft, classesFor }) => {
   const { theme: themeVariables, light, dark } = extractThemeVariables(theme)
   const modes = [
-    [
-      'light',
-      /(?:^|\s)\[--btn-text:var\((--[\w-]+)\)\]/,
-      new Map([...palette, ...themeVariables, ...light]),
-    ],
-    [
-      'dark',
-      /dark:\[--btn-text:var\((--[\w-]+)\)\]/,
-      new Map([...palette, ...themeVariables, ...dark]),
-    ],
+    ['light', false, new Map([...palette, ...themeVariables, ...light])],
+    ['dark', true, new Map([...palette, ...themeVariables, ...dark])],
   ] as const
 
-  it.each(modes)(
-    'outline, soft and ghost text reaches WCAG AA on the background in %s mode',
-    (_mode, pattern, variables) => {
-      const background = resolveColor('var(--color-background)', variables)
-      for (const color of COLORS) {
-        const classes = buttonVariants({ color })
-        const token =
-          pattern.exec(classes)?.[1] ?? /\[--btn-text:var\((--[\w-]+)\)\]/.exec(classes)?.[1]
-        expect(token, color).toBeDefined()
-        const text = resolveColor(`var(${token})`, variables)
-        expect(contrastRatio(text, background), `${color}: ${token}`).toBeGreaterThanOrEqual(4.5)
-      }
-    },
-  )
+  it.each(modes)('every color is readable in %s mode', (_mode, isDark, variables) => {
+    const background = resolveColor('var(--color-background)', variables)
+    for (const color of COLORS) {
+      const classes = classesFor(color)
+      const base = resolveColor(assigned(classes, prefix, isDark), variables)
+      const foreground = resolveColor(assigned(classes, `${prefix}-fg`, isDark), variables)
+      const text = resolveColor(assigned(classes, `${prefix}-text`, isDark), variables)
+      const tinted = composite(base, soft, background)
+      expect(contrastRatio(foreground, base), `${color} solid`).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(text, background), `${color} outline`).toBeGreaterThanOrEqual(4.5)
+      expect(contrastRatio(text, tinted), `${color} soft`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
 })

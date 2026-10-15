@@ -19,7 +19,7 @@ export const buttonVariants = tv({
       danger:
         '[--btn:var(--color-danger)] [--btn-fg:var(--color-danger-foreground)] [--btn-text:var(--color-danger-700)] dark:[--btn-text:var(--color-danger-300)]',
       success:
-        '[--btn:var(--color-success)] [--btn-fg:var(--color-success-foreground)] [--btn-text:var(--color-success-700)] dark:[--btn-text:var(--color-success-300)]',
+        '[--btn:var(--color-success)] [--btn-fg:var(--color-success-foreground)] [--btn-text:var(--color-success-800)] dark:[--btn-text:var(--color-success-300)]',
       neutral:
         '[--btn:var(--color-foreground)] [--btn-fg:var(--color-background)] [--btn-text:var(--color-foreground)]',
     },

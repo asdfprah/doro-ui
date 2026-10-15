@@ -65,6 +65,21 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "button"]
+    },
+    {
+      "name": "chip",
+      "type": "component",
+      "description": "Pill-shaped label or badge for statuses, categories and counts",
+      "files": [
+        "components/Chip/Chip.vue",
+        "components/Chip/types.ts",
+        "components/Chip/chip.variants.ts",
+        "components/Chip/index.ts",
+        "components/Chip/Chip.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme"]
     }
   ]
 }
