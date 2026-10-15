@@ -4,6 +4,7 @@ import { h } from 'vue'
 import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
 import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
 import FormField from '@doro/components/FormField/FormField.vue'
+import Switch from '@doro/components/Switch/Switch.vue'
 
 describe('FormField with a Checkbox', () => {
   it('names, describes and invalidates the checkbox input', () => {
@@ -91,5 +92,28 @@ describe('FormField with a CheckboxGroup', () => {
     })
     expect(wrapper.find('label').exists()).toBe(false)
     expect(wrapper.get('[role="group"]').attributes('aria-labelledby')).toBeUndefined()
+  })
+})
+
+describe('FormField with a Switch', () => {
+  it('names, describes, invalidates and disables the switch input', () => {
+    const wrapper = mount(FormField, {
+      props: { label: 'Notificaciones', error: 'Requerido', required: true, disabled: true },
+      slots: {
+        /**
+         * Renders the switch.
+         * @returns {import('vue').VNode} Switch.
+         */
+        default: () => h(Switch, null, () => 'Activar'),
+      },
+    })
+    const input = wrapper.get('input[role="switch"]')
+    expect(wrapper.get('label[for]').attributes('for')).toBe(input.attributes('id'))
+    expect(input.attributes('aria-describedby')).toBe(
+      wrapper.get('[role="alert"]').attributes('id'),
+    )
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(input.attributes('required')).toBeDefined()
+    expect(input.attributes('disabled')).toBeDefined()
   })
 })

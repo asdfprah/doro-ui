@@ -135,6 +135,21 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "checkbox", "use-form-field"]
+    },
+    {
+      "name": "switch",
+      "type": "component",
+      "description": "Animated on/off switch on a native checkbox, with form field support",
+      "files": [
+        "components/Switch/Switch.vue",
+        "components/Switch/types.ts",
+        "components/Switch/switch.variants.ts",
+        "components/Switch/index.ts",
+        "components/Switch/Switch.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field"]
     }
   ]
 }

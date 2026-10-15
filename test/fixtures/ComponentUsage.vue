@@ -10,10 +10,12 @@ import Chip from '@doro/components/Chip/Chip.vue'
 import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
 import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
 import FormField from '@doro/components/FormField/FormField.vue'
+import Switch from '@doro/components/Switch/Switch.vue'
 import { ref } from 'vue'
 
 const accepted = ref(false)
 const interests = ref<string[]>([])
+const darkMode = ref(false)
 </script>
 
 <template>
@@ -36,4 +38,7 @@ const interests = ref<string[]>([])
       <Checkbox value="css" :disabled="true">CSS</Checkbox>
     </CheckboxGroup>
   </FormField>
+  <Switch v-model="darkMode" name="dark" aria-label="Modo oscuro" label-position="start" size="sm">
+    Modo oscuro
+  </Switch>
 </template>

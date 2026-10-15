@@ -19,6 +19,7 @@ import { checkboxGroupVariants } from '../registry/components/CheckboxGroup/chec
 import { chipVariants } from '../registry/components/Chip/chip.variants'
 import { formFieldVariants } from '../registry/components/FormField/form-field.variants'
 import { spinnerVariants } from '../registry/components/Spinner/spinner.variants'
+import { switchVariants } from '../registry/components/Switch/switch.variants'
 
 const THEME_PATH = fileURLToPath(new URL('../registry/theme.css', import.meta.url))
 const theme = readFileSync(THEME_PATH, 'utf8')
@@ -51,6 +52,7 @@ function variantClasses(): string[] {
   for (const color of COLORS) {
     for (const size of ['sm', 'md', 'lg'] as const) {
       outputs.push(...Object.values(checkboxVariants({ color, size })).map((slot) => slot()))
+      outputs.push(...Object.values(switchVariants({ color, size })).map((slot) => slot()))
     }
   }
   outputs.push(...Object.values(formFieldVariants()).map((slot) => slot()))
@@ -192,4 +194,30 @@ describe('form controls contrast (WCAG AA)', () => {
       contrastRatio(resolveColor(`var(${token})`, variables), background),
     ).toBeGreaterThanOrEqual(4.5)
   })
+})
+
+describe('Switch contrast (WCAG AA)', () => {
+  const { theme: themeVariables, light, dark } = extractThemeVariables(theme)
+  const modes = [
+    ['light', false, new Map([...palette, ...themeVariables, ...light])],
+    ['dark', true, new Map([...palette, ...themeVariables, ...dark])],
+  ] as const
+
+  it.each(modes)(
+    'the track and thumb are distinguishable in %s mode',
+    (_mode, isDark, variables) => {
+      const background = resolveColor('var(--color-background)', variables)
+      const offTrack = resolveColor('var(--color-muted-foreground)', variables)
+      expect(contrastRatio(offTrack, background), 'off track').toBeGreaterThanOrEqual(3)
+      expect(contrastRatio(background, offTrack), 'off thumb').toBeGreaterThanOrEqual(3)
+      for (const color of COLORS) {
+        const classes = switchVariants({ color }).root()
+        const track = resolveColor(assigned(classes, 'sw', isDark), variables)
+        const thumb = resolveColor(assigned(classes, 'sw-fg', isDark), variables)
+        const edge = resolveColor(assigned(classes, 'sw-edge', isDark), variables)
+        expect(contrastRatio(edge, background), `${color} on edge`).toBeGreaterThanOrEqual(3)
+        expect(contrastRatio(thumb, track), `${color} on thumb`).toBeGreaterThanOrEqual(3)
+      }
+    },
+  )
 })
