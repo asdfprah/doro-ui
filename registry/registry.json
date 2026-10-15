@@ -80,6 +80,61 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "theme"]
+    },
+    {
+      "name": "use-form-field",
+      "type": "composable",
+      "description": "Context shared between a form field and the control inside it",
+      "files": ["composables/useFormField.ts"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "form-field",
+      "type": "component",
+      "description": "Label, help text and error for a form control, connected for assistive technologies",
+      "files": [
+        "components/FormField/FormField.vue",
+        "components/FormField/types.ts",
+        "components/FormField/form-field.variants.ts",
+        "components/FormField/index.ts",
+        "components/FormField/FormField.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field"]
+    },
+    {
+      "name": "checkbox",
+      "type": "component",
+      "description": "Native checkbox with boolean or array model, indeterminate state and form field support",
+      "files": [
+        "components/Checkbox/Checkbox.vue",
+        "components/Checkbox/types.ts",
+        "components/Checkbox/checkbox.variants.ts",
+        "components/Checkbox/checkbox-context.ts",
+        "components/Checkbox/index.ts",
+        "components/Checkbox/Checkbox.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field"]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "component",
+      "description": "Group of checkboxes sharing one array of selected values",
+      "files": [
+        "components/CheckboxGroup/CheckboxGroup.vue",
+        "components/CheckboxGroup/types.ts",
+        "components/CheckboxGroup/checkbox-group.variants.ts",
+        "components/CheckboxGroup/index.ts",
+        "components/CheckboxGroup/CheckboxGroup.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "checkbox", "use-form-field"]
     }
   ]
 }

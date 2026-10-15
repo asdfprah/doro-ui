@@ -1,0 +1,95 @@
+import { mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import { h } from 'vue'
+import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
+import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
+import FormField from '@doro/components/FormField/FormField.vue'
+
+describe('FormField with a Checkbox', () => {
+  it('names, describes and invalidates the checkbox input', () => {
+    const wrapper = mount(FormField, {
+      props: {
+        label: 'Boletín',
+        description: 'Un correo por semana',
+        error: 'Requerido',
+        required: true,
+      },
+      slots: {
+        /**
+         * Renders the checkbox.
+         * @returns {import('vue').VNode} Checkbox.
+         */
+        default: () => h(Checkbox, null, () => 'Recibir el boletín'),
+      },
+    })
+    const input = wrapper.get('input')
+    const label = wrapper.get('label[for]')
+    const [description, error] = wrapper.findAll('p')
+
+    expect(label.attributes('for')).toBe(input.attributes('id'))
+    expect(input.attributes('aria-describedby')).toBe(
+      `${description?.attributes('id')} ${error?.attributes('id')}`,
+    )
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(input.attributes('required')).toBeDefined()
+  })
+
+  it('disables the checkbox and keeps an explicit id', () => {
+    const wrapper = mount(FormField, {
+      props: { label: 'Boletín', disabled: true },
+      slots: {
+        /**
+         * Renders a checkbox with its own id.
+         * @returns {import('vue').VNode} Checkbox.
+         */
+        default: () => h(Checkbox, { id: 'news' }),
+      },
+    })
+    expect(wrapper.get('input').attributes('id')).toBe('news')
+    expect(wrapper.get('input').attributes('disabled')).toBeDefined()
+  })
+})
+
+describe('FormField with a CheckboxGroup', () => {
+  it('names and describes the group and marks every checkbox as invalid', async () => {
+    const wrapper = mount(FormField, {
+      props: { label: 'Intereses', description: 'Elige al menos uno', error: 'Requerido' },
+      slots: {
+        /**
+         * Renders a group with two checkboxes.
+         * @returns {import('vue').VNode} Checkbox group.
+         */
+        default: () =>
+          h(CheckboxGroup, null, () => [
+            h(Checkbox, { value: 'a' }, () => 'A'),
+            h(Checkbox, { value: 'b' }, () => 'B'),
+          ]),
+      },
+    })
+    await wrapper.vm.$nextTick()
+    const label = wrapper.get('label')
+    const group = wrapper.get('[role="group"]')
+    const inputs = wrapper.findAll('input')
+
+    expect(label.attributes('for')).toBeUndefined()
+    expect(group.attributes('aria-labelledby')).toBe(label.attributes('id'))
+    expect(group.attributes('aria-describedby')).toBeDefined()
+    expect(inputs.map((input) => input.attributes('aria-invalid'))).toEqual(['true', 'true'])
+    expect(inputs.map((input) => input.attributes('id'))).toEqual([undefined, undefined])
+  })
+
+  it('has no aria-labelledby when the field has no label', () => {
+    const wrapper = mount(FormField, {
+      props: { label: null },
+      slots: {
+        /**
+         * Renders an empty group.
+         * @returns {import('vue').VNode} Checkbox group.
+         */
+        default: () => h(CheckboxGroup),
+      },
+    })
+    expect(wrapper.find('label').exists()).toBe(false)
+    expect(wrapper.get('[role="group"]').attributes('aria-labelledby')).toBeUndefined()
+  })
+})

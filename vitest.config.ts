@@ -2,16 +2,20 @@ import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vitest/config'
 
+const componentProject = {
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      '@doro': fileURLToPath(new URL('./registry', import.meta.url)),
+    },
+  },
+}
+
 export default defineConfig({
   test: {
     projects: [
       {
-        plugins: [vue()],
-        resolve: {
-          alias: {
-            '@doro': fileURLToPath(new URL('./registry', import.meta.url)),
-          },
-        },
+        ...componentProject,
         test: {
           name: 'registry',
           environment: 'happy-dom',
@@ -19,10 +23,18 @@ export default defineConfig({
         },
       },
       {
+        ...componentProject,
+        test: {
+          name: 'integration',
+          environment: 'happy-dom',
+          include: ['test/integration/**/*.test.ts'],
+        },
+      },
+      {
         test: {
           name: 'node',
           environment: 'node',
-          include: ['cli/test/**/*.test.ts', 'eslint-rules/**/*.test.ts', 'test/**/*.test.ts'],
+          include: ['cli/test/**/*.test.ts', 'eslint-rules/**/*.test.ts', 'test/*.test.ts'],
         },
       },
     ],

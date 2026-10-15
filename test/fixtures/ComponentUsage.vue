@@ -7,6 +7,13 @@ import Button from '@doro/components/Button/Button.vue'
 import ButtonGroup from '@doro/components/ButtonGroup/ButtonGroup.vue'
 import Spinner from '@doro/components/Spinner/Spinner.vue'
 import Chip from '@doro/components/Chip/Chip.vue'
+import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
+import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
+import FormField from '@doro/components/FormField/FormField.vue'
+import { ref } from 'vue'
+
+const accepted = ref(false)
+const interests = ref<string[]>([])
 </script>
 
 <template>
@@ -18,4 +25,15 @@ import Chip from '@doro/components/Chip/Chip.vue'
   <Chip color="success" variant="outline" size="sm" title="Estado" :class="{ 'ms-2': true }">
     Activo
   </Chip>
+  <FormField label="Términos" :description="null" error="Requerido" required>
+    <Checkbox v-model="accepted" name="terms" aria-describedby="terms-hint" indeterminate>
+      Acepto
+    </Checkbox>
+  </FormField>
+  <FormField :label="null">
+    <CheckboxGroup v-model="interests" name="interests" color="accent" orientation="horizontal">
+      <Checkbox value="vue">Vue</Checkbox>
+      <Checkbox value="css" :disabled="true">CSS</Checkbox>
+    </CheckboxGroup>
+  </FormField>
 </template>

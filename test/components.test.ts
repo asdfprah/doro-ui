@@ -14,7 +14,10 @@ import { extractThemeVariables } from '../cli/src/theme/stylesheet.ts'
 import { resolveColor } from '../cli/src/theme/values.ts'
 import { buttonVariants } from '../registry/components/Button/button.variants'
 import { buttonGroupVariants } from '../registry/components/ButtonGroup/button-group.variants'
+import { checkboxVariants } from '../registry/components/Checkbox/checkbox.variants'
+import { checkboxGroupVariants } from '../registry/components/CheckboxGroup/checkbox-group.variants'
 import { chipVariants } from '../registry/components/Chip/chip.variants'
+import { formFieldVariants } from '../registry/components/FormField/form-field.variants'
 import { spinnerVariants } from '../registry/components/Spinner/spinner.variants'
 
 const THEME_PATH = fileURLToPath(new URL('../registry/theme.css', import.meta.url))
@@ -43,8 +46,14 @@ function variantClasses(): string[] {
     }
   }
   for (const orientation of ['horizontal', 'vertical'] as const) {
-    outputs.push(buttonGroupVariants({ orientation }))
+    outputs.push(buttonGroupVariants({ orientation }), checkboxGroupVariants({ orientation }))
   }
+  for (const color of COLORS) {
+    for (const size of ['sm', 'md', 'lg'] as const) {
+      outputs.push(...Object.values(checkboxVariants({ color, size })).map((slot) => slot()))
+    }
+  }
+  outputs.push(...Object.values(formFieldVariants()).map((slot) => slot()))
   for (const size of ['sm', 'md', 'lg'] as const) {
     const slots = spinnerVariants({ size })
     outputs.push(slots.root(), slots.icon(), slots.track(), slots.indicator())
@@ -113,7 +122,8 @@ describe('component variants', () => {
     })
     let previous = compiler.build([])
     const unknown: string[] = []
-    for (const candidate of variantClasses()) {
+    const markers = /^(group|peer)(\/[\w-]+)?$/
+    for (const candidate of variantClasses().filter((name) => !markers.test(name))) {
       const next = compiler.build([candidate])
       if (next === previous) {
         unknown.push(candidate)
@@ -156,5 +166,30 @@ describe.each([
       expect(contrastRatio(text, background), `${color} outline`).toBeGreaterThanOrEqual(4.5)
       expect(contrastRatio(text, tinted), `${color} soft`).toBeGreaterThanOrEqual(4.5)
     }
+  })
+})
+
+describe('form controls contrast (WCAG AA)', () => {
+  const { theme: themeVariables, light, dark } = extractThemeVariables(theme)
+  const modes = [
+    ['light', new Map([...palette, ...themeVariables, ...light])],
+    ['dark', new Map([...palette, ...themeVariables, ...dark])],
+  ] as const
+
+  it.each(modes)('the empty checkbox border reaches 3:1 in %s mode', (_mode, variables) => {
+    const border = resolveColor('var(--color-muted-foreground)', variables)
+    const background = resolveColor('var(--color-background)', variables)
+    expect(checkboxVariants().input()).toContain('border-muted-foreground')
+    expect(contrastRatio(border, background)).toBeGreaterThanOrEqual(3)
+  })
+
+  it.each(modes)('the form field error text reaches 4.5:1 in %s mode', (mode, variables) => {
+    const token = mode === 'dark' ? '--color-danger-300' : '--color-danger-700'
+    const classes = formFieldVariants().error()
+    expect(classes).toContain(mode === 'dark' ? 'dark:text-danger-300' : 'text-danger-700')
+    const background = resolveColor('var(--color-background)', variables)
+    expect(
+      contrastRatio(resolveColor(`var(${token})`, variables), background),
+    ).toBeGreaterThanOrEqual(4.5)
   })
 })
