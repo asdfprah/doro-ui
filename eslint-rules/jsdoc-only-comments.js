@@ -1,5 +1,5 @@
 const DIRECTIVE_PATTERN =
-  /^\s*(eslint-|eslint\s|global\s|exported\s|@ts-expect-error|@ts-ignore|\/\s*<reference\s)/
+  /^\s*(eslint-|eslint\s|global\s|exported\s|@ts-expect-error|@ts-ignore|@vue-ignore|@vue-expect-error|\/\s*<reference\s)/
 
 /**
  * Determines whether a comment is a tooling directive (ESLint, TypeScript or triple-slash reference)

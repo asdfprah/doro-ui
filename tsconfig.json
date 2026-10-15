@@ -24,7 +24,8 @@
     }
   },
   "vueCompilerOptions": {
-    "strictTemplates": true
+    "strictTemplates": true,
+    "dataAttributes": ["data-*"]
   },
   "include": ["registry/**/*", "eslint-rules/**/*", "test/**/*", "*.config.ts", "*.config.js"],
   "exclude": ["node_modules", "legacy"]

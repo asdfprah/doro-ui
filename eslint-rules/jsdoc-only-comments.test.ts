@@ -18,6 +18,7 @@ tester.run('jsdoc-only-comments', rule, {
     '/// <reference types="vite/client" />\nexport {}',
     '// @ts-expect-error\nconst a = b',
     '#!/usr/bin/env node\nexport {}',
+    'export const a = 1 /* @vue-ignore */',
     {
       code: '<template><div /></template>\n<script>\n/** Component. */\nexport default {}\n</script>',
       languageOptions: { parser: vueParser },

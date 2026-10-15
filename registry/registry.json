@@ -19,6 +19,52 @@
       "testDependencies": [],
       "registryDependencies": [],
       "notes": "Requires Tailwind CSS v4. Import {css} right after Tailwind in your main CSS file:\n  @import 'tailwindcss';\n  @import '<relative path to {css}>';\nDark mode ({darkMode}): {darkModeHint}\nChange a color by editing --primary (and the other base colors) in :root; the 50-950 scale is computed from it unless you define --primary-50 ... --primary-950 yourself. Run \"doro-ui theme check\" to verify the contrast."
+    },
+    {
+      "name": "spinner",
+      "type": "component",
+      "description": "Spinning indicator for work in progress, announced to screen readers",
+      "files": [
+        "components/Spinner/Spinner.vue",
+        "components/Spinner/types.ts",
+        "components/Spinner/spinner.variants.ts",
+        "components/Spinner/index.ts",
+        "components/Spinner/Spinner.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme"]
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "description": "Native button with colors, variants, sizes and a loading state",
+      "files": [
+        "components/Button/Button.vue",
+        "components/Button/types.ts",
+        "components/Button/button.variants.ts",
+        "components/Button/button-context.ts",
+        "components/Button/index.ts",
+        "components/Button/Button.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "spinner"]
+    },
+    {
+      "name": "button-group",
+      "type": "component",
+      "description": "Joins buttons visually and shares color, variant and size with them",
+      "files": [
+        "components/ButtonGroup/ButtonGroup.vue",
+        "components/ButtonGroup/types.ts",
+        "components/ButtonGroup/button-group.variants.ts",
+        "components/ButtonGroup/index.ts",
+        "components/ButtonGroup/ButtonGroup.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "button"]
     }
   ]
 }
