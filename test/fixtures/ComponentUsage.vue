@@ -11,11 +11,14 @@ import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
 import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
 import FormField from '@doro/components/FormField/FormField.vue'
 import Switch from '@doro/components/Switch/Switch.vue'
+import Radio from '@doro/components/RadioGroup/Radio.vue'
+import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
 import { ref } from 'vue'
 
 const accepted = ref(false)
 const interests = ref<string[]>([])
 const darkMode = ref(false)
+const plan = ref<'free' | 'pro'>('free')
 </script>
 
 <template>
@@ -41,4 +44,10 @@ const darkMode = ref(false)
   <Switch v-model="darkMode" name="dark" aria-label="Modo oscuro" label-position="start" size="sm">
     Modo oscuro
   </Switch>
+  <FormField label="Plan" required>
+    <RadioGroup v-model="plan" name="plan" color="success" orientation="horizontal">
+      <Radio value="free" aria-describedby="free-hint">Gratis</Radio>
+      <Radio value="pro" :disabled="true">Pro</Radio>
+    </RadioGroup>
+  </FormField>
 </template>

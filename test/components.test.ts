@@ -18,6 +18,10 @@ import { checkboxVariants } from '../registry/components/Checkbox/checkbox.varia
 import { checkboxGroupVariants } from '../registry/components/CheckboxGroup/checkbox-group.variants'
 import { chipVariants } from '../registry/components/Chip/chip.variants'
 import { formFieldVariants } from '../registry/components/FormField/form-field.variants'
+import {
+  radioGroupVariants,
+  radioVariants,
+} from '../registry/components/RadioGroup/radio-group.variants'
 import { spinnerVariants } from '../registry/components/Spinner/spinner.variants'
 import { switchVariants } from '../registry/components/Switch/switch.variants'
 
@@ -47,12 +51,17 @@ function variantClasses(): string[] {
     }
   }
   for (const orientation of ['horizontal', 'vertical'] as const) {
-    outputs.push(buttonGroupVariants({ orientation }), checkboxGroupVariants({ orientation }))
+    outputs.push(
+      buttonGroupVariants({ orientation }),
+      checkboxGroupVariants({ orientation }),
+      radioGroupVariants({ orientation }),
+    )
   }
   for (const color of COLORS) {
     for (const size of ['sm', 'md', 'lg'] as const) {
       outputs.push(...Object.values(checkboxVariants({ color, size })).map((slot) => slot()))
       outputs.push(...Object.values(switchVariants({ color, size })).map((slot) => slot()))
+      outputs.push(...Object.values(radioVariants({ color, size })).map((slot) => slot()))
     }
   }
   outputs.push(...Object.values(formFieldVariants()).map((slot) => slot()))
@@ -220,4 +229,20 @@ describe('Switch contrast (WCAG AA)', () => {
       }
     },
   )
+})
+
+describe('Radio contrast (WCAG AA)', () => {
+  const { theme: themeVariables, light, dark } = extractThemeVariables(theme)
+  const modes = [
+    ['light', false, new Map([...palette, ...themeVariables, ...light])],
+    ['dark', true, new Map([...palette, ...themeVariables, ...dark])],
+  ] as const
+
+  it.each(modes)('the selected border and dot reach 3:1 in %s mode', (_mode, isDark, variables) => {
+    const background = resolveColor('var(--color-background)', variables)
+    for (const color of COLORS) {
+      const mark = resolveColor(assigned(radioVariants({ color }).root(), 'rd', isDark), variables)
+      expect(contrastRatio(mark, background), color).toBeGreaterThanOrEqual(3)
+    }
+  })
 })

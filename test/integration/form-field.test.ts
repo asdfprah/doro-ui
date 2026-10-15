@@ -4,6 +4,8 @@ import { h } from 'vue'
 import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
 import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
 import FormField from '@doro/components/FormField/FormField.vue'
+import Radio from '@doro/components/RadioGroup/Radio.vue'
+import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
 import Switch from '@doro/components/Switch/Switch.vue'
 
 describe('FormField with a Checkbox', () => {
@@ -115,5 +117,40 @@ describe('FormField with a Switch', () => {
     expect(input.attributes('aria-invalid')).toBe('true')
     expect(input.attributes('required')).toBeDefined()
     expect(input.attributes('disabled')).toBeDefined()
+  })
+})
+
+describe('FormField with a RadioGroup', () => {
+  it('names, describes and invalidates the group and requires a selection', async () => {
+    const wrapper = mount(FormField, {
+      props: {
+        label: 'Plan',
+        description: 'Puedes cambiarlo luego',
+        error: 'Elige uno',
+        required: true,
+      },
+      slots: {
+        /**
+         * Renders a radio group with two options.
+         * @returns {import('vue').VNode} Radio group.
+         */
+        default: () =>
+          h(RadioGroup, { modelValue: undefined }, () => [
+            h(Radio, { value: 'free' }, () => 'Gratis'),
+            h(Radio, { value: 'pro' }, () => 'Pro'),
+          ]),
+      },
+    })
+    await wrapper.vm.$nextTick()
+    const label = wrapper.get('label')
+    const group = wrapper.get('[role="radiogroup"]')
+    const inputs = wrapper.findAll('input')
+
+    expect(label.attributes('for')).toBeUndefined()
+    expect(group.attributes('aria-labelledby')).toBe(label.attributes('id'))
+    expect(group.attributes('aria-describedby')?.split(' ')).toHaveLength(2)
+    expect(group.attributes('aria-invalid')).toBe('true')
+    expect(group.attributes('aria-required')).toBe('true')
+    expect(inputs.every((input) => input.attributes('required') !== undefined)).toBe(true)
   })
 })

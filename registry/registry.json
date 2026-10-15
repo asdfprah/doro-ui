@@ -150,6 +150,23 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "theme", "use-form-field"]
+    },
+    {
+      "name": "radio-group",
+      "type": "component",
+      "description": "Group of native radios with one selected value, keyboard navigation and form field support",
+      "files": [
+        "components/RadioGroup/RadioGroup.vue",
+        "components/RadioGroup/Radio.vue",
+        "components/RadioGroup/types.ts",
+        "components/RadioGroup/radio-group.variants.ts",
+        "components/RadioGroup/radio-context.ts",
+        "components/RadioGroup/index.ts",
+        "components/RadioGroup/RadioGroup.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field"]
     }
   ]
 }
