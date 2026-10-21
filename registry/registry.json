@@ -364,7 +364,7 @@
       ],
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
-      "registryDependencies": ["cn", "theme", "popover", "use-floating"]
+      "registryDependencies": ["cn", "theme", "popover", "use-floating", "timing"]
     },
     {
       "name": "select",
@@ -389,7 +389,8 @@
         "use-form-field",
         "popover",
         "chip",
-        "spinner"
+        "spinner",
+        "timing"
       ]
     },
     {
@@ -424,6 +425,20 @@
       "dependencies": [],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["theme", "modal", "button", "input", "form-field", "typography"]
+    },
+    {
+      "name": "timing",
+      "type": "lib",
+      "description": "Typed debounce and throttle with cancel, flush and maxWait, plus composables that cancel on unmount",
+      "files": [
+        "lib/timing.ts",
+        "composables/useTiming.ts",
+        "lib/timing.test.ts",
+        "composables/useTiming.test.ts"
+      ],
+      "dependencies": [],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": []
     }
   ]
 }

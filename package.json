@@ -1,14 +1,26 @@
 {
   "name": "@asdfprah/doro-ui",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-beta.0",
   "description": "Collection of Vue 3 components to copy into your project and use as the base for your own UI",
-  "type": "module",
-  "license": "ISC",
-  "author": "Jorge Fuentes",
+  "keywords": [
+    "vue",
+    "vue3",
+    "components",
+    "tailwindcss",
+    "cli",
+    "accessibility"
+  ],
+  "homepage": "https://github.com/asdfprah/doro-ui#readme",
+  "bugs": {
+    "url": "https://github.com/asdfprah/doro-ui/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/asdfprah/doro-ui.git"
   },
+  "license": "ISC",
+  "author": "Jorge Fuentes",
+  "type": "module",
   "engines": {
     "node": ">=22.18"
   },
@@ -17,8 +29,14 @@
   },
   "files": [
     "dist/cli",
-    "registry"
+    "registry",
+    "README.md",
+    "CHANGELOG.md"
   ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  },
   "scripts": {
     "build": "rm -rf dist && tsc -p cli/tsconfig.build.json",
     "doro-ui": "node cli/src/index.ts",
@@ -32,6 +50,10 @@
     "test:coverage": "vitest run --coverage",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test",
     "prepublishOnly": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.8.1",
+    "diff": "^9.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -58,9 +80,5 @@
     "vue": "^3.5.43",
     "vue-eslint-parser": "^10.4.1",
     "vue-tsc": "^3.3.12"
-  },
-  "dependencies": {
-    "@clack/prompts": "^1.8.1",
-    "diff": "^9.0.0"
   }
 }

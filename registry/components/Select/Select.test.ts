@@ -234,6 +234,25 @@ describe('Select', () => {
     expect(document.querySelector('[role="listbox"]')?.textContent?.trim()).toBe('No results')
   })
 
+  it('does not search again when the list closes', async () => {
+    vi.useFakeTimers()
+    const wrapper = mountSelect(Select, {
+      modelValue: null,
+      options: FRUITS,
+      optionLabel: 'name',
+      optionValue: 'id',
+      searchable: true,
+      remote: true,
+      searchDelay: 200,
+    })
+    combobox().click()
+    await flushPromises()
+    await type('man')
+    await press('Tab')
+    vi.advanceTimersByTime(500)
+    expect(wrapper.emitted('search')).toEqual([['']])
+  })
+
   it('keeps the label of a selected option after the options change', async () => {
     const wrapper = mountSelect(Select, {
       modelValue: 4,

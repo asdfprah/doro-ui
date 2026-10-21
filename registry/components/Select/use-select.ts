@@ -1,4 +1,5 @@
-import { computed, nextTick, onBeforeUnmount, ref, useId, watch, type Ref } from 'vue'
+import { computed, nextTick, ref, useId, watch, type Ref } from 'vue'
+import { useDebounceFn } from '@doro/composables/useTiming'
 import type { OptionAccessor, SelectSharedProps } from './types'
 
 const TYPEAHEAD_RESET_MS = 500
@@ -73,9 +74,11 @@ export function useSelect<O>({
   const query = ref('')
   const activeIndex = ref(-1)
   const known = new Map<unknown, O>()
-  let searchTimer: ReturnType<typeof setTimeout> | undefined
   let typed = ''
-  let typedTimer: ReturnType<typeof setTimeout> | undefined
+  const search = useDebounceFn(onSearch, () => props.searchDelay ?? 300)
+  const resetTyped = useDebounceFn(() => {
+    typed = ''
+  }, TYPEAHEAD_RESET_MS)
 
   /**
    * Text of an option.
@@ -231,10 +234,7 @@ export function useSelect<O>({
    */
   function typeahead(key: string): void {
     typed += normalizeText(key)
-    clearTimeout(typedTimer)
-    typedTimer = setTimeout(() => {
-      typed = ''
-    }, TYPEAHEAD_RESET_MS)
+    resetTyped()
     const enabled = enabledIndexes()
     const ordered = [
       ...enabled.filter((index) => index > activeIndex.value),
@@ -256,9 +256,8 @@ export function useSelect<O>({
   )
 
   watch(query, (value) => {
-    if (!props.searchable) return
-    clearTimeout(searchTimer)
-    searchTimer = setTimeout(() => onSearch(value), props.searchDelay ?? 300)
+    if (!props.searchable || !open.value) return
+    search(value)
     activeIndex.value = -1
   })
 
@@ -276,14 +275,10 @@ export function useSelect<O>({
       else moveTo('first')
       if (props.searchable && props.remote) onSearch(query.value)
     } else {
+      search.cancel()
       activeIndex.value = -1
       query.value = ''
     }
-  })
-
-  onBeforeUnmount(() => {
-    clearTimeout(searchTimer)
-    clearTimeout(typedTimer)
   })
 
   return {

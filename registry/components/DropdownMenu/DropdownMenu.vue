@@ -8,6 +8,7 @@
  */
 import { provide, useAttrs, useId, useTemplateRef } from 'vue'
 import Popover from '@doro/components/Popover/Popover.vue'
+import { useDebounceFn } from '@doro/composables/useTiming'
 import { cn } from '@doro/lib/cn'
 import { dropdownMenuKey } from './dropdown-menu-context'
 import { dropdownMenuVariants } from './dropdown-menu.variants'
@@ -40,7 +41,9 @@ const styles = dropdownMenuVariants()
 
 let initialItem: 'first' | 'last' = 'first'
 let typed = ''
-let typedTimer: ReturnType<typeof setTimeout> | undefined
+const resetTyped = useDebounceFn(() => {
+  typed = ''
+}, TYPEAHEAD_RESET_MS)
 
 /**
  * Lists the items that can receive the focus, in order.
@@ -86,10 +89,7 @@ function onTriggerKeydown(event: KeyboardEvent): void {
  */
 function typeahead(key: string, list: HTMLElement[], current: number): void {
   typed += key.toLowerCase()
-  clearTimeout(typedTimer)
-  typedTimer = setTimeout(() => {
-    typed = ''
-  }, TYPEAHEAD_RESET_MS)
+  resetTyped()
   const ordered = [...list.slice(current + 1), ...list.slice(0, current + 1)]
   const match = ordered.find((item) =>
     (item.textContent ?? '').trim().toLowerCase().startsWith(typed),
