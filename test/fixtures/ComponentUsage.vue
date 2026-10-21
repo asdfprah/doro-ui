@@ -14,6 +14,7 @@ import Switch from '@doro/components/Switch/Switch.vue'
 import Radio from '@doro/components/RadioGroup/Radio.vue'
 import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
 import Input from '@doro/components/Input/Input.vue'
+import Textarea from '@doro/components/Textarea/Textarea.vue'
 import { numberMask } from '@doro/lib/mask'
 import { ref } from 'vue'
 
@@ -25,6 +26,7 @@ const email = ref('')
 const age = ref<number | null>(null)
 const amount = ref('')
 const clp = numberMask({ prefix: '$' })
+const comment = ref('')
 </script>
 
 <template>
@@ -60,9 +62,25 @@ const clp = numberMask({ prefix: '$' })
     <Input v-model.trim="email" type="email" placeholder="ana@doro.cl" autocomplete="email">
       <template #suffix>
         <Button size="sm" variant="ghost" aria-label="Borrar" @click="email = ''">×</Button>
+        <Textarea
+          v-model.trim="comment"
+          autosize
+          :min-rows="3"
+          :max-rows="8"
+          placeholder="Comentario"
+          :maxlength="500"
+        />
       </template>
     </Input>
   </FormField>
   <Input v-model="age" type="number" inputmode="numeric" :min="0" size="sm" />
   <Input v-model="amount" :mask="clp" readonly />
+  <Textarea
+    v-model.trim="comment"
+    autosize
+    :min-rows="3"
+    :max-rows="8"
+    placeholder="Comentario"
+    :maxlength="500"
+  />
 </template>

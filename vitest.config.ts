@@ -31,6 +31,7 @@ export default defineConfig({
         },
       },
       {
+        resolve: componentProject.resolve,
         test: {
           name: 'node',
           environment: 'node',

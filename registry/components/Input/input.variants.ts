@@ -1,13 +1,9 @@
 import { tv } from 'tailwind-variants'
+import { fieldStyles } from '@doro/lib/field-styles'
 
 export const inputVariants = tv({
   slots: {
-    root: [
-      'group/input flex w-full cursor-text items-center gap-2 rounded-md border border-input bg-background text-foreground',
-      'transition-[border-color,box-shadow] focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/25',
-      'data-invalid:border-danger data-invalid:focus-within:ring-danger/25',
-      'data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:bg-muted',
-    ],
+    root: [...fieldStyles, 'group/input flex w-full cursor-text items-center gap-2'],
     input: [
       'h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed',
       '[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-search-cancel-button]:appearance-none',

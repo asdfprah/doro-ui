@@ -5,6 +5,7 @@ import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
 import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
 import FormField from '@doro/components/FormField/FormField.vue'
 import Input from '@doro/components/Input/Input.vue'
+import Textarea from '@doro/components/Textarea/Textarea.vue'
 import Radio from '@doro/components/RadioGroup/Radio.vue'
 import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
 import Switch from '@doro/components/Switch/Switch.vue'
@@ -179,5 +180,28 @@ describe('FormField with an Input', () => {
     expect(input.attributes('aria-invalid')).toBe('true')
     expect(input.attributes('required')).toBeDefined()
     expect(wrapper.findComponent(Input).attributes('data-invalid')).toBe('true')
+  })
+})
+
+describe('FormField with a Textarea', () => {
+  it('names, describes, invalidates, requires and disables the textarea', () => {
+    const wrapper = mount(FormField, {
+      props: { label: 'Comentario', error: 'Muy corto', required: true, disabled: true },
+      slots: {
+        /**
+         * Renders the textarea.
+         * @returns {import('vue').VNode} Textarea.
+         */
+        default: () => h(Textarea, { modelValue: '', autosize: true }),
+      },
+    })
+    const textarea = wrapper.get('textarea')
+    expect(wrapper.get('label').attributes('for')).toBe(textarea.attributes('id'))
+    expect(textarea.attributes('aria-describedby')).toBe(
+      wrapper.get('[role="alert"]').attributes('id'),
+    )
+    expect(textarea.attributes('aria-invalid')).toBe('true')
+    expect(textarea.attributes('required')).toBeDefined()
+    expect(textarea.attributes('disabled')).toBeDefined()
   })
 })

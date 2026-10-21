@@ -19,6 +19,7 @@ import { checkboxGroupVariants } from '../registry/components/CheckboxGroup/chec
 import { chipVariants } from '../registry/components/Chip/chip.variants'
 import { formFieldVariants } from '../registry/components/FormField/form-field.variants'
 import { inputVariants } from '../registry/components/Input/input.variants'
+import { textareaVariants } from '../registry/components/Textarea/textarea.variants'
 import {
   radioGroupVariants,
   radioVariants,
@@ -68,6 +69,7 @@ function variantClasses(): string[] {
   outputs.push(...Object.values(formFieldVariants()).map((slot) => slot()))
   for (const size of ['sm', 'md', 'lg'] as const) {
     outputs.push(...Object.values(inputVariants({ size })).map((slot) => slot()))
+    outputs.push(textareaVariants({ size, autosize: true }), textareaVariants({ size }))
   }
   for (const size of ['sm', 'md', 'lg'] as const) {
     const slots = spinnerVariants({ size })

@@ -204,7 +204,33 @@
       ],
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
-      "registryDependencies": ["cn", "theme", "use-form-field", "mask"]
+      "registryDependencies": ["cn", "theme", "use-form-field", "field-styles", "mask"]
+    },
+    {
+      "name": "field-styles",
+      "type": "lib",
+      "description": "Border, focus, error, disabled and read-only classes shared by text fields",
+      "files": ["lib/field-styles.ts"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": ["theme"]
+    },
+    {
+      "name": "textarea",
+      "type": "component",
+      "description": "Native multi-line text input with optional autosize between a minimum and maximum of rows",
+      "files": [
+        "components/Textarea/Textarea.vue",
+        "components/Textarea/types.ts",
+        "components/Textarea/textarea.variants.ts",
+        "components/Textarea/index.ts",
+        "composables/useAutosize.ts",
+        "components/Textarea/Textarea.test.ts",
+        "composables/useAutosize.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "use-form-field", "field-styles"]
     }
   ]
 }
