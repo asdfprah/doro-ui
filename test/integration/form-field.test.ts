@@ -4,6 +4,7 @@ import { h } from 'vue'
 import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
 import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
 import FormField from '@doro/components/FormField/FormField.vue'
+import Input from '@doro/components/Input/Input.vue'
 import Radio from '@doro/components/RadioGroup/Radio.vue'
 import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
 import Switch from '@doro/components/Switch/Switch.vue'
@@ -152,5 +153,31 @@ describe('FormField with a RadioGroup', () => {
     expect(group.attributes('aria-invalid')).toBe('true')
     expect(group.attributes('aria-required')).toBe('true')
     expect(inputs.every((input) => input.attributes('required') !== undefined)).toBe(true)
+  })
+})
+
+describe('FormField with an Input', () => {
+  it('names, describes, invalidates and requires the input', () => {
+    const wrapper = mount(FormField, {
+      props: {
+        label: 'Correo',
+        description: 'Nunca lo compartimos',
+        error: 'Correo inválido',
+        required: true,
+      },
+      slots: {
+        /**
+         * Renders the input.
+         * @returns {import('vue').VNode} Input.
+         */
+        default: () => h(Input, { type: 'email', modelValue: '' }),
+      },
+    })
+    const input = wrapper.get('input')
+    expect(wrapper.get('label').attributes('for')).toBe(input.attributes('id'))
+    expect(input.attributes('aria-describedby')?.split(' ')).toHaveLength(2)
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(input.attributes('required')).toBeDefined()
+    expect(wrapper.findComponent(Input).attributes('data-invalid')).toBe('true')
   })
 })

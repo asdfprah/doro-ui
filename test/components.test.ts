@@ -18,6 +18,7 @@ import { checkboxVariants } from '../registry/components/Checkbox/checkbox.varia
 import { checkboxGroupVariants } from '../registry/components/CheckboxGroup/checkbox-group.variants'
 import { chipVariants } from '../registry/components/Chip/chip.variants'
 import { formFieldVariants } from '../registry/components/FormField/form-field.variants'
+import { inputVariants } from '../registry/components/Input/input.variants'
 import {
   radioGroupVariants,
   radioVariants,
@@ -65,6 +66,9 @@ function variantClasses(): string[] {
     }
   }
   outputs.push(...Object.values(formFieldVariants()).map((slot) => slot()))
+  for (const size of ['sm', 'md', 'lg'] as const) {
+    outputs.push(...Object.values(inputVariants({ size })).map((slot) => slot()))
+  }
   for (const size of ['sm', 'md', 'lg'] as const) {
     const slots = spinnerVariants({ size })
     outputs.push(slots.root(), slots.icon(), slots.track(), slots.indicator())
@@ -187,10 +191,11 @@ describe('form controls contrast (WCAG AA)', () => {
     ['dark', new Map([...palette, ...themeVariables, ...dark])],
   ] as const
 
-  it.each(modes)('the empty checkbox border reaches 3:1 in %s mode', (_mode, variables) => {
-    const border = resolveColor('var(--color-muted-foreground)', variables)
+  it.each(modes)('the form control border reaches 3:1 in %s mode', (_mode, variables) => {
+    const border = resolveColor('var(--color-input)', variables)
     const background = resolveColor('var(--color-background)', variables)
-    expect(checkboxVariants().input()).toContain('border-muted-foreground')
+    expect(checkboxVariants().input()).toContain('border-input')
+    expect(radioVariants().input()).toContain('border-input')
     expect(contrastRatio(border, background)).toBeGreaterThanOrEqual(3)
   })
 

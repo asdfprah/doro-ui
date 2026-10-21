@@ -13,12 +13,18 @@ import FormField from '@doro/components/FormField/FormField.vue'
 import Switch from '@doro/components/Switch/Switch.vue'
 import Radio from '@doro/components/RadioGroup/Radio.vue'
 import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
+import Input from '@doro/components/Input/Input.vue'
+import { numberMask } from '@doro/lib/mask'
 import { ref } from 'vue'
 
 const accepted = ref(false)
 const interests = ref<string[]>([])
 const darkMode = ref(false)
 const plan = ref<'free' | 'pro'>('free')
+const email = ref('')
+const age = ref<number | null>(null)
+const amount = ref('')
+const clp = numberMask({ prefix: '$' })
 </script>
 
 <template>
@@ -50,4 +56,13 @@ const plan = ref<'free' | 'pro'>('free')
       <Radio value="pro" :disabled="true">Pro</Radio>
     </RadioGroup>
   </FormField>
+  <FormField label="Correo">
+    <Input v-model.trim="email" type="email" placeholder="ana@doro.cl" autocomplete="email">
+      <template #suffix>
+        <Button size="sm" variant="ghost" aria-label="Borrar" @click="email = ''">×</Button>
+      </template>
+    </Input>
+  </FormField>
+  <Input v-model="age" type="number" inputmode="numeric" :min="0" size="sm" />
+  <Input v-model="amount" :mask="clp" readonly />
 </template>

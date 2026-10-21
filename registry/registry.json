@@ -167,6 +167,44 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "theme", "use-form-field"]
+    },
+    {
+      "name": "validator",
+      "type": "lib",
+      "description": "Optional rule-based validation ('required|min_length:3') with custom rules",
+      "files": ["lib/validator.ts", "lib/validator.test.ts"],
+      "dependencies": [],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "mask",
+      "type": "lib",
+      "description": "Pattern and number masks plus a composable that applies them to native inputs",
+      "files": [
+        "lib/mask.ts",
+        "composables/useMask.ts",
+        "lib/mask.test.ts",
+        "composables/useMask.test.ts"
+      ],
+      "dependencies": [],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "input",
+      "type": "component",
+      "description": "Native text input with prefix and suffix slots, typed model and optional mask",
+      "files": [
+        "components/Input/Input.vue",
+        "components/Input/types.ts",
+        "components/Input/input.variants.ts",
+        "components/Input/index.ts",
+        "components/Input/Input.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field", "mask"]
     }
   ]
 }

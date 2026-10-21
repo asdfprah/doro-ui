@@ -18,7 +18,7 @@ export const radioVariants = tv({
     root: 'group/radio inline-flex items-start gap-2 text-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50',
     control: 'relative inline-flex shrink-0 items-center justify-center',
     input: [
-      'peer size-full cursor-pointer appearance-none rounded-full border border-muted-foreground bg-background transition-colors',
+      'peer size-full cursor-pointer appearance-none rounded-full border border-input bg-background transition-colors',
       'checked:border-(--rd)',
       'outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background',
       'aria-invalid:border-danger disabled:cursor-not-allowed',
