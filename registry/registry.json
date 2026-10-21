@@ -312,6 +312,59 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "theme", "use-dialog"]
+    },
+    {
+      "name": "focus",
+      "type": "lib",
+      "description": "Focusable element queries and Tab-order helpers",
+      "files": ["lib/focus.ts"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-floating",
+      "type": "composable",
+      "description": "Positions a floating element next to an element or point, with flip, shift and scroll tracking",
+      "files": ["composables/useFloating.ts", "composables/useFloating.test.ts"],
+      "dependencies": [],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "popover",
+      "type": "component",
+      "description": "Floating panel with any content, opened by click or as a context menu, without trigger wrappers",
+      "files": [
+        "components/Popover/Popover.vue",
+        "components/Popover/types.ts",
+        "components/Popover/popover.variants.ts",
+        "components/Popover/index.ts",
+        "components/Popover/Popover.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-floating", "focus", "transition"]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "component",
+      "description": "Accessible action menu on the Popover, as a dropdown or a context menu, with items, labels, groups and separators",
+      "files": [
+        "components/DropdownMenu/DropdownMenu.vue",
+        "components/DropdownMenu/DropdownMenuItem.vue",
+        "components/DropdownMenu/DropdownMenuSeparator.vue",
+        "components/DropdownMenu/DropdownMenuLabel.vue",
+        "components/DropdownMenu/DropdownMenuGroup.vue",
+        "components/DropdownMenu/types.ts",
+        "components/DropdownMenu/dropdown-menu.variants.ts",
+        "components/DropdownMenu/dropdown-menu-context.ts",
+        "components/DropdownMenu/index.ts",
+        "components/DropdownMenu/DropdownMenu.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "popover", "use-floating"]
     }
   ]
 }

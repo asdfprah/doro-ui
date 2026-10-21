@@ -17,6 +17,8 @@ import Input from '@doro/components/Input/Input.vue'
 import Textarea from '@doro/components/Textarea/Textarea.vue'
 import { Modal } from '@doro/components/Modal'
 import { SideSheet } from '@doro/components/SideSheet'
+import { Popover } from '@doro/components/Popover'
+import { DropdownMenu } from '@doro/components/DropdownMenu'
 import { Subtitle, Text, Title } from '@doro/components/Typography'
 import { numberMask } from '@doro/lib/mask'
 import { ref } from 'vue'
@@ -33,6 +35,7 @@ const comment = ref('')
 const editing = ref(false)
 const closedWith = ref('')
 const filtersOpen = ref(false)
+const menuOpen = ref(false)
 </script>
 
 <template>
@@ -106,6 +109,41 @@ const filtersOpen = ref(false)
           <SideSheet.Body><Text id="filters-hint">Ajusta los resultados</Text></SideSheet.Body>
           <SideSheet.Footer><Button @click="filtersOpen = false">Aplicar</Button></SideSheet.Footer>
         </SideSheet>
+        <ButtonGroup aria-label="Guardar">
+          <Button>Guardar</Button>
+          <DropdownMenu
+            v-model:open="menuOpen"
+            placement="bottom-end"
+            aria-label="Más acciones"
+            @close="(reason) => (closedWith = reason)"
+          >
+            <template #trigger="{ props }">
+              <Button v-bind="props" size="icon" aria-label="Más opciones">⌄</Button>
+            </template>
+            <DropdownMenu.Label>ana@doro.cl</DropdownMenu.Label>
+            <DropdownMenu.Group label="Acciones">
+              <DropdownMenu.Item @select="(event) => event.preventDefault()"
+                >Duplicar</DropdownMenu.Item
+              >
+              <DropdownMenu.Item disabled>Archivar</DropdownMenu.Item>
+            </DropdownMenu.Group>
+            <DropdownMenu.Separator />
+            <DropdownMenu.Item color="danger" class="font-semibold">Eliminar</DropdownMenu.Item>
+          </DropdownMenu>
+        </ButtonGroup>
+        <Popover
+          trigger="contextmenu"
+          placement="end-start"
+          match-trigger-width
+          aria-label="Opciones de fila"
+        >
+          <template #trigger="{ props }">
+            <div v-bind="props" tabindex="0">Fila</div>
+          </template>
+          <template #default="{ close }">
+            <Button @click="close">Cerrar</Button>
+          </template>
+        </Popover>
       </template>
     </Input>
   </FormField>
@@ -149,4 +187,37 @@ const filtersOpen = ref(false)
     <SideSheet.Body><Text id="filters-hint">Ajusta los resultados</Text></SideSheet.Body>
     <SideSheet.Footer><Button @click="filtersOpen = false">Aplicar</Button></SideSheet.Footer>
   </SideSheet>
+  <ButtonGroup aria-label="Guardar">
+    <Button>Guardar</Button>
+    <DropdownMenu
+      v-model:open="menuOpen"
+      placement="bottom-end"
+      aria-label="Más acciones"
+      @close="(reason) => (closedWith = reason)"
+    >
+      <template #trigger="{ props }">
+        <Button v-bind="props" size="icon" aria-label="Más opciones">⌄</Button>
+      </template>
+      <DropdownMenu.Label>ana@doro.cl</DropdownMenu.Label>
+      <DropdownMenu.Group label="Acciones">
+        <DropdownMenu.Item @select="(event) => event.preventDefault()">Duplicar</DropdownMenu.Item>
+        <DropdownMenu.Item disabled>Archivar</DropdownMenu.Item>
+      </DropdownMenu.Group>
+      <DropdownMenu.Separator />
+      <DropdownMenu.Item color="danger" class="font-semibold">Eliminar</DropdownMenu.Item>
+    </DropdownMenu>
+  </ButtonGroup>
+  <Popover
+    trigger="contextmenu"
+    placement="end-start"
+    match-trigger-width
+    aria-label="Opciones de fila"
+  >
+    <template #trigger="{ props }">
+      <div v-bind="props" tabindex="0">Fila</div>
+    </template>
+    <template #default="{ close }">
+      <Button @click="close">Cerrar</Button>
+    </template>
+  </Popover>
 </template>
