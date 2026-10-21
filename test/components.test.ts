@@ -24,6 +24,7 @@ import { modalVariants } from '../registry/components/Modal/modal.variants'
 import { sideSheetVariants } from '../registry/components/SideSheet/side-sheet.variants'
 import { popoverVariants } from '../registry/components/Popover/popover.variants'
 import { dropdownMenuVariants } from '../registry/components/DropdownMenu/dropdown-menu.variants'
+import { selectVariants } from '../registry/components/Select/select.variants'
 import {
   labelVariants,
   textVariants,
@@ -89,6 +90,9 @@ function variantClasses(): string[] {
     }
   }
   outputs.push(popoverVariants())
+  for (const size of ['sm', 'md', 'lg'] as const) {
+    outputs.push(...Object.values(selectVariants({ size })).map((slot) => slot()))
+  }
   for (const color of ['default', 'danger'] as const) {
     outputs.push(...Object.values(dropdownMenuVariants({ color })).map((slot) => slot()))
   }

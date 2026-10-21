@@ -19,6 +19,7 @@ import { Modal } from '@doro/components/Modal'
 import { SideSheet } from '@doro/components/SideSheet'
 import { Popover } from '@doro/components/Popover'
 import { DropdownMenu } from '@doro/components/DropdownMenu'
+import { MultiSelect, Select } from '@doro/components/Select'
 import { Subtitle, Text, Title } from '@doro/components/Typography'
 import { numberMask } from '@doro/lib/mask'
 import { ref } from 'vue'
@@ -36,6 +37,12 @@ const editing = ref(false)
 const closedWith = ref('')
 const filtersOpen = ref(false)
 const menuOpen = ref(false)
+type Country = { code: string; name: string }
+const countries: Country[] = [{ code: 'CL', name: 'Chile' }]
+const countryCode = ref<string | null>(null)
+const country = ref<Country | null>(null)
+const tags = ref<string[]>([])
+const lastQuery = ref('')
 </script>
 
 <template>
@@ -119,6 +126,49 @@ const menuOpen = ref(false)
           >
             <template #trigger="{ props }">
               <Button v-bind="props" size="icon" aria-label="Más opciones">⌄</Button>
+              <FormField label="País">
+                <Select
+                  v-model="countryCode"
+                  :options="countries"
+                  option-label="name"
+                  option-value="code"
+                  searchable
+                  remote
+                  :loading="false"
+                  clearable
+                  name="country"
+                  placeholder="Elige un país"
+                  @search="(query) => (lastQuery = query)"
+                >
+                  <template #prefix><span aria-hidden="true">🌎</span></template>
+                  <template #option="{ option, selected }"
+                    >{{ option.name }} {{ selected ? '✓' : '' }}</template
+                  >
+                  <template #value="{ label }">{{ label }}</template>
+                  <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+                </Select>
+              </FormField>
+              <Select
+                v-model="country"
+                :options="countries"
+                option-label="name"
+                option-value="code"
+                return-object
+                size="sm"
+              />
+              <MultiSelect
+                v-model="tags"
+                :options="['vue', 'css']"
+                remove-label="Quitar"
+                :option-disabled="(tag) => tag === 'css'"
+              >
+                <template #chip="{ label, remove }"
+                  ><Chip size="sm"
+                    >{{ label }} <button type="button" @click="remove">×</button></Chip
+                  ></template
+                >
+                <template #empty>Nada por aquí</template>
+              </MultiSelect>
             </template>
             <DropdownMenu.Label>ana@doro.cl</DropdownMenu.Label>
             <DropdownMenu.Group label="Acciones">
@@ -139,11 +189,140 @@ const menuOpen = ref(false)
         >
           <template #trigger="{ props }">
             <div v-bind="props" tabindex="0">Fila</div>
+            <FormField label="País">
+              <Select
+                v-model="countryCode"
+                :options="countries"
+                option-label="name"
+                option-value="code"
+                searchable
+                remote
+                :loading="false"
+                clearable
+                name="country"
+                placeholder="Elige un país"
+                @search="(query) => (lastQuery = query)"
+              >
+                <template #prefix><span aria-hidden="true">🌎</span></template>
+                <template #option="{ option, selected }"
+                  >{{ option.name }} {{ selected ? '✓' : '' }}</template
+                >
+                <template #value="{ label }">{{ label }}</template>
+                <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+              </Select>
+            </FormField>
+            <Select
+              v-model="country"
+              :options="countries"
+              option-label="name"
+              option-value="code"
+              return-object
+              size="sm"
+            />
+            <MultiSelect
+              v-model="tags"
+              :options="['vue', 'css']"
+              remove-label="Quitar"
+              :option-disabled="(tag) => tag === 'css'"
+            >
+              <template #chip="{ label, remove }"
+                ><Chip size="sm"
+                  >{{ label }} <button type="button" @click="remove">×</button></Chip
+                ></template
+              >
+              <template #empty>Nada por aquí</template>
+            </MultiSelect>
           </template>
           <template #default="{ close }">
             <Button @click="close">Cerrar</Button>
+            <FormField label="País">
+              <Select
+                v-model="countryCode"
+                :options="countries"
+                option-label="name"
+                option-value="code"
+                searchable
+                remote
+                :loading="false"
+                clearable
+                name="country"
+                placeholder="Elige un país"
+                @search="(query) => (lastQuery = query)"
+              >
+                <template #prefix><span aria-hidden="true">🌎</span></template>
+                <template #option="{ option, selected }"
+                  >{{ option.name }} {{ selected ? '✓' : '' }}</template
+                >
+                <template #value="{ label }">{{ label }}</template>
+                <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+              </Select>
+            </FormField>
+            <Select
+              v-model="country"
+              :options="countries"
+              option-label="name"
+              option-value="code"
+              return-object
+              size="sm"
+            />
+            <MultiSelect
+              v-model="tags"
+              :options="['vue', 'css']"
+              remove-label="Quitar"
+              :option-disabled="(tag) => tag === 'css'"
+            >
+              <template #chip="{ label, remove }"
+                ><Chip size="sm"
+                  >{{ label }} <button type="button" @click="remove">×</button></Chip
+                ></template
+              >
+              <template #empty>Nada por aquí</template>
+            </MultiSelect>
           </template>
         </Popover>
+        <FormField label="País">
+          <Select
+            v-model="countryCode"
+            :options="countries"
+            option-label="name"
+            option-value="code"
+            searchable
+            remote
+            :loading="false"
+            clearable
+            name="country"
+            placeholder="Elige un país"
+            @search="(query) => (lastQuery = query)"
+          >
+            <template #prefix><span aria-hidden="true">🌎</span></template>
+            <template #option="{ option, selected }"
+              >{{ option.name }} {{ selected ? '✓' : '' }}</template
+            >
+            <template #value="{ label }">{{ label }}</template>
+            <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+          </Select>
+        </FormField>
+        <Select
+          v-model="country"
+          :options="countries"
+          option-label="name"
+          option-value="code"
+          return-object
+          size="sm"
+        />
+        <MultiSelect
+          v-model="tags"
+          :options="['vue', 'css']"
+          remove-label="Quitar"
+          :option-disabled="(tag) => tag === 'css'"
+        >
+          <template #chip="{ label, remove }"
+            ><Chip size="sm"
+              >{{ label }} <button type="button" @click="remove">×</button></Chip
+            ></template
+          >
+          <template #empty>Nada por aquí</template>
+        </MultiSelect>
       </template>
     </Input>
   </FormField>
@@ -197,6 +376,49 @@ const menuOpen = ref(false)
     >
       <template #trigger="{ props }">
         <Button v-bind="props" size="icon" aria-label="Más opciones">⌄</Button>
+        <FormField label="País">
+          <Select
+            v-model="countryCode"
+            :options="countries"
+            option-label="name"
+            option-value="code"
+            searchable
+            remote
+            :loading="false"
+            clearable
+            name="country"
+            placeholder="Elige un país"
+            @search="(query) => (lastQuery = query)"
+          >
+            <template #prefix><span aria-hidden="true">🌎</span></template>
+            <template #option="{ option, selected }"
+              >{{ option.name }} {{ selected ? '✓' : '' }}</template
+            >
+            <template #value="{ label }">{{ label }}</template>
+            <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+          </Select>
+        </FormField>
+        <Select
+          v-model="country"
+          :options="countries"
+          option-label="name"
+          option-value="code"
+          return-object
+          size="sm"
+        />
+        <MultiSelect
+          v-model="tags"
+          :options="['vue', 'css']"
+          remove-label="Quitar"
+          :option-disabled="(tag) => tag === 'css'"
+        >
+          <template #chip="{ label, remove }"
+            ><Chip size="sm"
+              >{{ label }} <button type="button" @click="remove">×</button></Chip
+            ></template
+          >
+          <template #empty>Nada por aquí</template>
+        </MultiSelect>
       </template>
       <DropdownMenu.Label>ana@doro.cl</DropdownMenu.Label>
       <DropdownMenu.Group label="Acciones">
@@ -215,9 +437,136 @@ const menuOpen = ref(false)
   >
     <template #trigger="{ props }">
       <div v-bind="props" tabindex="0">Fila</div>
+      <FormField label="País">
+        <Select
+          v-model="countryCode"
+          :options="countries"
+          option-label="name"
+          option-value="code"
+          searchable
+          remote
+          :loading="false"
+          clearable
+          name="country"
+          placeholder="Elige un país"
+          @search="(query) => (lastQuery = query)"
+        >
+          <template #prefix><span aria-hidden="true">🌎</span></template>
+          <template #option="{ option, selected }"
+            >{{ option.name }} {{ selected ? '✓' : '' }}</template
+          >
+          <template #value="{ label }">{{ label }}</template>
+          <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+        </Select>
+      </FormField>
+      <Select
+        v-model="country"
+        :options="countries"
+        option-label="name"
+        option-value="code"
+        return-object
+        size="sm"
+      />
+      <MultiSelect
+        v-model="tags"
+        :options="['vue', 'css']"
+        remove-label="Quitar"
+        :option-disabled="(tag) => tag === 'css'"
+      >
+        <template #chip="{ label, remove }"
+          ><Chip size="sm"
+            >{{ label }} <button type="button" @click="remove">×</button></Chip
+          ></template
+        >
+        <template #empty>Nada por aquí</template>
+      </MultiSelect>
     </template>
     <template #default="{ close }">
       <Button @click="close">Cerrar</Button>
+      <FormField label="País">
+        <Select
+          v-model="countryCode"
+          :options="countries"
+          option-label="name"
+          option-value="code"
+          searchable
+          remote
+          :loading="false"
+          clearable
+          name="country"
+          placeholder="Elige un país"
+          @search="(query) => (lastQuery = query)"
+        >
+          <template #prefix><span aria-hidden="true">🌎</span></template>
+          <template #option="{ option, selected }"
+            >{{ option.name }} {{ selected ? '✓' : '' }}</template
+          >
+          <template #value="{ label }">{{ label }}</template>
+          <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+        </Select>
+      </FormField>
+      <Select
+        v-model="country"
+        :options="countries"
+        option-label="name"
+        option-value="code"
+        return-object
+        size="sm"
+      />
+      <MultiSelect
+        v-model="tags"
+        :options="['vue', 'css']"
+        remove-label="Quitar"
+        :option-disabled="(tag) => tag === 'css'"
+      >
+        <template #chip="{ label, remove }"
+          ><Chip size="sm"
+            >{{ label }} <button type="button" @click="remove">×</button></Chip
+          ></template
+        >
+        <template #empty>Nada por aquí</template>
+      </MultiSelect>
     </template>
   </Popover>
+  <FormField label="País">
+    <Select
+      v-model="countryCode"
+      :options="countries"
+      option-label="name"
+      option-value="code"
+      searchable
+      remote
+      :loading="false"
+      clearable
+      name="country"
+      placeholder="Elige un país"
+      @search="(query) => (lastQuery = query)"
+    >
+      <template #prefix><span aria-hidden="true">🌎</span></template>
+      <template #option="{ option, selected }"
+        >{{ option.name }} {{ selected ? '✓' : '' }}</template
+      >
+      <template #value="{ label }">{{ label }}</template>
+      <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+    </Select>
+  </FormField>
+  <Select
+    v-model="country"
+    :options="countries"
+    option-label="name"
+    option-value="code"
+    return-object
+    size="sm"
+  />
+  <MultiSelect
+    v-model="tags"
+    :options="['vue', 'css']"
+    remove-label="Quitar"
+    :option-disabled="(tag) => tag === 'css'"
+  >
+    <template #chip="{ label, remove }"
+      ><Chip size="sm">{{ label }} <button type="button" @click="remove">×</button></Chip></template
+    >
+    <template #empty>Nada por aquí</template>
+  </MultiSelect>
 </template>

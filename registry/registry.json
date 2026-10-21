@@ -365,6 +365,32 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "theme", "popover", "use-floating"]
+    },
+    {
+      "name": "select",
+      "type": "component",
+      "description": "Select and MultiSelect comboboxes with keyboard support, local or remote search, chips and form field support",
+      "files": [
+        "components/Select/Select.vue",
+        "components/Select/MultiSelect.vue",
+        "components/Select/SelectListbox.vue",
+        "components/Select/use-select.ts",
+        "components/Select/types.ts",
+        "components/Select/select.variants.ts",
+        "components/Select/index.ts",
+        "components/Select/Select.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": [
+        "cn",
+        "theme",
+        "field-styles",
+        "use-form-field",
+        "popover",
+        "chip",
+        "spinner"
+      ]
     }
   ]
 }

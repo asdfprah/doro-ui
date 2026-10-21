@@ -5,6 +5,7 @@ import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
 import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
 import FormField from '@doro/components/FormField/FormField.vue'
 import Input from '@doro/components/Input/Input.vue'
+import Select from '@doro/components/Select/Select.vue'
 import Textarea from '@doro/components/Textarea/Textarea.vue'
 import Radio from '@doro/components/RadioGroup/Radio.vue'
 import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
@@ -203,5 +204,46 @@ describe('FormField with a Textarea', () => {
     expect(textarea.attributes('aria-invalid')).toBe('true')
     expect(textarea.attributes('required')).toBeDefined()
     expect(textarea.attributes('disabled')).toBeDefined()
+  })
+})
+
+describe('FormField with a Select', () => {
+  it('names a select-only combobox through aria-labelledby', async () => {
+    const wrapper = mount(FormField, {
+      props: { label: 'Fruta', error: 'Requerida', required: true },
+      slots: {
+        /**
+         * Renders the select.
+         * @returns {import('vue').VNode} Select.
+         */
+        default: () => h(Select, { modelValue: null, options: ['Manzana'] }),
+      },
+    })
+    await wrapper.vm.$nextTick()
+    const combobox = wrapper.get('[role="combobox"]')
+    const label = wrapper.get('label')
+    expect(label.attributes('for')).toBeUndefined()
+    expect(combobox.attributes('aria-labelledby')).toBe(label.attributes('id'))
+    expect(combobox.attributes('aria-invalid')).toBe('true')
+    expect(combobox.attributes('aria-required')).toBe('true')
+    expect(combobox.attributes('aria-describedby')).toBe(
+      wrapper.get('[role="alert"]').attributes('id'),
+    )
+  })
+
+  it('points the label to the input of a searchable select', () => {
+    const wrapper = mount(FormField, {
+      props: { label: 'Fruta' },
+      slots: {
+        /**
+         * Renders a searchable select.
+         * @returns {import('vue').VNode} Select.
+         */
+        default: () => h(Select, { modelValue: null, options: ['Manzana'], searchable: true }),
+      },
+    })
+    expect(wrapper.get('label').attributes('for')).toBe(
+      wrapper.get('input[role="combobox"]').attributes('id'),
+    )
   })
 })
