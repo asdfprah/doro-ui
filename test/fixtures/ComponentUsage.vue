@@ -15,6 +15,8 @@ import Radio from '@doro/components/RadioGroup/Radio.vue'
 import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
 import Input from '@doro/components/Input/Input.vue'
 import Textarea from '@doro/components/Textarea/Textarea.vue'
+import { Modal } from '@doro/components/Modal'
+import { Subtitle, Text, Title } from '@doro/components/Typography'
 import { numberMask } from '@doro/lib/mask'
 import { ref } from 'vue'
 
@@ -27,6 +29,8 @@ const age = ref<number | null>(null)
 const amount = ref('')
 const clp = numberMask({ prefix: '$' })
 const comment = ref('')
+const editing = ref(false)
+const closedWith = ref('')
 </script>
 
 <template>
@@ -70,6 +74,24 @@ const comment = ref('')
           placeholder="Comentario"
           :maxlength="500"
         />
+        <Modal
+          v-model:open="editing"
+          size="lg"
+          :close-on-backdrop="false"
+          aria-describedby="edit-hint"
+          @close="(reason) => (closedWith = reason)"
+        >
+          <Modal.Header :closable="false">
+            <Title :level="2" size="lg">Editar perfil</Title>
+            <Subtitle size="sm">Los cambios se guardan al confirmar</Subtitle>
+          </Modal.Header>
+          <Modal.Body class="space-y-4">
+            <Text id="edit-hint" tone="muted" size="sm">Todos los campos son opcionales</Text>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="ghost" @click="editing = false">Cancelar</Button>
+          </Modal.Footer>
+        </Modal>
       </template>
     </Input>
   </FormField>
@@ -83,4 +105,22 @@ const comment = ref('')
     placeholder="Comentario"
     :maxlength="500"
   />
+  <Modal
+    v-model:open="editing"
+    size="lg"
+    :close-on-backdrop="false"
+    aria-describedby="edit-hint"
+    @close="(reason) => (closedWith = reason)"
+  >
+    <Modal.Header :closable="false">
+      <Title :level="2" size="lg">Editar perfil</Title>
+      <Subtitle size="sm">Los cambios se guardan al confirmar</Subtitle>
+    </Modal.Header>
+    <Modal.Body class="space-y-4">
+      <Text id="edit-hint" tone="muted" size="sm">Todos los campos son opcionales</Text>
+    </Modal.Body>
+    <Modal.Footer>
+      <Button variant="ghost" @click="editing = false">Cancelar</Button>
+    </Modal.Footer>
+  </Modal>
 </template>

@@ -231,6 +231,61 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "use-form-field", "field-styles"]
+    },
+    {
+      "name": "transition",
+      "type": "lib",
+      "description": "Waits for CSS transitions to end, with a timeout and reduced-motion support",
+      "files": ["lib/transition.ts", "lib/transition.test.ts"],
+      "dependencies": [],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-scroll-lock",
+      "type": "composable",
+      "description": "Locks the page scroll without layout shift, supporting nested locks",
+      "files": ["composables/useScrollLock.ts", "composables/useScrollLock.test.ts"],
+      "dependencies": [],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": []
+    },
+    {
+      "name": "modal",
+      "type": "component",
+      "description": "Accessible modal on the native dialog element with Header, Body and Footer sections",
+      "files": [
+        "components/Modal/Modal.vue",
+        "components/Modal/ModalHeader.vue",
+        "components/Modal/ModalBody.vue",
+        "components/Modal/ModalFooter.vue",
+        "components/Modal/types.ts",
+        "components/Modal/modal.variants.ts",
+        "components/Modal/modal-context.ts",
+        "components/Modal/index.ts",
+        "components/Modal/Modal.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-scroll-lock", "transition"]
+    },
+    {
+      "name": "typography",
+      "type": "component",
+      "description": "Title, Subtitle, Text and Label with theme sizes and colors",
+      "files": [
+        "components/Typography/Title.vue",
+        "components/Typography/Subtitle.vue",
+        "components/Typography/Text.vue",
+        "components/Typography/Label.vue",
+        "components/Typography/types.ts",
+        "components/Typography/typography.variants.ts",
+        "components/Typography/index.ts",
+        "components/Typography/Typography.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme"]
     }
   ]
 }

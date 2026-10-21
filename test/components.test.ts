@@ -20,6 +20,12 @@ import { chipVariants } from '../registry/components/Chip/chip.variants'
 import { formFieldVariants } from '../registry/components/FormField/form-field.variants'
 import { inputVariants } from '../registry/components/Input/input.variants'
 import { textareaVariants } from '../registry/components/Textarea/textarea.variants'
+import { modalVariants } from '../registry/components/Modal/modal.variants'
+import {
+  labelVariants,
+  textVariants,
+  titleVariants,
+} from '../registry/components/Typography/typography.variants'
 import {
   radioGroupVariants,
   radioVariants,
@@ -70,6 +76,18 @@ function variantClasses(): string[] {
   for (const size of ['sm', 'md', 'lg'] as const) {
     outputs.push(...Object.values(inputVariants({ size })).map((slot) => slot()))
     outputs.push(textareaVariants({ size, autosize: true }), textareaVariants({ size }))
+  }
+  for (const size of ['sm', 'md', 'lg', 'xl', 'full'] as const) {
+    outputs.push(...Object.values(modalVariants({ size })).map((slot) => slot()))
+  }
+  for (const size of ['sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const) {
+    outputs.push(titleVariants({ size }))
+  }
+  for (const size of ['xs', 'sm', 'md', 'lg'] as const) {
+    outputs.push(textVariants({ size, tone: 'muted' }), textVariants({ size }))
+  }
+  for (const size of ['sm', 'md'] as const) {
+    outputs.push(...Object.values(labelVariants({ size })).map((slot) => slot()))
   }
   for (const size of ['sm', 'md', 'lg'] as const) {
     const slots = spinnerVariants({ size })
