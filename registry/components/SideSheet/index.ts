@@ -9,7 +9,6 @@ export const SideSheet = Object.assign(SideSheetRoot, {
   Footer: SideSheetFooter,
 })
 
-export { SideSheetBody, SideSheetFooter, SideSheetHeader }
 export { sideSheetVariants } from './side-sheet.variants'
 export type {
   SideSheetCloseReason,

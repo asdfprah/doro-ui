@@ -4,7 +4,7 @@ import { h } from 'vue'
 import Button from '@doro/components/Button/Button.vue'
 import ButtonGroup from '@doro/components/ButtonGroup/ButtonGroup.vue'
 import type { PopoverTriggerProps } from '@doro/components/Popover/types'
-import { DropdownMenu, DropdownMenuItem } from '@doro/components/DropdownMenu'
+import { DropdownMenu } from '@doro/components/DropdownMenu'
 
 afterEach(() => {
   document.body.innerHTML = ''
@@ -34,7 +34,7 @@ describe('Split button: ButtonGroup with a DropdownMenu', () => {
              * Renders one item.
              * @returns {import('vue').VNode} Item.
              */
-            default: () => h(DropdownMenuItem, () => 'Guardar como borrador'),
+            default: () => h(DropdownMenu.Item, () => 'Guardar como borrador'),
           }),
         ],
       },

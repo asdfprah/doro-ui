@@ -157,7 +157,7 @@
       "description": "Group of native radios with one selected value, keyboard navigation and form field support",
       "files": [
         "components/RadioGroup/RadioGroup.vue",
-        "components/RadioGroup/Radio.vue",
+        "components/RadioGroup/RadioGroupItem.vue",
         "components/RadioGroup/types.ts",
         "components/RadioGroup/radio-group.variants.ts",
         "components/RadioGroup/radio-context.ts",
@@ -439,6 +439,40 @@
       "dependencies": [],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": []
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "component",
+      "description": "Panel sliding up from the bottom, dismissible by dragging, modal or non-modal, with Header, Body and Footer sections",
+      "files": [
+        "components/BottomSheet/BottomSheet.vue",
+        "components/BottomSheet/BottomSheetHeader.vue",
+        "components/BottomSheet/BottomSheetBody.vue",
+        "components/BottomSheet/BottomSheetFooter.vue",
+        "components/BottomSheet/use-sheet-drag.ts",
+        "components/BottomSheet/types.ts",
+        "components/BottomSheet/bottom-sheet.variants.ts",
+        "components/BottomSheet/index.ts",
+        "components/BottomSheet/BottomSheet.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-dialog"]
+    },
+    {
+      "name": "link",
+      "type": "component",
+      "description": "Themed link, underlined or with the look of a Button, with Vue Router support and safe external links",
+      "files": [
+        "components/Link/Link.vue",
+        "components/Link/types.ts",
+        "components/Link/link.variants.ts",
+        "components/Link/index.ts",
+        "components/Link/Link.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "button"]
     }
   ]
 }

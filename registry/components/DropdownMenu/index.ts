@@ -11,7 +11,6 @@ export const DropdownMenu = Object.assign(DropdownMenuRoot, {
   Group: DropdownMenuGroup,
 })
 
-export { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator }
 export { dropdownMenuKey, useDropdownMenuContext } from './dropdown-menu-context'
 export { dropdownMenuVariants } from './dropdown-menu.variants'
 export type {

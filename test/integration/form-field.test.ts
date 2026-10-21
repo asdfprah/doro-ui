@@ -2,13 +2,12 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { h } from 'vue'
 import Checkbox from '@doro/components/Checkbox/Checkbox.vue'
-import CheckboxGroup from '@doro/components/CheckboxGroup/CheckboxGroup.vue'
+import { CheckboxGroup } from '@doro/components/CheckboxGroup'
 import FormField from '@doro/components/FormField/FormField.vue'
 import Input from '@doro/components/Input/Input.vue'
 import Select from '@doro/components/Select/Select.vue'
 import Textarea from '@doro/components/Textarea/Textarea.vue'
-import Radio from '@doro/components/RadioGroup/Radio.vue'
-import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
+import { RadioGroup } from '@doro/components/RadioGroup'
 import Switch from '@doro/components/Switch/Switch.vue'
 
 describe('FormField with a Checkbox', () => {
@@ -67,8 +66,8 @@ describe('FormField with a CheckboxGroup', () => {
          */
         default: () =>
           h(CheckboxGroup, null, () => [
-            h(Checkbox, { value: 'a' }, () => 'A'),
-            h(Checkbox, { value: 'b' }, () => 'B'),
+            h(CheckboxGroup.Item, { value: 'a' }, () => 'A'),
+            h(CheckboxGroup.Item, { value: 'b' }, () => 'B'),
           ]),
       },
     })
@@ -139,8 +138,8 @@ describe('FormField with a RadioGroup', () => {
          */
         default: () =>
           h(RadioGroup, { modelValue: undefined }, () => [
-            h(Radio, { value: 'free' }, () => 'Gratis'),
-            h(Radio, { value: 'pro' }, () => 'Pro'),
+            h(RadioGroup.Item, { value: 'free' }, () => 'Gratis'),
+            h(RadioGroup.Item, { value: 'pro' }, () => 'Pro'),
           ]),
       },
     })

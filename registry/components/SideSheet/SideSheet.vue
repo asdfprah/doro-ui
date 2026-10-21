@@ -43,7 +43,9 @@ const { rendered, state, labelledBy, listeners } = useDialog(dialog, open, {
    * @param {import('./types').SideSheetCloseReason} reason How it was closed.
    * @returns {void}
    */
-  onClose: (reason) => emit('close', reason),
+  onClose: (reason) => {
+    if (reason !== 'drag') emit('close', reason)
+  },
   /**
    * Reports that the closing animation ended and the content was unmounted.
    * @returns {void}

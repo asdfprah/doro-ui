@@ -1,7 +1,10 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
-import { SideSheet, SideSheetBody, SideSheetFooter, SideSheetHeader } from './index'
+import { SideSheet } from './index'
+import SideSheetBody from './SideSheetBody.vue'
+import SideSheetFooter from './SideSheetFooter.vue'
+import SideSheetHeader from './SideSheetHeader.vue'
 import SideSheetRoot from './SideSheet.vue'
 
 const wrappers: VueWrapper[] = []

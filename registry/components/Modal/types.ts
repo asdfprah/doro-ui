@@ -3,7 +3,7 @@ import type { DialogCloseReason } from '@doro/composables/useDialog'
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
 
-export type ModalCloseReason = DialogCloseReason
+export type ModalCloseReason = Exclude<DialogCloseReason, 'drag'>
 
 /**
  * Props of the Modal component, besides `v-model:open`, which shows and hides it. Native

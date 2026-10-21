@@ -11,9 +11,11 @@ instead of a runtime library.
 - Theme on Tailwind CSS 4 with semantic tokens, scales computed from one base color, light and
   dark modes (`class`, `media` or both) and WCAG AA contrast checks.
 - Components: Button, ButtonGroup, Spinner, Chip, FormField, Checkbox, CheckboxGroup, Switch,
-  RadioGroup and Radio, Input with masks, Textarea with autosize, Typography, Modal, SideSheet,
-  Popover, DropdownMenu (also as a context menu), Select, MultiSelect, Pagination and the
-  `alert`, `confirm` and `prompt` dialogs.
+  RadioGroup, Input with masks, Textarea with autosize, Typography, Modal, SideSheet,
+  BottomSheet, Popover, DropdownMenu (also as a context menu), Select, MultiSelect, Pagination,
+  Link and the `alert`, `confirm` and `prompt` dialogs.
+- Compound components use dot notation: `Modal.Header`, `SideSheet.Body`, `BottomSheet.Footer`,
+  `DropdownMenu.Item`, `RadioGroup.Item` and `CheckboxGroup.Item`.
 - Optional utilities: `validator`, `mask`, `timing` (debounce and throttle) and the composables
   behind the components.
 

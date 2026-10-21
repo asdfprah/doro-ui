@@ -1,7 +1,10 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
-import { Modal, ModalBody, ModalFooter, ModalHeader } from './index'
+import { Modal } from './index'
+import ModalBody from './ModalBody.vue'
+import ModalFooter from './ModalFooter.vue'
+import ModalHeader from './ModalHeader.vue'
 import ModalRoot from './Modal.vue'
 
 type ModalSections = { header?: Record<string, unknown> }

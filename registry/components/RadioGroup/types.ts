@@ -35,7 +35,7 @@ export interface RadioGroupSlots {
 }
 
 /**
- * Props of the Radio component. Native input attributes such as `id` or `aria-label` are passed
+ * Props of the RadioGroup.Item component. Native input attributes such as `id` or `aria-label` are passed
  * to the `<input>` element; `class` goes to the root element. The radio sets `type`, `name` and
  * `checked` itself and does not use `autocomplete`.
  * @property {unknown} value Value the group takes when this radio is selected.
@@ -44,7 +44,7 @@ export interface RadioGroupSlots {
  * @property {boolean} [disabled] Disables this radio natively.
  * @property {HTMLAttributes['class']} [class] Extra classes for the root element; they win over conflicting default classes.
  */
-export interface RadioProps extends /* @vue-ignore */ Omit<
+export interface RadioGroupItemProps extends /* @vue-ignore */ Omit<
   InputHTMLAttributes,
   'autocomplete' | 'type' | 'name' | 'checked' | 'value'
 > {
@@ -56,10 +56,10 @@ export interface RadioProps extends /* @vue-ignore */ Omit<
 }
 
 /**
- * Slots of the Radio component.
+ * Slots of the RadioGroup.Item component.
  * @property {() => unknown} [default] Text next to the radio; clicking it selects the radio.
  */
-export interface RadioSlots {
+export interface RadioGroupItemSlots {
   default?: () => unknown
 }
 

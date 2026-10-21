@@ -17,10 +17,7 @@ import {
 import Button from '@doro/components/Button/Button.vue'
 import FormField from '@doro/components/FormField/FormField.vue'
 import Input from '@doro/components/Input/Input.vue'
-import Modal from '@doro/components/Modal/Modal.vue'
-import ModalBody from '@doro/components/Modal/ModalBody.vue'
-import ModalFooter from '@doro/components/Modal/ModalFooter.vue'
-import ModalHeader from '@doro/components/Modal/ModalHeader.vue'
+import { Modal } from '@doro/components/Modal'
 import type { ModalCloseReason } from '@doro/components/Modal/types'
 import Text from '@doro/components/Typography/Text.vue'
 import Title from '@doro/components/Typography/Title.vue'
@@ -144,10 +141,10 @@ onBeforeUnmount(unregister)
     @closed="onClosed"
   >
     <form v-if="shown" class="contents" @submit.prevent="accept">
-      <ModalHeader v-if="options.title" :closable="false">
+      <Modal.Header v-if="options.title" :closable="false">
         <Title :level="2" size="lg">{{ options.title }}</Title>
-      </ModalHeader>
-      <ModalBody :class="['flex flex-col gap-4', { 'pt-6': !options.title }]">
+      </Modal.Header>
+      <Modal.Body :class="['flex flex-col gap-4', { 'pt-6': !options.title }]">
         <Text v-if="options.message" :id="messageId" size="sm" tone="muted">
           {{ options.message }}
         </Text>
@@ -160,8 +157,8 @@ onBeforeUnmount(unregister)
             autofocus
           />
         </FormField>
-      </ModalBody>
-      <ModalFooter>
+      </Modal.Body>
+      <Modal.Footer>
         <Button
           v-if="kind !== 'alert'"
           variant="ghost"
@@ -178,7 +175,7 @@ onBeforeUnmount(unregister)
         >
           {{ mainLabel }}
         </Button>
-      </ModalFooter>
+      </Modal.Footer>
     </form>
   </Modal>
 </template>

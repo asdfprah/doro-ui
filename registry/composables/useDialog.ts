@@ -16,7 +16,7 @@ import {
 import { useScrollLock } from '@doro/composables/useScrollLock'
 import { waitForTransition } from '@doro/lib/transition'
 
-export type DialogCloseReason = 'escape' | 'backdrop' | 'button'
+export type DialogCloseReason = 'escape' | 'backdrop' | 'button' | 'drag'
 
 /**
  * Options of {@link useDialog}.
@@ -56,12 +56,14 @@ export interface DialogContext {
  * @property {Readonly<Ref<'open' | 'closed'>>} state Animation state, for a `data-state` attribute.
  * @property {ComputedRef<string | undefined>} labelledBy Id for `aria-labelledby` when a header names the dialog.
  * @property {Record<string, (event: Event) => void>} listeners Listeners to bind on the dialog element with `v-on`.
+ * @property {(reason: DialogCloseReason) => void} requestClose Closes the dialog on behalf of the user, e.g. after a drag gesture.
  */
 export interface UseDialogReturn {
   rendered: Readonly<Ref<boolean>>
   state: Readonly<Ref<'open' | 'closed'>>
   labelledBy: ComputedRef<string | undefined>
   listeners: Record<'cancel' | 'close' | 'click' | 'keydown', (event: Event) => void>
+  requestClose: (reason: DialogCloseReason) => void
 }
 
 export const dialogKey: InjectionKey<DialogContext> = Symbol('Dialog')
@@ -208,6 +210,7 @@ export function useDialog(
     state,
     labelledBy: computed(() => (hasHeader.value ? titleId : undefined)),
     listeners,
+    requestClose,
   }
 }
 

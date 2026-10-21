@@ -7,21 +7,21 @@ import { computed, inject, useAttrs, useTemplateRef, watch } from 'vue'
 import { cn } from '@doro/lib/cn'
 import { radioGroupKey } from './radio-context'
 import { radioVariants } from './radio-group.variants'
-import type { RadioProps, RadioSlots } from './types'
+import type { RadioGroupItemProps, RadioGroupItemSlots } from './types'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<RadioProps>(), {
+const props = withDefaults(defineProps<RadioGroupItemProps>(), {
   color: undefined,
   size: undefined,
   class: undefined,
 })
 
-defineSlots<RadioSlots>()
+defineSlots<RadioGroupItemSlots>()
 
 const group = inject(radioGroupKey, null)
 if (!group) {
-  throw new Error('Radio must be used inside a RadioGroup.')
+  throw new Error('RadioGroup.Item must be used inside a RadioGroup.')
 }
 
 const attrs = useAttrs()

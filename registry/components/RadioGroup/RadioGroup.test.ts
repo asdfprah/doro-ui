@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { h } from 'vue'
-import Radio from './Radio.vue'
+import RadioGroupItem from './RadioGroupItem.vue'
 import RadioGroup from './RadioGroup.vue'
 
 /**
@@ -9,7 +9,7 @@ import RadioGroup from './RadioGroup.vue'
  * @returns {import('vue').VNode[]} Radios.
  */
 function plans() {
-  return ['free', 'pro', 'team'].map((value) => h(Radio, { value }, () => value))
+  return ['free', 'pro', 'team'].map((value) => h(RadioGroupItem, { value }, () => value))
 }
 
 /**
@@ -80,12 +80,12 @@ describe('RadioGroup', () => {
          * @returns {import('vue').VNode[]} Radios.
          */
         default: () => [
-          h(Radio, { value: 'a' }, () => 'A'),
-          h(Radio, { value: 'b', color: 'danger' }, () => 'B'),
+          h(RadioGroupItem, { value: 'a' }, () => 'A'),
+          h(RadioGroupItem, { value: 'b', color: 'danger' }, () => 'B'),
         ],
       },
     })
-    const [inherits, overrides] = wrapper.findAllComponents(Radio)
+    const [inherits, overrides] = wrapper.findAllComponents(RadioGroupItem)
     expect(inherits?.classes()).toContain('[--rd:var(--color-accent-700)]')
     expect(inherits?.get('span').classes()).toContain('size-5')
     expect(inherits?.get('input').attributes('disabled')).toBeDefined()
@@ -99,7 +99,7 @@ describe('RadioGroup', () => {
   })
 })
 
-describe('Radio', () => {
+describe('RadioGroup.Item', () => {
   it('disables only itself', () => {
     const wrapper = mount(RadioGroup, {
       props: { modelValue: 'a' },
@@ -108,13 +108,16 @@ describe('Radio', () => {
          * Renders an enabled and a disabled radio.
          * @returns {import('vue').VNode[]} Radios.
          */
-        default: () => [h(Radio, { value: 'a' }), h(Radio, { value: 'b', disabled: true })],
+        default: () => [
+          h(RadioGroupItem, { value: 'a' }),
+          h(RadioGroupItem, { value: 'b', disabled: true }),
+        ],
       },
     })
     const [enabled, disabled] = wrapper.findAll('input')
     expect(enabled?.attributes('disabled')).toBeUndefined()
     expect(disabled?.attributes('disabled')).toBeDefined()
-    expect(wrapper.findAllComponents(Radio)[1]?.attributes('data-disabled')).toBe('true')
+    expect(wrapper.findAllComponents(RadioGroupItem)[1]?.attributes('data-disabled')).toBe('true')
   })
 
   it('passes native attributes to the input, classes to the root and renders its text', () => {
@@ -127,13 +130,13 @@ describe('Radio', () => {
          */
         default: () =>
           h(
-            Radio,
+            RadioGroupItem,
             { value: 'a', id: 'plan-a', 'aria-describedby': 'hint', class: 'items-center' },
             () => 'Plan A',
           ),
       },
     })
-    const radio = wrapper.findComponent(Radio)
+    const radio = wrapper.findComponent(RadioGroupItem)
     expect(radio.get('input').attributes()).toMatchObject({
       id: 'plan-a',
       'aria-describedby': 'hint',
@@ -145,7 +148,7 @@ describe('Radio', () => {
   })
 
   it('animates the dot unless the user prefers reduced motion', () => {
-    const dot = mountGroup().findAllComponents(Radio)[0]?.get('[aria-hidden="true"]')
+    const dot = mountGroup().findAllComponents(RadioGroupItem)[0]?.get('[aria-hidden="true"]')
     expect(dot?.classes()).toEqual(
       expect.arrayContaining([
         'scale-0',
@@ -157,8 +160,8 @@ describe('Radio', () => {
 
   it('cannot be used outside a RadioGroup', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    expect(() => mount(Radio, { props: { value: 'a' } })).toThrow(
-      'Radio must be used inside a RadioGroup.',
+    expect(() => mount(RadioGroupItem, { props: { value: 'a' } })).toThrow(
+      'RadioGroup.Item must be used inside a RadioGroup.',
     )
     warn.mockRestore()
   })

@@ -8,7 +8,7 @@ export type SideSheetWidthPreset = 'sm' | 'md' | 'lg' | 'xl' | 'full'
 /** A width preset or any CSS length, such as `420px`, `40vw` or `calc(100% - 4rem)`. */
 export type SideSheetWidth = SideSheetWidthPreset | (string & {})
 
-export type SideSheetCloseReason = DialogCloseReason
+export type SideSheetCloseReason = Exclude<DialogCloseReason, 'drag'>
 
 /**
  * Props of the SideSheet component, besides `v-model:open`, which shows and hides it. Native

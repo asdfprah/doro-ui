@@ -2,13 +2,11 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref, type VNode } from 'vue'
 import type { PopoverTriggerProps } from '@doro/components/Popover/types'
-import {
-  DropdownMenu,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-} from './index'
+import { DropdownMenu } from './index'
+import DropdownMenuGroup from './DropdownMenuGroup.vue'
+import DropdownMenuItem from './DropdownMenuItem.vue'
+import DropdownMenuLabel from './DropdownMenuLabel.vue'
+import DropdownMenuSeparator from './DropdownMenuSeparator.vue'
 import type { DropdownMenuSelectEvent } from './types'
 import DropdownMenuRoot from './DropdownMenu.vue'
 

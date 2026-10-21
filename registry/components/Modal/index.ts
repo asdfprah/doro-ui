@@ -9,7 +9,6 @@ export const Modal = Object.assign(ModalRoot, {
   Footer: ModalFooter,
 })
 
-export { ModalBody, ModalFooter, ModalHeader }
 export { modalVariants } from './modal.variants'
 export type {
   ModalCloseReason,

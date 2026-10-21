@@ -1,14 +1,19 @@
-export { default as RadioGroup } from './RadioGroup.vue'
-export { default as Radio } from './Radio.vue'
+import RadioGroupRoot from './RadioGroup.vue'
+import RadioGroupItem from './RadioGroupItem.vue'
+
+export const RadioGroup = Object.assign(RadioGroupRoot, {
+  Item: RadioGroupItem,
+})
+
 export { radioGroupKey } from './radio-context'
 export { radioGroupVariants, radioVariants } from './radio-group.variants'
 export type {
   RadioColor,
   RadioGroupContext,
+  RadioGroupItemProps,
+  RadioGroupItemSlots,
   RadioGroupOrientation,
   RadioGroupProps,
   RadioGroupSlots,
-  RadioProps,
   RadioSize,
-  RadioSlots,
 } from './types'
