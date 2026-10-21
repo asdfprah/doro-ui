@@ -20,6 +20,7 @@ import { SideSheet } from '@doro/components/SideSheet'
 import { Popover } from '@doro/components/Popover'
 import { DropdownMenu } from '@doro/components/DropdownMenu'
 import { MultiSelect, Select } from '@doro/components/Select'
+import { Pagination } from '@doro/components/Pagination'
 import { Subtitle, Text, Title } from '@doro/components/Typography'
 import { numberMask } from '@doro/lib/mask'
 import { ref } from 'vue'
@@ -43,6 +44,7 @@ const countryCode = ref<string | null>(null)
 const country = ref<Country | null>(null)
 const tags = ref<string[]>([])
 const lastQuery = ref('')
+const currentPage = ref(1)
 </script>
 
 <template>
@@ -140,12 +142,57 @@ const lastQuery = ref('')
                   placeholder="Elige un país"
                   @search="(query) => (lastQuery = query)"
                 >
-                  <template #prefix><span aria-hidden="true">🌎</span></template>
+                  <template #prefix
+                    ><span aria-hidden="true">🌎</span>
+                    <Pagination
+                      v-model:page="currentPage"
+                      :total="95"
+                      :page-size="20"
+                      :siblings="2"
+                      color="accent"
+                      size="sm"
+                      :get-href="(page) => `?page=${page}`"
+                      :page-label="(page) => `Página ${page}`"
+                      class="mt-4"
+                    >
+                      <template #previous>Anterior</template>
+                    </Pagination>
+                  </template>
                   <template #option="{ option, selected }"
                     >{{ option.name }} {{ selected ? '✓' : '' }}</template
                   >
-                  <template #value="{ label }">{{ label }}</template>
-                  <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+                  <template #value="{ label }"
+                    >{{ label }}
+                    <Pagination
+                      v-model:page="currentPage"
+                      :total="95"
+                      :page-size="20"
+                      :siblings="2"
+                      color="accent"
+                      size="sm"
+                      :get-href="(page) => `?page=${page}`"
+                      :page-label="(page) => `Página ${page}`"
+                      class="mt-4"
+                    >
+                      <template #previous>Anterior</template>
+                    </Pagination>
+                  </template>
+                  <template #suffix
+                    ><Button size="sm" variant="ghost">Nuevo</Button>
+                    <Pagination
+                      v-model:page="currentPage"
+                      :total="95"
+                      :page-size="20"
+                      :siblings="2"
+                      color="accent"
+                      size="sm"
+                      :get-href="(page) => `?page=${page}`"
+                      :page-label="(page) => `Página ${page}`"
+                      class="mt-4"
+                    >
+                      <template #previous>Anterior</template>
+                    </Pagination>
+                  </template>
                 </Select>
               </FormField>
               <Select
@@ -167,8 +214,36 @@ const lastQuery = ref('')
                     >{{ label }} <button type="button" @click="remove">×</button></Chip
                   ></template
                 >
-                <template #empty>Nada por aquí</template>
+                <template #empty
+                  >Nada por aquí
+                  <Pagination
+                    v-model:page="currentPage"
+                    :total="95"
+                    :page-size="20"
+                    :siblings="2"
+                    color="accent"
+                    size="sm"
+                    :get-href="(page) => `?page=${page}`"
+                    :page-label="(page) => `Página ${page}`"
+                    class="mt-4"
+                  >
+                    <template #previous>Anterior</template>
+                  </Pagination>
+                </template>
               </MultiSelect>
+              <Pagination
+                v-model:page="currentPage"
+                :total="95"
+                :page-size="20"
+                :siblings="2"
+                color="accent"
+                size="sm"
+                :get-href="(page) => `?page=${page}`"
+                :page-label="(page) => `Página ${page}`"
+                class="mt-4"
+              >
+                <template #previous>Anterior</template>
+              </Pagination>
             </template>
             <DropdownMenu.Label>ana@doro.cl</DropdownMenu.Label>
             <DropdownMenu.Group label="Acciones">
@@ -203,12 +278,57 @@ const lastQuery = ref('')
                 placeholder="Elige un país"
                 @search="(query) => (lastQuery = query)"
               >
-                <template #prefix><span aria-hidden="true">🌎</span></template>
+                <template #prefix
+                  ><span aria-hidden="true">🌎</span>
+                  <Pagination
+                    v-model:page="currentPage"
+                    :total="95"
+                    :page-size="20"
+                    :siblings="2"
+                    color="accent"
+                    size="sm"
+                    :get-href="(page) => `?page=${page}`"
+                    :page-label="(page) => `Página ${page}`"
+                    class="mt-4"
+                  >
+                    <template #previous>Anterior</template>
+                  </Pagination>
+                </template>
                 <template #option="{ option, selected }"
                   >{{ option.name }} {{ selected ? '✓' : '' }}</template
                 >
-                <template #value="{ label }">{{ label }}</template>
-                <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+                <template #value="{ label }"
+                  >{{ label }}
+                  <Pagination
+                    v-model:page="currentPage"
+                    :total="95"
+                    :page-size="20"
+                    :siblings="2"
+                    color="accent"
+                    size="sm"
+                    :get-href="(page) => `?page=${page}`"
+                    :page-label="(page) => `Página ${page}`"
+                    class="mt-4"
+                  >
+                    <template #previous>Anterior</template>
+                  </Pagination>
+                </template>
+                <template #suffix
+                  ><Button size="sm" variant="ghost">Nuevo</Button>
+                  <Pagination
+                    v-model:page="currentPage"
+                    :total="95"
+                    :page-size="20"
+                    :siblings="2"
+                    color="accent"
+                    size="sm"
+                    :get-href="(page) => `?page=${page}`"
+                    :page-label="(page) => `Página ${page}`"
+                    class="mt-4"
+                  >
+                    <template #previous>Anterior</template>
+                  </Pagination>
+                </template>
               </Select>
             </FormField>
             <Select
@@ -230,8 +350,36 @@ const lastQuery = ref('')
                   >{{ label }} <button type="button" @click="remove">×</button></Chip
                 ></template
               >
-              <template #empty>Nada por aquí</template>
+              <template #empty
+                >Nada por aquí
+                <Pagination
+                  v-model:page="currentPage"
+                  :total="95"
+                  :page-size="20"
+                  :siblings="2"
+                  color="accent"
+                  size="sm"
+                  :get-href="(page) => `?page=${page}`"
+                  :page-label="(page) => `Página ${page}`"
+                  class="mt-4"
+                >
+                  <template #previous>Anterior</template>
+                </Pagination>
+              </template>
             </MultiSelect>
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
           </template>
           <template #default="{ close }">
             <Button @click="close">Cerrar</Button>
@@ -249,12 +397,57 @@ const lastQuery = ref('')
                 placeholder="Elige un país"
                 @search="(query) => (lastQuery = query)"
               >
-                <template #prefix><span aria-hidden="true">🌎</span></template>
+                <template #prefix
+                  ><span aria-hidden="true">🌎</span>
+                  <Pagination
+                    v-model:page="currentPage"
+                    :total="95"
+                    :page-size="20"
+                    :siblings="2"
+                    color="accent"
+                    size="sm"
+                    :get-href="(page) => `?page=${page}`"
+                    :page-label="(page) => `Página ${page}`"
+                    class="mt-4"
+                  >
+                    <template #previous>Anterior</template>
+                  </Pagination>
+                </template>
                 <template #option="{ option, selected }"
                   >{{ option.name }} {{ selected ? '✓' : '' }}</template
                 >
-                <template #value="{ label }">{{ label }}</template>
-                <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+                <template #value="{ label }"
+                  >{{ label }}
+                  <Pagination
+                    v-model:page="currentPage"
+                    :total="95"
+                    :page-size="20"
+                    :siblings="2"
+                    color="accent"
+                    size="sm"
+                    :get-href="(page) => `?page=${page}`"
+                    :page-label="(page) => `Página ${page}`"
+                    class="mt-4"
+                  >
+                    <template #previous>Anterior</template>
+                  </Pagination>
+                </template>
+                <template #suffix
+                  ><Button size="sm" variant="ghost">Nuevo</Button>
+                  <Pagination
+                    v-model:page="currentPage"
+                    :total="95"
+                    :page-size="20"
+                    :siblings="2"
+                    color="accent"
+                    size="sm"
+                    :get-href="(page) => `?page=${page}`"
+                    :page-label="(page) => `Página ${page}`"
+                    class="mt-4"
+                  >
+                    <template #previous>Anterior</template>
+                  </Pagination>
+                </template>
               </Select>
             </FormField>
             <Select
@@ -276,8 +469,36 @@ const lastQuery = ref('')
                   >{{ label }} <button type="button" @click="remove">×</button></Chip
                 ></template
               >
-              <template #empty>Nada por aquí</template>
+              <template #empty
+                >Nada por aquí
+                <Pagination
+                  v-model:page="currentPage"
+                  :total="95"
+                  :page-size="20"
+                  :siblings="2"
+                  color="accent"
+                  size="sm"
+                  :get-href="(page) => `?page=${page}`"
+                  :page-label="(page) => `Página ${page}`"
+                  class="mt-4"
+                >
+                  <template #previous>Anterior</template>
+                </Pagination>
+              </template>
             </MultiSelect>
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
           </template>
         </Popover>
         <FormField label="País">
@@ -294,12 +515,57 @@ const lastQuery = ref('')
             placeholder="Elige un país"
             @search="(query) => (lastQuery = query)"
           >
-            <template #prefix><span aria-hidden="true">🌎</span></template>
+            <template #prefix
+              ><span aria-hidden="true">🌎</span>
+              <Pagination
+                v-model:page="currentPage"
+                :total="95"
+                :page-size="20"
+                :siblings="2"
+                color="accent"
+                size="sm"
+                :get-href="(page) => `?page=${page}`"
+                :page-label="(page) => `Página ${page}`"
+                class="mt-4"
+              >
+                <template #previous>Anterior</template>
+              </Pagination>
+            </template>
             <template #option="{ option, selected }"
               >{{ option.name }} {{ selected ? '✓' : '' }}</template
             >
-            <template #value="{ label }">{{ label }}</template>
-            <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+            <template #value="{ label }"
+              >{{ label }}
+              <Pagination
+                v-model:page="currentPage"
+                :total="95"
+                :page-size="20"
+                :siblings="2"
+                color="accent"
+                size="sm"
+                :get-href="(page) => `?page=${page}`"
+                :page-label="(page) => `Página ${page}`"
+                class="mt-4"
+              >
+                <template #previous>Anterior</template>
+              </Pagination>
+            </template>
+            <template #suffix
+              ><Button size="sm" variant="ghost">Nuevo</Button>
+              <Pagination
+                v-model:page="currentPage"
+                :total="95"
+                :page-size="20"
+                :siblings="2"
+                color="accent"
+                size="sm"
+                :get-href="(page) => `?page=${page}`"
+                :page-label="(page) => `Página ${page}`"
+                class="mt-4"
+              >
+                <template #previous>Anterior</template>
+              </Pagination>
+            </template>
           </Select>
         </FormField>
         <Select
@@ -321,8 +587,36 @@ const lastQuery = ref('')
               >{{ label }} <button type="button" @click="remove">×</button></Chip
             ></template
           >
-          <template #empty>Nada por aquí</template>
+          <template #empty
+            >Nada por aquí
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
+          </template>
         </MultiSelect>
+        <Pagination
+          v-model:page="currentPage"
+          :total="95"
+          :page-size="20"
+          :siblings="2"
+          color="accent"
+          size="sm"
+          :get-href="(page) => `?page=${page}`"
+          :page-label="(page) => `Página ${page}`"
+          class="mt-4"
+        >
+          <template #previous>Anterior</template>
+        </Pagination>
       </template>
     </Input>
   </FormField>
@@ -390,12 +684,57 @@ const lastQuery = ref('')
             placeholder="Elige un país"
             @search="(query) => (lastQuery = query)"
           >
-            <template #prefix><span aria-hidden="true">🌎</span></template>
+            <template #prefix
+              ><span aria-hidden="true">🌎</span>
+              <Pagination
+                v-model:page="currentPage"
+                :total="95"
+                :page-size="20"
+                :siblings="2"
+                color="accent"
+                size="sm"
+                :get-href="(page) => `?page=${page}`"
+                :page-label="(page) => `Página ${page}`"
+                class="mt-4"
+              >
+                <template #previous>Anterior</template>
+              </Pagination>
+            </template>
             <template #option="{ option, selected }"
               >{{ option.name }} {{ selected ? '✓' : '' }}</template
             >
-            <template #value="{ label }">{{ label }}</template>
-            <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+            <template #value="{ label }"
+              >{{ label }}
+              <Pagination
+                v-model:page="currentPage"
+                :total="95"
+                :page-size="20"
+                :siblings="2"
+                color="accent"
+                size="sm"
+                :get-href="(page) => `?page=${page}`"
+                :page-label="(page) => `Página ${page}`"
+                class="mt-4"
+              >
+                <template #previous>Anterior</template>
+              </Pagination>
+            </template>
+            <template #suffix
+              ><Button size="sm" variant="ghost">Nuevo</Button>
+              <Pagination
+                v-model:page="currentPage"
+                :total="95"
+                :page-size="20"
+                :siblings="2"
+                color="accent"
+                size="sm"
+                :get-href="(page) => `?page=${page}`"
+                :page-label="(page) => `Página ${page}`"
+                class="mt-4"
+              >
+                <template #previous>Anterior</template>
+              </Pagination>
+            </template>
           </Select>
         </FormField>
         <Select
@@ -417,8 +756,36 @@ const lastQuery = ref('')
               >{{ label }} <button type="button" @click="remove">×</button></Chip
             ></template
           >
-          <template #empty>Nada por aquí</template>
+          <template #empty
+            >Nada por aquí
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
+          </template>
         </MultiSelect>
+        <Pagination
+          v-model:page="currentPage"
+          :total="95"
+          :page-size="20"
+          :siblings="2"
+          color="accent"
+          size="sm"
+          :get-href="(page) => `?page=${page}`"
+          :page-label="(page) => `Página ${page}`"
+          class="mt-4"
+        >
+          <template #previous>Anterior</template>
+        </Pagination>
       </template>
       <DropdownMenu.Label>ana@doro.cl</DropdownMenu.Label>
       <DropdownMenu.Group label="Acciones">
@@ -451,12 +818,57 @@ const lastQuery = ref('')
           placeholder="Elige un país"
           @search="(query) => (lastQuery = query)"
         >
-          <template #prefix><span aria-hidden="true">🌎</span></template>
+          <template #prefix
+            ><span aria-hidden="true">🌎</span>
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
+          </template>
           <template #option="{ option, selected }"
             >{{ option.name }} {{ selected ? '✓' : '' }}</template
           >
-          <template #value="{ label }">{{ label }}</template>
-          <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+          <template #value="{ label }"
+            >{{ label }}
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
+          </template>
+          <template #suffix
+            ><Button size="sm" variant="ghost">Nuevo</Button>
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
+          </template>
         </Select>
       </FormField>
       <Select
@@ -478,8 +890,36 @@ const lastQuery = ref('')
             >{{ label }} <button type="button" @click="remove">×</button></Chip
           ></template
         >
-        <template #empty>Nada por aquí</template>
+        <template #empty
+          >Nada por aquí
+          <Pagination
+            v-model:page="currentPage"
+            :total="95"
+            :page-size="20"
+            :siblings="2"
+            color="accent"
+            size="sm"
+            :get-href="(page) => `?page=${page}`"
+            :page-label="(page) => `Página ${page}`"
+            class="mt-4"
+          >
+            <template #previous>Anterior</template>
+          </Pagination>
+        </template>
       </MultiSelect>
+      <Pagination
+        v-model:page="currentPage"
+        :total="95"
+        :page-size="20"
+        :siblings="2"
+        color="accent"
+        size="sm"
+        :get-href="(page) => `?page=${page}`"
+        :page-label="(page) => `Página ${page}`"
+        class="mt-4"
+      >
+        <template #previous>Anterior</template>
+      </Pagination>
     </template>
     <template #default="{ close }">
       <Button @click="close">Cerrar</Button>
@@ -497,12 +937,57 @@ const lastQuery = ref('')
           placeholder="Elige un país"
           @search="(query) => (lastQuery = query)"
         >
-          <template #prefix><span aria-hidden="true">🌎</span></template>
+          <template #prefix
+            ><span aria-hidden="true">🌎</span>
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
+          </template>
           <template #option="{ option, selected }"
             >{{ option.name }} {{ selected ? '✓' : '' }}</template
           >
-          <template #value="{ label }">{{ label }}</template>
-          <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+          <template #value="{ label }"
+            >{{ label }}
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
+          </template>
+          <template #suffix
+            ><Button size="sm" variant="ghost">Nuevo</Button>
+            <Pagination
+              v-model:page="currentPage"
+              :total="95"
+              :page-size="20"
+              :siblings="2"
+              color="accent"
+              size="sm"
+              :get-href="(page) => `?page=${page}`"
+              :page-label="(page) => `Página ${page}`"
+              class="mt-4"
+            >
+              <template #previous>Anterior</template>
+            </Pagination>
+          </template>
         </Select>
       </FormField>
       <Select
@@ -524,8 +1009,36 @@ const lastQuery = ref('')
             >{{ label }} <button type="button" @click="remove">×</button></Chip
           ></template
         >
-        <template #empty>Nada por aquí</template>
+        <template #empty
+          >Nada por aquí
+          <Pagination
+            v-model:page="currentPage"
+            :total="95"
+            :page-size="20"
+            :siblings="2"
+            color="accent"
+            size="sm"
+            :get-href="(page) => `?page=${page}`"
+            :page-label="(page) => `Página ${page}`"
+            class="mt-4"
+          >
+            <template #previous>Anterior</template>
+          </Pagination>
+        </template>
       </MultiSelect>
+      <Pagination
+        v-model:page="currentPage"
+        :total="95"
+        :page-size="20"
+        :siblings="2"
+        color="accent"
+        size="sm"
+        :get-href="(page) => `?page=${page}`"
+        :page-label="(page) => `Página ${page}`"
+        class="mt-4"
+      >
+        <template #previous>Anterior</template>
+      </Pagination>
     </template>
   </Popover>
   <FormField label="País">
@@ -542,12 +1055,57 @@ const lastQuery = ref('')
       placeholder="Elige un país"
       @search="(query) => (lastQuery = query)"
     >
-      <template #prefix><span aria-hidden="true">🌎</span></template>
+      <template #prefix
+        ><span aria-hidden="true">🌎</span>
+        <Pagination
+          v-model:page="currentPage"
+          :total="95"
+          :page-size="20"
+          :siblings="2"
+          color="accent"
+          size="sm"
+          :get-href="(page) => `?page=${page}`"
+          :page-label="(page) => `Página ${page}`"
+          class="mt-4"
+        >
+          <template #previous>Anterior</template>
+        </Pagination>
+      </template>
       <template #option="{ option, selected }"
         >{{ option.name }} {{ selected ? '✓' : '' }}</template
       >
-      <template #value="{ label }">{{ label }}</template>
-      <template #suffix><Button size="sm" variant="ghost">Nuevo</Button></template>
+      <template #value="{ label }"
+        >{{ label }}
+        <Pagination
+          v-model:page="currentPage"
+          :total="95"
+          :page-size="20"
+          :siblings="2"
+          color="accent"
+          size="sm"
+          :get-href="(page) => `?page=${page}`"
+          :page-label="(page) => `Página ${page}`"
+          class="mt-4"
+        >
+          <template #previous>Anterior</template>
+        </Pagination>
+      </template>
+      <template #suffix
+        ><Button size="sm" variant="ghost">Nuevo</Button>
+        <Pagination
+          v-model:page="currentPage"
+          :total="95"
+          :page-size="20"
+          :siblings="2"
+          color="accent"
+          size="sm"
+          :get-href="(page) => `?page=${page}`"
+          :page-label="(page) => `Página ${page}`"
+          class="mt-4"
+        >
+          <template #previous>Anterior</template>
+        </Pagination>
+      </template>
     </Select>
   </FormField>
   <Select
@@ -567,6 +1125,34 @@ const lastQuery = ref('')
     <template #chip="{ label, remove }"
       ><Chip size="sm">{{ label }} <button type="button" @click="remove">×</button></Chip></template
     >
-    <template #empty>Nada por aquí</template>
+    <template #empty
+      >Nada por aquí
+      <Pagination
+        v-model:page="currentPage"
+        :total="95"
+        :page-size="20"
+        :siblings="2"
+        color="accent"
+        size="sm"
+        :get-href="(page) => `?page=${page}`"
+        :page-label="(page) => `Página ${page}`"
+        class="mt-4"
+      >
+        <template #previous>Anterior</template>
+      </Pagination>
+    </template>
   </MultiSelect>
+  <Pagination
+    v-model:page="currentPage"
+    :total="95"
+    :page-size="20"
+    :siblings="2"
+    color="accent"
+    size="sm"
+    :get-href="(page) => `?page=${page}`"
+    :page-label="(page) => `Página ${page}`"
+    class="mt-4"
+  >
+    <template #previous>Anterior</template>
+  </Pagination>
 </template>

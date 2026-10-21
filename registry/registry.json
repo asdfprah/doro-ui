@@ -391,6 +391,24 @@
         "chip",
         "spinner"
       ]
+    },
+    {
+      "name": "pagination",
+      "type": "component",
+      "description": "Page navigation with a stable range, edge buttons, compact view for narrow containers and optional links",
+      "files": [
+        "components/Pagination/Pagination.vue",
+        "components/Pagination/PaginationControl.vue",
+        "components/Pagination/use-pagination.ts",
+        "components/Pagination/types.ts",
+        "components/Pagination/pagination.variants.ts",
+        "components/Pagination/index.ts",
+        "components/Pagination/Pagination.test.ts",
+        "components/Pagination/use-pagination.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "button"]
     }
   ]
 }
