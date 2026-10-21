@@ -25,6 +25,7 @@ export type DialogCloseReason = 'escape' | 'backdrop' | 'button'
  * @property {MaybeRefOrGetter<boolean>} [closeOnEscape] Closes with Escape; `true` by default.
  * @property {MaybeRefOrGetter<string>} [closeLabel] Text of the close button of the header; `Close` by default.
  * @property {(reason: DialogCloseReason) => void} [onClose] Called when the user closes the dialog.
+ * @property {() => void} [onClosed] Called once the dialog finished closing and its content was unmounted.
  */
 export interface UseDialogOptions {
   modal?: MaybeRefOrGetter<boolean>
@@ -32,6 +33,7 @@ export interface UseDialogOptions {
   closeOnEscape?: MaybeRefOrGetter<boolean>
   closeLabel?: MaybeRefOrGetter<string>
   onClose?: (reason: DialogCloseReason) => void
+  onClosed?: () => void
 }
 
 /**
@@ -117,6 +119,7 @@ export function useDialog(
     if (open.value) return
     dialog.value?.close()
     rendered.value = false
+    options.onClosed?.()
   }
 
   /**
@@ -140,14 +143,16 @@ export function useDialog(
       if (toValue(options.closeOnEscape) ?? true) requestClose('escape')
     },
     /**
-     * Keeps the open state in sync when the browser closes the dialog on its own.
+     * Keeps the open state in sync when the browser closes the dialog on its own. Browsers fire
+     * this event after `close()`, so it is ignored when the dialog was shown again meanwhile.
      * @returns {void}
      */
     close: (): void => {
-      if (!open.value) return
+      if (!open.value || dialog.value?.open) return
       state.value = 'closed'
       rendered.value = false
       requestClose('escape')
+      options.onClosed?.()
     },
     /**
      * Closes a modal dialog when the click lands on the backdrop, outside the dialog box.

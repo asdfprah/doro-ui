@@ -37,10 +37,12 @@ export interface SideSheetProps extends /* @vue-ignore */ Omit<
 
 /**
  * Events of the SideSheet component.
+ * @property {[]} closed Emitted once the closing animation ended and the content was unmounted, however it was closed.
  * @property {[reason: SideSheetCloseReason]} close Emitted when the user closes the sheet, with how they did it.
  */
 export interface SideSheetEmits {
   close: [reason: SideSheetCloseReason]
+  closed: []
 }
 
 /**

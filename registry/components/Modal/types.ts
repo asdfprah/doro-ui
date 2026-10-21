@@ -28,10 +28,12 @@ export interface ModalProps extends /* @vue-ignore */ Omit<
 
 /**
  * Events of the Modal component.
+ * @property {[]} closed Emitted once the closing animation ended and the content was unmounted, however it was closed.
  * @property {[reason: ModalCloseReason]} close Emitted when the user closes the modal, with how they did it.
  */
 export interface ModalEmits {
   close: [reason: ModalCloseReason]
+  closed: []
 }
 
 /**

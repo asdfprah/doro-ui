@@ -38,6 +38,11 @@ const { rendered, state, labelledBy, listeners } = useDialog(dialog, open, {
    * @returns {void}
    */
   onClose: (reason) => emit('close', reason),
+  /**
+   * Reports that the closing animation ended and the content was unmounted.
+   * @returns {void}
+   */
+  onClosed: () => emit('closed'),
 })
 </script>
 

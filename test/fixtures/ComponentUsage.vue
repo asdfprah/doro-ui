@@ -21,6 +21,7 @@ import { Popover } from '@doro/components/Popover'
 import { DropdownMenu } from '@doro/components/DropdownMenu'
 import { MultiSelect, Select } from '@doro/components/Select'
 import { Pagination } from '@doro/components/Pagination'
+import { ConfirmHost, alert, confirm, isDialogCancelled, prompt } from '@doro/components/Confirm'
 import { Subtitle, Text, Title } from '@doro/components/Typography'
 import { numberMask } from '@doro/lib/mask'
 import { ref } from 'vue'
@@ -45,6 +46,30 @@ const country = ref<Country | null>(null)
 const tags = ref<string[]>([])
 const lastQuery = ref('')
 const currentPage = ref(1)
+
+/**
+ * Asks for confirmation and a name, reporting how the user answered.
+ * @returns {Promise<string>} Outcome.
+ */
+async function askToDelete(): Promise<string> {
+  try {
+    await confirm({
+      title: '¿Eliminar?',
+      message: 'No se puede deshacer',
+      color: 'danger',
+      size: 'md',
+    })
+    const name = await prompt({
+      label: 'Nombre',
+      type: 'email',
+      validate: (value) => (value ? null : 'Requerido'),
+    })
+    await alert(`Eliminado ${name}`)
+    return name
+  } catch (error) {
+    return isDialogCancelled(error) ? error.reason : 'error'
+  }
+}
 </script>
 
 <template>
@@ -155,8 +180,22 @@ const currentPage = ref(1)
                       :page-label="(page) => `Página ${page}`"
                       class="mt-4"
                     >
-                      <template #previous>Anterior</template>
+                      <template #previous
+                        >Anterior
+                        <ConfirmHost
+                          confirm-label="Aceptar"
+                          cancel-label="Cancelar"
+                          ok-label="Entendido"
+                        />
+                        <Button @click="askToDelete">Eliminar</Button>
+                      </template>
                     </Pagination>
+                    <ConfirmHost
+                      confirm-label="Aceptar"
+                      cancel-label="Cancelar"
+                      ok-label="Entendido"
+                    />
+                    <Button @click="askToDelete">Eliminar</Button>
                   </template>
                   <template #option="{ option, selected }"
                     >{{ option.name }} {{ selected ? '✓' : '' }}</template
@@ -174,8 +213,22 @@ const currentPage = ref(1)
                       :page-label="(page) => `Página ${page}`"
                       class="mt-4"
                     >
-                      <template #previous>Anterior</template>
+                      <template #previous
+                        >Anterior
+                        <ConfirmHost
+                          confirm-label="Aceptar"
+                          cancel-label="Cancelar"
+                          ok-label="Entendido"
+                        />
+                        <Button @click="askToDelete">Eliminar</Button>
+                      </template>
                     </Pagination>
+                    <ConfirmHost
+                      confirm-label="Aceptar"
+                      cancel-label="Cancelar"
+                      ok-label="Entendido"
+                    />
+                    <Button @click="askToDelete">Eliminar</Button>
                   </template>
                   <template #suffix
                     ><Button size="sm" variant="ghost">Nuevo</Button>
@@ -190,8 +243,22 @@ const currentPage = ref(1)
                       :page-label="(page) => `Página ${page}`"
                       class="mt-4"
                     >
-                      <template #previous>Anterior</template>
+                      <template #previous
+                        >Anterior
+                        <ConfirmHost
+                          confirm-label="Aceptar"
+                          cancel-label="Cancelar"
+                          ok-label="Entendido"
+                        />
+                        <Button @click="askToDelete">Eliminar</Button>
+                      </template>
                     </Pagination>
+                    <ConfirmHost
+                      confirm-label="Aceptar"
+                      cancel-label="Cancelar"
+                      ok-label="Entendido"
+                    />
+                    <Button @click="askToDelete">Eliminar</Button>
                   </template>
                 </Select>
               </FormField>
@@ -227,8 +294,22 @@ const currentPage = ref(1)
                     :page-label="(page) => `Página ${page}`"
                     class="mt-4"
                   >
-                    <template #previous>Anterior</template>
+                    <template #previous
+                      >Anterior
+                      <ConfirmHost
+                        confirm-label="Aceptar"
+                        cancel-label="Cancelar"
+                        ok-label="Entendido"
+                      />
+                      <Button @click="askToDelete">Eliminar</Button>
+                    </template>
                   </Pagination>
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
                 </template>
               </MultiSelect>
               <Pagination
@@ -242,8 +323,18 @@ const currentPage = ref(1)
                 :page-label="(page) => `Página ${page}`"
                 class="mt-4"
               >
-                <template #previous>Anterior</template>
+                <template #previous
+                  >Anterior
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
+                </template>
               </Pagination>
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
             </template>
             <DropdownMenu.Label>ana@doro.cl</DropdownMenu.Label>
             <DropdownMenu.Group label="Acciones">
@@ -291,8 +382,22 @@ const currentPage = ref(1)
                     :page-label="(page) => `Página ${page}`"
                     class="mt-4"
                   >
-                    <template #previous>Anterior</template>
+                    <template #previous
+                      >Anterior
+                      <ConfirmHost
+                        confirm-label="Aceptar"
+                        cancel-label="Cancelar"
+                        ok-label="Entendido"
+                      />
+                      <Button @click="askToDelete">Eliminar</Button>
+                    </template>
                   </Pagination>
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
                 </template>
                 <template #option="{ option, selected }"
                   >{{ option.name }} {{ selected ? '✓' : '' }}</template
@@ -310,8 +415,22 @@ const currentPage = ref(1)
                     :page-label="(page) => `Página ${page}`"
                     class="mt-4"
                   >
-                    <template #previous>Anterior</template>
+                    <template #previous
+                      >Anterior
+                      <ConfirmHost
+                        confirm-label="Aceptar"
+                        cancel-label="Cancelar"
+                        ok-label="Entendido"
+                      />
+                      <Button @click="askToDelete">Eliminar</Button>
+                    </template>
                   </Pagination>
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
                 </template>
                 <template #suffix
                   ><Button size="sm" variant="ghost">Nuevo</Button>
@@ -326,8 +445,22 @@ const currentPage = ref(1)
                     :page-label="(page) => `Página ${page}`"
                     class="mt-4"
                   >
-                    <template #previous>Anterior</template>
+                    <template #previous
+                      >Anterior
+                      <ConfirmHost
+                        confirm-label="Aceptar"
+                        cancel-label="Cancelar"
+                        ok-label="Entendido"
+                      />
+                      <Button @click="askToDelete">Eliminar</Button>
+                    </template>
                   </Pagination>
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
                 </template>
               </Select>
             </FormField>
@@ -363,8 +496,18 @@ const currentPage = ref(1)
                   :page-label="(page) => `Página ${page}`"
                   class="mt-4"
                 >
-                  <template #previous>Anterior</template>
+                  <template #previous
+                    >Anterior
+                    <ConfirmHost
+                      confirm-label="Aceptar"
+                      cancel-label="Cancelar"
+                      ok-label="Entendido"
+                    />
+                    <Button @click="askToDelete">Eliminar</Button>
+                  </template>
                 </Pagination>
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
               </template>
             </MultiSelect>
             <Pagination
@@ -378,8 +521,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
           <template #default="{ close }">
             <Button @click="close">Cerrar</Button>
@@ -410,8 +559,22 @@ const currentPage = ref(1)
                     :page-label="(page) => `Página ${page}`"
                     class="mt-4"
                   >
-                    <template #previous>Anterior</template>
+                    <template #previous
+                      >Anterior
+                      <ConfirmHost
+                        confirm-label="Aceptar"
+                        cancel-label="Cancelar"
+                        ok-label="Entendido"
+                      />
+                      <Button @click="askToDelete">Eliminar</Button>
+                    </template>
                   </Pagination>
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
                 </template>
                 <template #option="{ option, selected }"
                   >{{ option.name }} {{ selected ? '✓' : '' }}</template
@@ -429,8 +592,22 @@ const currentPage = ref(1)
                     :page-label="(page) => `Página ${page}`"
                     class="mt-4"
                   >
-                    <template #previous>Anterior</template>
+                    <template #previous
+                      >Anterior
+                      <ConfirmHost
+                        confirm-label="Aceptar"
+                        cancel-label="Cancelar"
+                        ok-label="Entendido"
+                      />
+                      <Button @click="askToDelete">Eliminar</Button>
+                    </template>
                   </Pagination>
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
                 </template>
                 <template #suffix
                   ><Button size="sm" variant="ghost">Nuevo</Button>
@@ -445,8 +622,22 @@ const currentPage = ref(1)
                     :page-label="(page) => `Página ${page}`"
                     class="mt-4"
                   >
-                    <template #previous>Anterior</template>
+                    <template #previous
+                      >Anterior
+                      <ConfirmHost
+                        confirm-label="Aceptar"
+                        cancel-label="Cancelar"
+                        ok-label="Entendido"
+                      />
+                      <Button @click="askToDelete">Eliminar</Button>
+                    </template>
                   </Pagination>
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
                 </template>
               </Select>
             </FormField>
@@ -482,8 +673,18 @@ const currentPage = ref(1)
                   :page-label="(page) => `Página ${page}`"
                   class="mt-4"
                 >
-                  <template #previous>Anterior</template>
+                  <template #previous
+                    >Anterior
+                    <ConfirmHost
+                      confirm-label="Aceptar"
+                      cancel-label="Cancelar"
+                      ok-label="Entendido"
+                    />
+                    <Button @click="askToDelete">Eliminar</Button>
+                  </template>
                 </Pagination>
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
               </template>
             </MultiSelect>
             <Pagination
@@ -497,8 +698,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
         </Popover>
         <FormField label="País">
@@ -528,8 +735,18 @@ const currentPage = ref(1)
                 :page-label="(page) => `Página ${page}`"
                 class="mt-4"
               >
-                <template #previous>Anterior</template>
+                <template #previous
+                  >Anterior
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
+                </template>
               </Pagination>
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
             </template>
             <template #option="{ option, selected }"
               >{{ option.name }} {{ selected ? '✓' : '' }}</template
@@ -547,8 +764,18 @@ const currentPage = ref(1)
                 :page-label="(page) => `Página ${page}`"
                 class="mt-4"
               >
-                <template #previous>Anterior</template>
+                <template #previous
+                  >Anterior
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
+                </template>
               </Pagination>
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
             </template>
             <template #suffix
               ><Button size="sm" variant="ghost">Nuevo</Button>
@@ -563,8 +790,18 @@ const currentPage = ref(1)
                 :page-label="(page) => `Página ${page}`"
                 class="mt-4"
               >
-                <template #previous>Anterior</template>
+                <template #previous
+                  >Anterior
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
+                </template>
               </Pagination>
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
             </template>
           </Select>
         </FormField>
@@ -600,8 +837,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
         </MultiSelect>
         <Pagination
@@ -615,8 +858,14 @@ const currentPage = ref(1)
           :page-label="(page) => `Página ${page}`"
           class="mt-4"
         >
-          <template #previous>Anterior</template>
+          <template #previous
+            >Anterior
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
+          </template>
         </Pagination>
+        <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+        <Button @click="askToDelete">Eliminar</Button>
       </template>
     </Input>
   </FormField>
@@ -697,8 +946,18 @@ const currentPage = ref(1)
                 :page-label="(page) => `Página ${page}`"
                 class="mt-4"
               >
-                <template #previous>Anterior</template>
+                <template #previous
+                  >Anterior
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
+                </template>
               </Pagination>
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
             </template>
             <template #option="{ option, selected }"
               >{{ option.name }} {{ selected ? '✓' : '' }}</template
@@ -716,8 +975,18 @@ const currentPage = ref(1)
                 :page-label="(page) => `Página ${page}`"
                 class="mt-4"
               >
-                <template #previous>Anterior</template>
+                <template #previous
+                  >Anterior
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
+                </template>
               </Pagination>
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
             </template>
             <template #suffix
               ><Button size="sm" variant="ghost">Nuevo</Button>
@@ -732,8 +1001,18 @@ const currentPage = ref(1)
                 :page-label="(page) => `Página ${page}`"
                 class="mt-4"
               >
-                <template #previous>Anterior</template>
+                <template #previous
+                  >Anterior
+                  <ConfirmHost
+                    confirm-label="Aceptar"
+                    cancel-label="Cancelar"
+                    ok-label="Entendido"
+                  />
+                  <Button @click="askToDelete">Eliminar</Button>
+                </template>
               </Pagination>
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
             </template>
           </Select>
         </FormField>
@@ -769,8 +1048,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
         </MultiSelect>
         <Pagination
@@ -784,8 +1069,14 @@ const currentPage = ref(1)
           :page-label="(page) => `Página ${page}`"
           class="mt-4"
         >
-          <template #previous>Anterior</template>
+          <template #previous
+            >Anterior
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
+          </template>
         </Pagination>
+        <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+        <Button @click="askToDelete">Eliminar</Button>
       </template>
       <DropdownMenu.Label>ana@doro.cl</DropdownMenu.Label>
       <DropdownMenu.Group label="Acciones">
@@ -831,8 +1122,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
           <template #option="{ option, selected }"
             >{{ option.name }} {{ selected ? '✓' : '' }}</template
@@ -850,8 +1147,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
           <template #suffix
             ><Button size="sm" variant="ghost">Nuevo</Button>
@@ -866,8 +1169,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
         </Select>
       </FormField>
@@ -903,8 +1212,14 @@ const currentPage = ref(1)
             :page-label="(page) => `Página ${page}`"
             class="mt-4"
           >
-            <template #previous>Anterior</template>
+            <template #previous
+              >Anterior
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
+            </template>
           </Pagination>
+          <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+          <Button @click="askToDelete">Eliminar</Button>
         </template>
       </MultiSelect>
       <Pagination
@@ -918,8 +1233,14 @@ const currentPage = ref(1)
         :page-label="(page) => `Página ${page}`"
         class="mt-4"
       >
-        <template #previous>Anterior</template>
+        <template #previous
+          >Anterior
+          <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+          <Button @click="askToDelete">Eliminar</Button>
+        </template>
       </Pagination>
+      <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+      <Button @click="askToDelete">Eliminar</Button>
     </template>
     <template #default="{ close }">
       <Button @click="close">Cerrar</Button>
@@ -950,8 +1271,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
           <template #option="{ option, selected }"
             >{{ option.name }} {{ selected ? '✓' : '' }}</template
@@ -969,8 +1296,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
           <template #suffix
             ><Button size="sm" variant="ghost">Nuevo</Button>
@@ -985,8 +1318,14 @@ const currentPage = ref(1)
               :page-label="(page) => `Página ${page}`"
               class="mt-4"
             >
-              <template #previous>Anterior</template>
+              <template #previous
+                >Anterior
+                <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+                <Button @click="askToDelete">Eliminar</Button>
+              </template>
             </Pagination>
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
           </template>
         </Select>
       </FormField>
@@ -1022,8 +1361,14 @@ const currentPage = ref(1)
             :page-label="(page) => `Página ${page}`"
             class="mt-4"
           >
-            <template #previous>Anterior</template>
+            <template #previous
+              >Anterior
+              <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+              <Button @click="askToDelete">Eliminar</Button>
+            </template>
           </Pagination>
+          <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+          <Button @click="askToDelete">Eliminar</Button>
         </template>
       </MultiSelect>
       <Pagination
@@ -1037,8 +1382,14 @@ const currentPage = ref(1)
         :page-label="(page) => `Página ${page}`"
         class="mt-4"
       >
-        <template #previous>Anterior</template>
+        <template #previous
+          >Anterior
+          <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+          <Button @click="askToDelete">Eliminar</Button>
+        </template>
       </Pagination>
+      <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+      <Button @click="askToDelete">Eliminar</Button>
     </template>
   </Popover>
   <FormField label="País">
@@ -1068,8 +1419,14 @@ const currentPage = ref(1)
           :page-label="(page) => `Página ${page}`"
           class="mt-4"
         >
-          <template #previous>Anterior</template>
+          <template #previous
+            >Anterior
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
+          </template>
         </Pagination>
+        <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+        <Button @click="askToDelete">Eliminar</Button>
       </template>
       <template #option="{ option, selected }"
         >{{ option.name }} {{ selected ? '✓' : '' }}</template
@@ -1087,8 +1444,14 @@ const currentPage = ref(1)
           :page-label="(page) => `Página ${page}`"
           class="mt-4"
         >
-          <template #previous>Anterior</template>
+          <template #previous
+            >Anterior
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
+          </template>
         </Pagination>
+        <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+        <Button @click="askToDelete">Eliminar</Button>
       </template>
       <template #suffix
         ><Button size="sm" variant="ghost">Nuevo</Button>
@@ -1103,8 +1466,14 @@ const currentPage = ref(1)
           :page-label="(page) => `Página ${page}`"
           class="mt-4"
         >
-          <template #previous>Anterior</template>
+          <template #previous
+            >Anterior
+            <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+            <Button @click="askToDelete">Eliminar</Button>
+          </template>
         </Pagination>
+        <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+        <Button @click="askToDelete">Eliminar</Button>
       </template>
     </Select>
   </FormField>
@@ -1138,8 +1507,14 @@ const currentPage = ref(1)
         :page-label="(page) => `Página ${page}`"
         class="mt-4"
       >
-        <template #previous>Anterior</template>
+        <template #previous
+          >Anterior
+          <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+          <Button @click="askToDelete">Eliminar</Button>
+        </template>
       </Pagination>
+      <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+      <Button @click="askToDelete">Eliminar</Button>
     </template>
   </MultiSelect>
   <Pagination
@@ -1153,6 +1528,11 @@ const currentPage = ref(1)
     :page-label="(page) => `Página ${page}`"
     class="mt-4"
   >
-    <template #previous>Anterior</template>
+    <template #previous
+      >Anterior <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+      <Button @click="askToDelete">Eliminar</Button>
+    </template>
   </Pagination>
+  <ConfirmHost confirm-label="Aceptar" cancel-label="Cancelar" ok-label="Entendido" />
+  <Button @click="askToDelete">Eliminar</Button>
 </template>

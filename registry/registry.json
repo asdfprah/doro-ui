@@ -409,6 +409,21 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "theme", "button"]
+    },
+    {
+      "name": "confirm",
+      "type": "component",
+      "description": "Global alert, confirm and prompt functions shown one at a time by a ConfirmHost mounted once",
+      "files": [
+        "components/Confirm/confirm.ts",
+        "components/Confirm/ConfirmHost.vue",
+        "components/Confirm/types.ts",
+        "components/Confirm/index.ts",
+        "components/Confirm/Confirm.test.ts"
+      ],
+      "dependencies": [],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["theme", "modal", "button", "input", "form-field", "typography"]
     }
   ]
 }
