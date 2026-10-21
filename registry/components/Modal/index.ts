@@ -10,11 +10,9 @@ export const Modal = Object.assign(ModalRoot, {
 })
 
 export { ModalBody, ModalFooter, ModalHeader }
-export { modalKey, useModalContext } from './modal-context'
 export { modalVariants } from './modal.variants'
 export type {
   ModalCloseReason,
-  ModalContext,
   ModalEmits,
   ModalHeaderProps,
   ModalProps,

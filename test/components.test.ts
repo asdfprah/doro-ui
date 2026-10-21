@@ -21,6 +21,7 @@ import { formFieldVariants } from '../registry/components/FormField/form-field.v
 import { inputVariants } from '../registry/components/Input/input.variants'
 import { textareaVariants } from '../registry/components/Textarea/textarea.variants'
 import { modalVariants } from '../registry/components/Modal/modal.variants'
+import { sideSheetVariants } from '../registry/components/SideSheet/side-sheet.variants'
 import {
   labelVariants,
   textVariants,
@@ -79,6 +80,11 @@ function variantClasses(): string[] {
   }
   for (const size of ['sm', 'md', 'lg', 'xl', 'full'] as const) {
     outputs.push(...Object.values(modalVariants({ size })).map((slot) => slot()))
+  }
+  for (const side of ['start', 'end'] as const) {
+    for (const width of ['sm', 'md', 'lg', 'xl', 'full', 'custom'] as const) {
+      outputs.push(...Object.values(sideSheetVariants({ side, width })).map((slot) => slot()))
+    }
   }
   for (const size of ['sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const) {
     outputs.push(titleVariants({ size }))

@@ -3,7 +3,7 @@
  * Bottom section of a modal for its actions, aligned to the end and wrapping on small screens.
  */
 import { cn } from '@doro/lib/cn'
-import { useModalContext } from './modal-context'
+import { useDialogContext } from '@doro/composables/useDialog'
 import { modalVariants } from './modal.variants'
 import type { ModalSectionProps, ModalSectionSlots } from './types'
 
@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<ModalSectionProps>(), { class: undefined 
 
 defineSlots<ModalSectionSlots>()
 
-useModalContext('Modal.Footer')
+useDialogContext('Modal.Footer', 'Modal')
 const styles = modalVariants()
 </script>
 

@@ -16,6 +16,7 @@ import RadioGroup from '@doro/components/RadioGroup/RadioGroup.vue'
 import Input from '@doro/components/Input/Input.vue'
 import Textarea from '@doro/components/Textarea/Textarea.vue'
 import { Modal } from '@doro/components/Modal'
+import { SideSheet } from '@doro/components/SideSheet'
 import { Subtitle, Text, Title } from '@doro/components/Typography'
 import { numberMask } from '@doro/lib/mask'
 import { ref } from 'vue'
@@ -31,6 +32,7 @@ const clp = numberMask({ prefix: '$' })
 const comment = ref('')
 const editing = ref(false)
 const closedWith = ref('')
+const filtersOpen = ref(false)
 </script>
 
 <template>
@@ -92,6 +94,18 @@ const closedWith = ref('')
             <Button variant="ghost" @click="editing = false">Cancelar</Button>
           </Modal.Footer>
         </Modal>
+        <SideSheet
+          v-model:open="filtersOpen"
+          side="end"
+          width="calc(100% - 4rem)"
+          :modal="false"
+          aria-describedby="filters-hint"
+          @close="(reason) => (closedWith = reason)"
+        >
+          <SideSheet.Header><Title :level="2" size="lg">Filtros</Title></SideSheet.Header>
+          <SideSheet.Body><Text id="filters-hint">Ajusta los resultados</Text></SideSheet.Body>
+          <SideSheet.Footer><Button @click="filtersOpen = false">Aplicar</Button></SideSheet.Footer>
+        </SideSheet>
       </template>
     </Input>
   </FormField>
@@ -123,4 +137,16 @@ const closedWith = ref('')
       <Button variant="ghost" @click="editing = false">Cancelar</Button>
     </Modal.Footer>
   </Modal>
+  <SideSheet
+    v-model:open="filtersOpen"
+    side="end"
+    width="calc(100% - 4rem)"
+    :modal="false"
+    aria-describedby="filters-hint"
+    @close="(reason) => (closedWith = reason)"
+  >
+    <SideSheet.Header><Title :level="2" size="lg">Filtros</Title></SideSheet.Header>
+    <SideSheet.Body><Text id="filters-hint">Ajusta los resultados</Text></SideSheet.Body>
+    <SideSheet.Footer><Button @click="filtersOpen = false">Aplicar</Button></SideSheet.Footer>
+  </SideSheet>
 </template>

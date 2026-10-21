@@ -4,7 +4,7 @@
  * keeping the header and footer in view.
  */
 import { cn } from '@doro/lib/cn'
-import { useModalContext } from './modal-context'
+import { useDialogContext } from '@doro/composables/useDialog'
 import { modalVariants } from './modal.variants'
 import type { ModalSectionProps, ModalSectionSlots } from './types'
 
@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<ModalSectionProps>(), { class: undefined 
 
 defineSlots<ModalSectionSlots>()
 
-useModalContext('Modal.Body')
+useDialogContext('Modal.Body', 'Modal')
 const styles = modalVariants()
 </script>
 

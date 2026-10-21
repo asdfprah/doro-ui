@@ -261,13 +261,12 @@
         "components/Modal/ModalFooter.vue",
         "components/Modal/types.ts",
         "components/Modal/modal.variants.ts",
-        "components/Modal/modal-context.ts",
         "components/Modal/index.ts",
         "components/Modal/Modal.test.ts"
       ],
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
-      "registryDependencies": ["cn", "theme", "use-scroll-lock", "transition"]
+      "registryDependencies": ["cn", "theme", "use-dialog"]
     },
     {
       "name": "typography",
@@ -286,6 +285,33 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "theme"]
+    },
+    {
+      "name": "use-dialog",
+      "type": "composable",
+      "description": "Native dialog lifecycle: modal or non-modal, animations, Escape, backdrop and scroll lock",
+      "files": ["composables/useDialog.ts"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": ["use-scroll-lock", "transition"]
+    },
+    {
+      "name": "side-sheet",
+      "type": "component",
+      "description": "Panel sliding from the start or end edge, modal or non-modal, with Header, Body and Footer sections",
+      "files": [
+        "components/SideSheet/SideSheet.vue",
+        "components/SideSheet/SideSheetHeader.vue",
+        "components/SideSheet/SideSheetBody.vue",
+        "components/SideSheet/SideSheetFooter.vue",
+        "components/SideSheet/types.ts",
+        "components/SideSheet/side-sheet.variants.ts",
+        "components/SideSheet/index.ts",
+        "components/SideSheet/SideSheet.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-dialog"]
     }
   ]
 }

@@ -1,8 +1,9 @@
-import type { ComputedRef, DialogHTMLAttributes, HTMLAttributes } from 'vue'
+import type { DialogHTMLAttributes, HTMLAttributes } from 'vue'
+import type { DialogCloseReason } from '@doro/composables/useDialog'
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
 
-export type ModalCloseReason = 'escape' | 'backdrop' | 'button'
+export type ModalCloseReason = DialogCloseReason
 
 /**
  * Props of the Modal component, besides `v-model:open`, which shows and hides it. Native
@@ -65,18 +66,4 @@ export interface ModalSectionProps extends /* @vue-ignore */ HTMLAttributes {
  */
 export interface ModalSectionSlots {
   default?: () => unknown
-}
-
-/**
- * Values and actions a modal shares with its sections.
- * @property {string} titleId Id of the header content, which names the modal.
- * @property {ComputedRef<string>} closeLabel Text of the close button.
- * @property {() => void} close Closes the modal as if the close button was pressed.
- * @property {(present: boolean) => void} setHasHeader Tells the modal whether a header names it.
- */
-export interface ModalContext {
-  titleId: string
-  closeLabel: ComputedRef<string>
-  close: () => void
-  setHasHeader: (present: boolean) => void
 }
