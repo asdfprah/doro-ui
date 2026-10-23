@@ -1,6 +1,6 @@
 # doro-ui
 
-A collection of accessible Vue 3 components that you **copy into your project** and own. A small
+A personal collection of Vue 3 components that you **copy into your project** and own. A small
 CLI adds the source of each component, with its dependencies and imports already adapted, to the
 folders you choose. From there your team can use them as they are or change them freely.
 
