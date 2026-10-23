@@ -1,6 +1,6 @@
 {
   "name": "@asdfprah/doro-ui",
-  "version": "2.0.0-beta.0",
+  "version": "2.0.0",
   "description": "Collection of Vue 3 components to copy into your project and use as the base for your own UI",
   "keywords": [
     "vue",
@@ -34,8 +34,7 @@
     "CHANGELOG.md"
   ],
   "publishConfig": {
-    "access": "public",
-    "tag": "beta"
+    "access": "public"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p cli/tsconfig.build.json",

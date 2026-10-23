@@ -6,8 +6,6 @@ folders you choose. From there your team can use them as they are or change them
 
 **[Documentation and live examples](https://asdfprah.github.io/doro-ui/)**
 
-> **2.0 is in beta.**
-
 ## Requirements
 
 - Vue 3.5 or newer

@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0-beta.0
+## 2.0.0
 
 Complete rewrite. doro-ui is now a collection of components copied into your project by a CLI
 instead of a runtime library.
