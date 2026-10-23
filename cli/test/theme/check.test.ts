@@ -2,7 +2,8 @@ import { mkdir, symlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { checkTheme, contrastPairs, readTailwindPalette } from '../../src/theme/check.ts'
+import { checkTheme, contrastPairs } from '../../src/theme/check.ts'
+import { readTailwindPalette } from '../../src/theme/palette.ts'
 import { tempDir } from '../helpers.ts'
 
 const PALETTE = new Map([

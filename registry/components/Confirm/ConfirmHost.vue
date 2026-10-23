@@ -1,13 +1,14 @@
 <script setup lang="ts">
 /**
  * Shows the dialogs requested with `alert`, `confirm` and `prompt`, one at a time and in order.
- * Mount it once in the app. Dialogs use the `alertdialog` role; destructive confirmations focus
+ * Mount it once in the app; if more than one is mounted, only the first shows the dialogs. Dialogs use the `alertdialog` role; destructive confirmations focus
  * the cancel button first, and Escape or a backdrop click cancel. The props set the default button
  * texts.
  */
 import {
   computed,
   onBeforeUnmount,
+  onMounted,
   ref,
   useId,
   watch,
@@ -21,7 +22,7 @@ import { Modal } from '@doro/components/Modal'
 import type { ModalCloseReason } from '@doro/components/Modal/types'
 import Text from '@doro/components/Typography/Text.vue'
 import Title from '@doro/components/Typography/Title.vue'
-import { registerHost } from './confirm'
+import { createHost } from './confirm'
 import type { ConfirmHostProps, DialogCancelReason, DialogRequest } from './types'
 
 const props = withDefaults(defineProps<ConfirmHostProps>(), {
@@ -38,7 +39,7 @@ const props = withDefaults(defineProps<ConfirmHostProps>(), {
 const CustomContent: FunctionalComponent<{ render: () => VNodeChild }> = (contentProps) =>
   contentProps.render()
 
-const { current, unregister } = registerHost()
+const { current, connect, disconnect } = createHost()
 const shown = ref<DialogRequest>()
 const open = ref(false)
 const value = ref('')
@@ -127,7 +128,8 @@ watch(
   { immediate: true },
 )
 
-onBeforeUnmount(unregister)
+onMounted(connect)
+onBeforeUnmount(disconnect)
 </script>
 
 <template>

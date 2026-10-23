@@ -8,7 +8,15 @@ import tseslint from 'typescript-eslint'
 import jsdocOnlyComments from './eslint-rules/jsdoc-only-comments.js'
 
 export default defineConfig(
-  { ignores: ['node_modules/**', 'coverage/**', 'dist/**'] },
+  {
+    ignores: [
+      'node_modules/**',
+      'coverage/**',
+      'dist/**',
+      'docs/.vitepress/cache/**',
+      'docs/.vitepress/dist/**',
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommended,
   vue.configs['flat/recommended'],

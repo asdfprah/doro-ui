@@ -202,8 +202,8 @@ async function show(): Promise<void> {
  * @returns {Promise<void>} Resolves once the panel is unmounted.
  */
 async function hide(): Promise<void> {
-  listen(false)
   if (!rendered.value) return
+  listen(false)
   state.value = 'closed'
   await nextTick()
   await waitForTransition(panel.value)

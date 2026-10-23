@@ -34,7 +34,7 @@ export function isDialogCancelled(error: unknown): error is DialogCancelledError
 }
 
 const queue = shallowReactive<DialogRequest[]>([])
-let hosts = 0
+const hosts = shallowReactive<symbol[]>([])
 let nextId = 1
 
 /**
@@ -54,7 +54,7 @@ function normalize<T extends DialogOptions>(options: T | string): T {
  * @returns {Promise<string | undefined>} Resolves with the prompt value, or undefined.
  */
 function enqueue(kind: DialogKind, options: PromptOptions): Promise<string | undefined> {
-  if (hosts === 0) {
+  if (hosts.length === 0) {
     return Promise.reject(
       new Error('ConfirmHost is not mounted. Add <ConfirmHost /> once in your app.'),
     )
@@ -127,23 +127,33 @@ export async function prompt(options: PromptOptions | string): Promise<string> {
 }
 
 /**
- * Connects a host component to the queue of dialogs.
- * @returns {{ current: ComputedRef<DialogRequest | undefined>, unregister: () => void }} The dialog to show and a function to call when the host unmounts.
+ * Creates the connection of a host component to the queue of dialogs. Only the first connected
+ * host shows them; when it disconnects, the next one takes over.
+ * @returns {{ current: ComputedRef<DialogRequest | undefined>, connect: () => void, disconnect: () => void }} The dialog this host shows, and functions to call when the host mounts and unmounts.
  */
-export function registerHost(): {
+export function createHost(): {
   current: ComputedRef<DialogRequest | undefined>
-  unregister: () => void
+  connect: () => void
+  disconnect: () => void
 } {
-  hosts += 1
+  const id = Symbol('ConfirmHost')
   return {
-    current: computed(() => queue[0]),
+    current: computed(() => (hosts[0] === id ? queue[0] : undefined)),
+    /**
+     * Connects the host so dialogs can be requested.
+     * @returns {void}
+     */
+    connect: () => {
+      hosts.push(id)
+    },
     /**
      * Disconnects the host, dismissing pending dialogs when it was the last one.
      * @returns {void}
      */
-    unregister: () => {
-      hosts -= 1
-      if (hosts === 0) [...queue].forEach((request) => request.cancel('cancel'))
+    disconnect: () => {
+      const index = hosts.indexOf(id)
+      if (index >= 0) hosts.splice(index, 1)
+      if (hosts.length === 0) [...queue].forEach((request) => request.cancel('cancel'))
     },
   }
 }

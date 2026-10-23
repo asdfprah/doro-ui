@@ -18,6 +18,9 @@ instead of a runtime library.
   `DropdownMenu.Item`, `RadioGroup.Item` and `CheckboxGroup.Item`.
 - Optional utilities: `validator`, `mask`, `timing` (debounce and throttle) and the composables
   behind the components.
+- Documentation site with live examples, API tables generated from the components' types and an
+  interactive theme editor with contrast checks.
+- Components render on the server (SSR) without touching the DOM.
 
 ### Changed
 
@@ -27,5 +30,4 @@ instead of a runtime library.
 
 ### Removed
 
-- The Vue plugin, `$doro`, the Sass utility classes and the 1.x components. See "Upgrading from
-  1.x" in the README.
+- The Vue plugin, `$doro`, the Sass utility classes and the 1.x components.

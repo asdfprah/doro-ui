@@ -40,6 +40,9 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p cli/tsconfig.build.json",
     "doro-ui": "node cli/src/index.ts",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -58,6 +61,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/node": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.19.1",
     "@vitejs/plugin-vue": "^6.0.9",
     "@vitest/coverage-v8": "^5.0.3",
@@ -76,6 +80,7 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.0",
     "vite": "^8.3.2",
+    "vitepress": "^2.0.0-alpha.20",
     "vitest": "^5.0.3",
     "vue": "^3.5.43",
     "vue-eslint-parser": "^10.4.1",

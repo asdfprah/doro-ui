@@ -4,7 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["node"],
+    "types": ["node", "vite/client"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
@@ -20,13 +20,24 @@
     "noEmit": true,
     "jsx": "preserve",
     "paths": {
-      "@doro/*": ["./registry/*"]
+      "@doro/*": ["./registry/*"],
+      "@/components/ui/*": ["./registry/components/*"],
+      "@/composables/*": ["./registry/composables/*"],
+      "@/lib/*": ["./registry/lib/*"]
     }
   },
   "vueCompilerOptions": {
     "strictTemplates": true,
     "dataAttributes": ["data-*"]
   },
-  "include": ["registry/**/*", "eslint-rules/**/*", "test/**/*", "*.config.ts", "*.config.js"],
-  "exclude": ["node_modules"]
+  "include": [
+    "registry/**/*",
+    "eslint-rules/**/*",
+    "test/**/*",
+    "docs/**/*",
+    "docs/.vitepress/**/*",
+    "*.config.ts",
+    "*.config.js"
+  ],
+  "exclude": ["node_modules", "docs/.vitepress/cache", "docs/.vitepress/dist"]
 }

@@ -200,6 +200,30 @@ describe('confirm', () => {
     host = undefined
     expect(await pending).toBe('rejected:cancel')
   })
+
+  it('shows each dialog once when more than one host is mounted, moving to the next host', async () => {
+    mountHost()
+    const second = mount(ConfirmHost, { attachTo: document.body })
+    const pending = outcome(confirm('¿Seguro?'))
+    await flushPromises()
+    expect(document.querySelectorAll('dialog')).toHaveLength(1)
+    host?.unmount()
+    host = undefined
+    await flushPromises()
+    expect(document.querySelectorAll('dialog')).toHaveLength(1)
+    await click('Confirm')
+    expect(await pending).toBe('resolved:')
+    second.unmount()
+  })
+
+  it('does not count a host that was never mounted', async () => {
+    const { renderToString } = await import('vue/server-renderer')
+    const { createSSRApp } = await import('vue')
+    await renderToString(createSSRApp(ConfirmHost))
+    expect(await outcome(confirm('¿Seguro?'))).toMatch(
+      /^rejected:Error: ConfirmHost is not mounted/,
+    )
+  })
 })
 
 describe('alert', () => {

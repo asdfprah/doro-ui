@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { log } from '@clack/prompts'
 import { readConfig } from '../config.ts'
-import { checkTheme, readTailwindPalette, WCAG_AA, type ContrastResult } from '../theme/check.ts'
+import { checkTheme, WCAG_AA, type ContrastResult } from '../theme/check.ts'
+import { readTailwindPalette } from '../theme/palette.ts'
 
 export interface ThemeOptions {
   cwd: string

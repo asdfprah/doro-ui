@@ -31,6 +31,14 @@ export default defineConfig({
         },
       },
       {
+        ...componentProject,
+        test: {
+          name: 'ssr',
+          environment: 'node',
+          include: ['test/ssr/**/*.test.ts'],
+        },
+      },
+      {
         resolve: componentProject.resolve,
         test: {
           name: 'node',
