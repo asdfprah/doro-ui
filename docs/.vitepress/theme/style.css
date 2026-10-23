@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+@import '../../../registry/theme.css';
+
+@source '../../../registry';
+@source '../..';
+
+:root {
+  --vp-c-brand-1: --theme(--color-primary-700);
+  --vp-c-brand-2: --theme(--color-primary-600);
+  --vp-c-brand-3: --theme(--color-primary-600);
+  --vp-c-brand-soft: color-mix(in oklab, --theme(--color-primary) 14%, transparent);
+}
+
+.dark {
+  --vp-c-brand-1: --theme(--color-primary-300);
+  --vp-c-brand-2: --theme(--color-primary-400);
+  --vp-c-brand-3: --theme(--color-primary-600);
+}
+
+.demo {
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.demo-preview {
+  container-type: inline-size;
+  padding: 24px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.demo-code {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.demo-code > summary {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.demo-code > summary:hover {
+  color: var(--vp-c-text-1);
+}
+
+.demo-code div[class*='language-'] {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.vp-doc .api-table code {
+  white-space: nowrap;
+}
+
+.vp-doc .api-table td:nth-child(2) code {
+  white-space: normal;
+}

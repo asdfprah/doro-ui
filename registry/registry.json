@@ -1,0 +1,501 @@
+{
+  "init": ["cn", "theme"],
+  "items": [
+    {
+      "name": "cn",
+      "type": "lib",
+      "description": "Joins class values and resolves conflicting Tailwind utilities",
+      "files": ["lib/cn.ts", "lib/cn.test.ts"],
+      "dependencies": ["clsx", "tailwind-merge"],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "theme",
+      "type": "theme",
+      "description": "Color tokens with scales computed from one base color, plus light and dark modes",
+      "files": ["theme.css"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": [],
+      "notes": "Requires Tailwind CSS v4. Import {css} right after Tailwind in your main CSS file:\n  @import 'tailwindcss';\n  @import '<relative path to {css}>';\nDark mode ({darkMode}): {darkModeHint}\nChange a color by editing --primary (and the other base colors) in :root; the 50-950 scale is computed from it unless you define --primary-50 ... --primary-950 yourself. Run \"doro-ui theme check\" to verify the contrast."
+    },
+    {
+      "name": "spinner",
+      "type": "component",
+      "description": "Spinning indicator for work in progress, announced to screen readers",
+      "files": [
+        "components/Spinner/Spinner.vue",
+        "components/Spinner/types.ts",
+        "components/Spinner/spinner.variants.ts",
+        "components/Spinner/index.ts",
+        "components/Spinner/Spinner.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme"]
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "description": "Native button with colors, variants, sizes and a loading state",
+      "files": [
+        "components/Button/Button.vue",
+        "components/Button/types.ts",
+        "components/Button/button.variants.ts",
+        "components/Button/button-context.ts",
+        "components/Button/index.ts",
+        "components/Button/Button.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "spinner"]
+    },
+    {
+      "name": "button-group",
+      "type": "component",
+      "description": "Joins buttons visually and shares color, variant and size with them",
+      "files": [
+        "components/ButtonGroup/ButtonGroup.vue",
+        "components/ButtonGroup/types.ts",
+        "components/ButtonGroup/button-group.variants.ts",
+        "components/ButtonGroup/index.ts",
+        "components/ButtonGroup/ButtonGroup.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "button"]
+    },
+    {
+      "name": "chip",
+      "type": "component",
+      "description": "Pill-shaped label or badge for statuses, categories and counts",
+      "files": [
+        "components/Chip/Chip.vue",
+        "components/Chip/types.ts",
+        "components/Chip/chip.variants.ts",
+        "components/Chip/index.ts",
+        "components/Chip/Chip.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme"]
+    },
+    {
+      "name": "use-form-field",
+      "type": "composable",
+      "description": "Context shared between a form field and the control inside it",
+      "files": ["composables/useFormField.ts"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "form-field",
+      "type": "component",
+      "description": "Label, help text and error for a form control, connected for assistive technologies",
+      "files": [
+        "components/FormField/FormField.vue",
+        "components/FormField/types.ts",
+        "components/FormField/form-field.variants.ts",
+        "components/FormField/index.ts",
+        "components/FormField/FormField.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field"]
+    },
+    {
+      "name": "checkbox",
+      "type": "component",
+      "description": "Native checkbox with boolean or array model, indeterminate state and form field support",
+      "files": [
+        "components/Checkbox/Checkbox.vue",
+        "components/Checkbox/types.ts",
+        "components/Checkbox/checkbox.variants.ts",
+        "components/Checkbox/checkbox-context.ts",
+        "components/Checkbox/index.ts",
+        "components/Checkbox/Checkbox.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field"]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "component",
+      "description": "Group of checkboxes sharing one array of selected values",
+      "files": [
+        "components/CheckboxGroup/CheckboxGroup.vue",
+        "components/CheckboxGroup/types.ts",
+        "components/CheckboxGroup/checkbox-group.variants.ts",
+        "components/CheckboxGroup/index.ts",
+        "components/CheckboxGroup/CheckboxGroup.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "checkbox", "use-form-field"]
+    },
+    {
+      "name": "switch",
+      "type": "component",
+      "description": "Animated on/off switch on a native checkbox, with form field support",
+      "files": [
+        "components/Switch/Switch.vue",
+        "components/Switch/types.ts",
+        "components/Switch/switch.variants.ts",
+        "components/Switch/index.ts",
+        "components/Switch/Switch.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field"]
+    },
+    {
+      "name": "radio-group",
+      "type": "component",
+      "description": "Group of native radios with one selected value, keyboard navigation and form field support",
+      "files": [
+        "components/RadioGroup/RadioGroup.vue",
+        "components/RadioGroup/RadioGroupItem.vue",
+        "components/RadioGroup/types.ts",
+        "components/RadioGroup/radio-group.variants.ts",
+        "components/RadioGroup/radio-context.ts",
+        "components/RadioGroup/index.ts",
+        "components/RadioGroup/RadioGroup.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field"]
+    },
+    {
+      "name": "validator",
+      "type": "lib",
+      "description": "Optional rule-based validation ('required|min_length:3') with custom rules",
+      "files": ["lib/validator.ts", "lib/validator.test.ts"],
+      "dependencies": [],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "mask",
+      "type": "lib",
+      "description": "Pattern and number masks plus a composable that applies them to native inputs",
+      "files": [
+        "lib/mask.ts",
+        "composables/useMask.ts",
+        "lib/mask.test.ts",
+        "composables/useMask.test.ts"
+      ],
+      "dependencies": [],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "input",
+      "type": "component",
+      "description": "Native text input with prefix and suffix slots, typed model and optional mask",
+      "files": [
+        "components/Input/Input.vue",
+        "components/Input/types.ts",
+        "components/Input/input.variants.ts",
+        "components/Input/index.ts",
+        "components/Input/Input.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-form-field", "field-styles", "mask"]
+    },
+    {
+      "name": "field-styles",
+      "type": "lib",
+      "description": "Border, focus, error, disabled and read-only classes shared by text fields",
+      "files": ["lib/field-styles.ts"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": ["theme"]
+    },
+    {
+      "name": "textarea",
+      "type": "component",
+      "description": "Native multi-line text input with optional autosize between a minimum and maximum of rows",
+      "files": [
+        "components/Textarea/Textarea.vue",
+        "components/Textarea/types.ts",
+        "components/Textarea/textarea.variants.ts",
+        "components/Textarea/index.ts",
+        "composables/useAutosize.ts",
+        "components/Textarea/Textarea.test.ts",
+        "composables/useAutosize.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "use-form-field", "field-styles"]
+    },
+    {
+      "name": "transition",
+      "type": "lib",
+      "description": "Waits for CSS transitions to end, with a timeout and reduced-motion support",
+      "files": ["lib/transition.ts", "lib/transition.test.ts"],
+      "dependencies": [],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-scroll-lock",
+      "type": "composable",
+      "description": "Locks the page scroll without layout shift, supporting nested locks",
+      "files": ["composables/useScrollLock.ts", "composables/useScrollLock.test.ts"],
+      "dependencies": [],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": []
+    },
+    {
+      "name": "modal",
+      "type": "component",
+      "description": "Accessible modal on the native dialog element with Header, Body and Footer sections",
+      "files": [
+        "components/Modal/Modal.vue",
+        "components/Modal/ModalHeader.vue",
+        "components/Modal/ModalBody.vue",
+        "components/Modal/ModalFooter.vue",
+        "components/Modal/types.ts",
+        "components/Modal/modal.variants.ts",
+        "components/Modal/index.ts",
+        "components/Modal/Modal.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-dialog"]
+    },
+    {
+      "name": "typography",
+      "type": "component",
+      "description": "Title, Subtitle, Text and Label with theme sizes and colors",
+      "files": [
+        "components/Typography/Title.vue",
+        "components/Typography/Subtitle.vue",
+        "components/Typography/Text.vue",
+        "components/Typography/Label.vue",
+        "components/Typography/types.ts",
+        "components/Typography/typography.variants.ts",
+        "components/Typography/index.ts",
+        "components/Typography/Typography.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme"]
+    },
+    {
+      "name": "use-dialog",
+      "type": "composable",
+      "description": "Native dialog lifecycle: modal or non-modal, animations, Escape, backdrop and scroll lock",
+      "files": ["composables/useDialog.ts"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": ["use-scroll-lock", "transition"]
+    },
+    {
+      "name": "side-sheet",
+      "type": "component",
+      "description": "Panel sliding from the start or end edge, modal or non-modal, with Header, Body and Footer sections",
+      "files": [
+        "components/SideSheet/SideSheet.vue",
+        "components/SideSheet/SideSheetHeader.vue",
+        "components/SideSheet/SideSheetBody.vue",
+        "components/SideSheet/SideSheetFooter.vue",
+        "components/SideSheet/types.ts",
+        "components/SideSheet/side-sheet.variants.ts",
+        "components/SideSheet/index.ts",
+        "components/SideSheet/SideSheet.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-dialog"]
+    },
+    {
+      "name": "focus",
+      "type": "lib",
+      "description": "Focusable element queries and Tab-order helpers",
+      "files": ["lib/focus.ts"],
+      "dependencies": [],
+      "testDependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-floating",
+      "type": "composable",
+      "description": "Positions a floating element next to an element or point, with flip, shift and scroll tracking",
+      "files": ["composables/useFloating.ts", "composables/useFloating.test.ts"],
+      "dependencies": [],
+      "testDependencies": ["vitest"],
+      "registryDependencies": []
+    },
+    {
+      "name": "popover",
+      "type": "component",
+      "description": "Floating panel with any content, opened by click or as a context menu, without trigger wrappers",
+      "files": [
+        "components/Popover/Popover.vue",
+        "components/Popover/types.ts",
+        "components/Popover/popover.variants.ts",
+        "components/Popover/index.ts",
+        "components/Popover/Popover.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-floating", "focus", "transition"]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "component",
+      "description": "Accessible action menu on the Popover, as a dropdown or a context menu, with items, labels, groups and separators",
+      "files": [
+        "components/DropdownMenu/DropdownMenu.vue",
+        "components/DropdownMenu/DropdownMenuItem.vue",
+        "components/DropdownMenu/DropdownMenuSeparator.vue",
+        "components/DropdownMenu/DropdownMenuLabel.vue",
+        "components/DropdownMenu/DropdownMenuGroup.vue",
+        "components/DropdownMenu/types.ts",
+        "components/DropdownMenu/dropdown-menu.variants.ts",
+        "components/DropdownMenu/dropdown-menu-context.ts",
+        "components/DropdownMenu/index.ts",
+        "components/DropdownMenu/DropdownMenu.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "popover", "use-floating", "timing"]
+    },
+    {
+      "name": "select",
+      "type": "component",
+      "description": "Select and MultiSelect comboboxes with keyboard support, local or remote search, chips and form field support",
+      "files": [
+        "components/Select/Select.vue",
+        "components/Select/MultiSelect.vue",
+        "components/Select/SelectListbox.vue",
+        "components/Select/use-select.ts",
+        "components/Select/types.ts",
+        "components/Select/select.variants.ts",
+        "components/Select/index.ts",
+        "components/Select/Select.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": [
+        "cn",
+        "theme",
+        "field-styles",
+        "use-form-field",
+        "popover",
+        "chip",
+        "spinner",
+        "timing"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "component",
+      "description": "Page navigation with a stable range, edge buttons, compact view for narrow containers and optional links",
+      "files": [
+        "components/Pagination/Pagination.vue",
+        "components/Pagination/PaginationControl.vue",
+        "components/Pagination/use-pagination.ts",
+        "components/Pagination/types.ts",
+        "components/Pagination/pagination.variants.ts",
+        "components/Pagination/index.ts",
+        "components/Pagination/Pagination.test.ts",
+        "components/Pagination/use-pagination.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "button"]
+    },
+    {
+      "name": "confirm",
+      "type": "component",
+      "description": "Global alert, confirm and prompt functions shown one at a time by a ConfirmHost mounted once",
+      "files": [
+        "components/Confirm/confirm.ts",
+        "components/Confirm/ConfirmHost.vue",
+        "components/Confirm/types.ts",
+        "components/Confirm/index.ts",
+        "components/Confirm/Confirm.test.ts"
+      ],
+      "dependencies": [],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["theme", "modal", "button", "input", "form-field", "typography"]
+    },
+    {
+      "name": "timing",
+      "type": "lib",
+      "description": "Typed debounce and throttle with cancel, flush and maxWait, plus composables that cancel on unmount",
+      "files": [
+        "lib/timing.ts",
+        "composables/useTiming.ts",
+        "lib/timing.test.ts",
+        "composables/useTiming.test.ts"
+      ],
+      "dependencies": [],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": []
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "component",
+      "description": "Panel sliding up from the bottom, dismissible by dragging, modal or non-modal, with Header, Body and Footer sections",
+      "files": [
+        "components/BottomSheet/BottomSheet.vue",
+        "components/BottomSheet/BottomSheetHeader.vue",
+        "components/BottomSheet/BottomSheetBody.vue",
+        "components/BottomSheet/BottomSheetFooter.vue",
+        "components/BottomSheet/use-sheet-drag.ts",
+        "components/BottomSheet/types.ts",
+        "components/BottomSheet/bottom-sheet.variants.ts",
+        "components/BottomSheet/index.ts",
+        "components/BottomSheet/BottomSheet.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "use-dialog"]
+    },
+    {
+      "name": "link",
+      "type": "component",
+      "description": "Themed link, underlined or with the look of a Button, with Vue Router support and safe external links",
+      "files": [
+        "components/Link/Link.vue",
+        "components/Link/types.ts",
+        "components/Link/link.variants.ts",
+        "components/Link/index.ts",
+        "components/Link/Link.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme", "button"]
+    },
+    {
+      "name": "table",
+      "type": "component",
+      "description": "Native table with Caption, Head, Body, Foot, Row, Header and Data parts, sizes and a sticky header",
+      "files": [
+        "components/Table/Table.vue",
+        "components/Table/TableCaption.vue",
+        "components/Table/TableHead.vue",
+        "components/Table/TableBody.vue",
+        "components/Table/TableFoot.vue",
+        "components/Table/TableRow.vue",
+        "components/Table/TableHeader.vue",
+        "components/Table/TableData.vue",
+        "components/Table/table-context.ts",
+        "components/Table/types.ts",
+        "components/Table/table.variants.ts",
+        "components/Table/index.ts",
+        "components/Table/Table.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme"]
+    }
+  ]
+}
