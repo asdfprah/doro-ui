@@ -135,6 +135,7 @@ is chosen automatically and can also be set. Run `npx doro-ui theme check` after
 | `pagination`      | component  | Page navigation with a stable range, edge buttons, compact view for narrow containers and optional links             |
 | `confirm`         | component  | Global alert, confirm and prompt functions shown one at a time by a ConfirmHost mounted once                         |
 | `timing`          | lib        | Typed debounce and throttle with cancel, flush and maxWait, plus composables that cancel on unmount                  |
+| `table`           | component  | Native table with Caption, Head, Body, Foot, Row, Header and Data parts, sizes and a sticky header                   |
 | `link`            | component  | Themed link, underlined or with the look of a Button, with Vue Router support and safe external links                |
 
 Run `npx doro-ui list` for the list that matches your installed version.

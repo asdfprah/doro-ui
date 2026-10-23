@@ -48,14 +48,15 @@ import { Modal } from '@/components/ui/Modal'
 </template>
 ```
 
-| Component     | Parts                                   |
-| ------------- | --------------------------------------- |
-| Modal         | `Header`, `Body`, `Footer`              |
-| SideSheet     | `Header`, `Body`, `Footer`              |
-| BottomSheet   | `Header`, `Body`, `Footer`              |
-| DropdownMenu  | `Item`, `Label`, `Group`, `Separator`   |
-| RadioGroup    | `Item`                                  |
-| CheckboxGroup | `Item` (the same component as Checkbox) |
+| Component     | Parts                                                      |
+| ------------- | ---------------------------------------------------------- |
+| Modal         | `Header`, `Body`, `Footer`                                 |
+| SideSheet     | `Header`, `Body`, `Footer`                                 |
+| BottomSheet   | `Header`, `Body`, `Footer`                                 |
+| DropdownMenu  | `Item`, `Label`, `Group`, `Separator`                      |
+| Table         | `Caption`, `Head`, `Body`, `Foot`, `Row`, `Header`, `Data` |
+| RadioGroup    | `Item`                                                     |
+| CheckboxGroup | `Item` (the same component as Checkbox)                    |
 
 Dot notation needs the component imported in `<script setup>`. If you register components
 globally with `app.component` or write templates in HTML, import the parts from their files,

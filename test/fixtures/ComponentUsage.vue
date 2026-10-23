@@ -18,6 +18,7 @@ import { Modal } from '@doro/components/Modal'
 import { SideSheet } from '@doro/components/SideSheet'
 import { BottomSheet } from '@doro/components/BottomSheet'
 import { Link } from '@doro/components/Link'
+import { Table } from '@doro/components/Table'
 import { Popover } from '@doro/components/Popover'
 import { DropdownMenu } from '@doro/components/DropdownMenu'
 import { MultiSelect, Select } from '@doro/components/Select'
@@ -48,6 +49,7 @@ const country = ref<Country | null>(null)
 const tags = ref<string[]>([])
 const lastQuery = ref('')
 const currentPage = ref(1)
+const invoices = [{ id: 'INV-1', amount: 10 }]
 
 /**
  * Asks for confirmation and a name, reporting how the user answered.
@@ -258,4 +260,34 @@ async function askToDelete(): Promise<string> {
   >
   <Link :to="{ name: 'home' }" appearance="button" variant="outline" size="sm">Inicio</Link>
   <Link to="/settings" disabled new-tab-label="(nueva pestaña)" :class="['ms-2']">Ajustes</Link>
+  <Table
+    size="sm"
+    sticky-header
+    container-class="max-h-96"
+    aria-describedby="hint"
+    class="min-w-96"
+  >
+    <Table.Caption class="sr-only">Facturas</Table.Caption>
+    <Table.Head>
+      <Table.Row>
+        <Table.Header>Número</Table.Header>
+        <Table.Header class="text-right">Monto</Table.Header>
+      </Table.Row>
+    </Table.Head>
+    <Table.Body class="[&>tr:nth-child(even)]:bg-muted/50">
+      <Table.Row v-for="invoice in invoices" :key="invoice.id" class="hover:bg-muted">
+        <Table.Header>{{ invoice.id }}</Table.Header>
+        <Table.Data class="text-right">{{ invoice.amount }}</Table.Data>
+      </Table.Row>
+      <Table.Row v-if="!invoices.length">
+        <Table.Data :colspan="2">Sin facturas</Table.Data>
+      </Table.Row>
+    </Table.Body>
+    <Table.Foot>
+      <Table.Row>
+        <Table.Header scope="row">Total</Table.Header>
+        <Table.Data class="text-right">10</Table.Data>
+      </Table.Row>
+    </Table.Foot>
+  </Table>
 </template>

@@ -473,6 +473,29 @@
       "dependencies": ["tailwind-variants"],
       "testDependencies": ["vitest", "@vue/test-utils"],
       "registryDependencies": ["cn", "theme", "button"]
+    },
+    {
+      "name": "table",
+      "type": "component",
+      "description": "Native table with Caption, Head, Body, Foot, Row, Header and Data parts, sizes and a sticky header",
+      "files": [
+        "components/Table/Table.vue",
+        "components/Table/TableCaption.vue",
+        "components/Table/TableHead.vue",
+        "components/Table/TableBody.vue",
+        "components/Table/TableFoot.vue",
+        "components/Table/TableRow.vue",
+        "components/Table/TableHeader.vue",
+        "components/Table/TableData.vue",
+        "components/Table/table-context.ts",
+        "components/Table/types.ts",
+        "components/Table/table.variants.ts",
+        "components/Table/index.ts",
+        "components/Table/Table.test.ts"
+      ],
+      "dependencies": ["tailwind-variants"],
+      "testDependencies": ["vitest", "@vue/test-utils"],
+      "registryDependencies": ["cn", "theme"]
     }
   ]
 }

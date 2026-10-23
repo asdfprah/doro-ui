@@ -16,6 +16,7 @@ const components: DefaultTheme.SidebarItem[] = [
   { text: 'Spinner', link: '/components/spinner' },
   { text: 'Chip', link: '/components/chip' },
   { text: 'Typography', link: '/components/typography' },
+  { text: 'Table', link: '/components/table' },
   { text: 'Pagination', link: '/components/pagination' },
 ]
 

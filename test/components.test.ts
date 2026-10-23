@@ -24,6 +24,7 @@ import { modalVariants } from '../registry/components/Modal/modal.variants'
 import { sideSheetVariants } from '../registry/components/SideSheet/side-sheet.variants'
 import { bottomSheetVariants } from '../registry/components/BottomSheet/bottom-sheet.variants'
 import { linkVariants } from '../registry/components/Link/link.variants'
+import { tableVariants } from '../registry/components/Table/table.variants'
 import { popoverVariants } from '../registry/components/Popover/popover.variants'
 import { dropdownMenuVariants } from '../registry/components/DropdownMenu/dropdown-menu.variants'
 import { selectVariants } from '../registry/components/Select/select.variants'
@@ -94,6 +95,15 @@ function variantClasses(): string[] {
   }
   outputs.push(popoverVariants())
   outputs.push(...Object.values(bottomSheetVariants()).map((slot) => slot()))
+  for (const size of ['sm', 'md', 'lg'] as const) {
+    for (const section of ['head', 'body', 'foot'] as const) {
+      for (const sticky of [true, false]) {
+        outputs.push(
+          ...Object.values(tableVariants({ size, section, sticky })).map((slot) => slot()),
+        )
+      }
+    }
+  }
   for (const color of ['primary', 'secondary', 'accent', 'danger', 'success', 'neutral'] as const) {
     for (const underline of ['always', 'hover', 'none'] as const) {
       outputs.push(...Object.values(linkVariants({ color, underline })).map((slot) => slot()))

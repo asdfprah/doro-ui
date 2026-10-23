@@ -13,9 +13,9 @@ instead of a runtime library.
 - Components: Button, ButtonGroup, Spinner, Chip, FormField, Checkbox, CheckboxGroup, Switch,
   RadioGroup, Input with masks, Textarea with autosize, Typography, Modal, SideSheet,
   BottomSheet, Popover, DropdownMenu (also as a context menu), Select, MultiSelect, Pagination,
-  Link and the `alert`, `confirm` and `prompt` dialogs.
+  Link, Table and the `alert`, `confirm` and `prompt` dialogs.
 - Compound components use dot notation: `Modal.Header`, `SideSheet.Body`, `BottomSheet.Footer`,
-  `DropdownMenu.Item`, `RadioGroup.Item` and `CheckboxGroup.Item`.
+  `DropdownMenu.Item`, `RadioGroup.Item`, `CheckboxGroup.Item` and `Table.Row`.
 - Optional utilities: `validator`, `mask`, `timing` (debounce and throttle) and the composables
   behind the components.
 - Documentation site with live examples, API tables generated from the components' types and an
